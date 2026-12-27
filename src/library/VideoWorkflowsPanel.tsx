@@ -41,7 +41,7 @@ const inputs:Record<string,string>={'animated-explainer':'Ý tưởng hoặc n�
 const styleNames:Record<string,string>={'anime-ghibli':'Anime Ghibli','clean-professional':'Clean Professional','flat-motion-graphics':'Flat Motion Graphics','footage-led-documentary':'Footage-led Documentary','minimalist-diagram':'Minimalist Diagram','premium-minimalist':'Premium Minimalist','bold-dynamic':'Bold Dynamic','hand-drawn':'Hand Drawn'};
 export function VideoWorkflowsPanel({token,activeModel,projectId}:{token:string;activeModel:{provider:string;model:string;backend:string}|null;projectId:string}){
  const [view,setView]=useState<'style'|'pipeline'>('style');
- const [pid,setPid]=useState(pipelines[0][0]),[style,setStyle]=useState('clean-professional'),[visualStyleId,setVisualStyleId]=useState<string>(''),[styleCategory,setStyleCategory]=useState<string>("original-99");
+ const [pid,setPid]=useState(pipelines[0][0]),[style,setStyle]=useState('clean-professional'),[visualStyleId,setVisualStyleId]=useState<string>(''),[styleCategory,setStyleCategory]=useState<string>("lemo-opuscar");
  const [prompt,setPrompt]=useState(''),[saved,setSaved]=useState(false),[settingsKeys,setSettingsKeys]=useState<Record<string,boolean>>({});
  const [duration,setDuration]=useState(30),[ratio,setRatio]=useState('16:9'),[language,setLanguage]=useState('vi'),[voice,setVoice]=useState('vieneu'),[subtitles,setSubtitles]=useState(true),[musicOptOut,setMusicOptOut]=useState(false),[tone,setTone]=useState('elegiac'),[files,setFiles]=useState<any[]>([]),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[job,setJob]=useState<any>(null),[planned,setPlanned]=useState<any>(null),[outputUrl,setOutputUrl]=useState('');
  const [processingMode,setProcessingMode]=useState('vps'),[maxTokens,setMaxTokens]=useState(2048);
@@ -66,13 +66,13 @@ export function VideoWorkflowsPanel({token,activeModel,projectId}:{token:string;
  useEffect(()=>{if(!token)return;fetch(API+'/api/agent/provider-key?provider=openrouter',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json()).then(d=>setSaved(!!d.saved)).catch(()=>{})},[token]);
  useEffect(()=>{let live=true;fetch('/api/keys').then(r=>r.json()).then(d=>{if(!live)return;const keys=Object.fromEntries(Object.entries(d.keys||{}).map(([k,v]:[string,any])=>[k,!!v?.configured]));setSettingsKeys(keys)}).catch(()=>{});return()=>{live=false}},[]);
  useEffect(()=>{const receive=(e:Event)=>{const text=(e as CustomEvent).detail?.text;if(typeof text==='string'&&text.trim())setPrompt(text.trim())};window.addEventListener('bao-openmontage-chat-idea',receive);return()=>window.removeEventListener('bao-openmontage-chat-idea',receive)},[]);
- useEffect(()=>{const sync=()=>{try{const savedStyle=JSON.parse(localStorage.getItem(`bao.video-style.selection:${projectId}`)||'null');setVisualStyleId(VIDEO_STYLES.some(item=>item.id===savedStyle?.visualStyleId)?savedStyle.visualStyleId:'');setStyleCategory(VIDEO_STYLE_GROUPS.some(group=>group.id===savedStyle?.styleCategory)?savedStyle.styleCategory:"original-99")}catch{setVisualStyleId('')}};window.addEventListener('bao-video-style-changed',sync);return()=>window.removeEventListener('bao-video-style-changed',sync)},[projectId]);
+ useEffect(()=>{const sync=()=>{try{const savedStyle=JSON.parse(localStorage.getItem(`bao.video-style.selection:${projectId}`)||'null');setVisualStyleId(VIDEO_STYLES.some(item=>item.id===savedStyle?.visualStyleId)?savedStyle.visualStyleId:'');setStyleCategory(VIDEO_STYLE_GROUPS.some(group=>group.id===savedStyle?.styleCategory)?savedStyle.styleCategory:"lemo-opuscar")}catch{setVisualStyleId('')}};window.addEventListener('bao-video-style-changed',sync);return()=>window.removeEventListener('bao-video-style-changed',sync)},[projectId]);
  useEffect(()=>{
   try{
    const savedStyle=JSON.parse(localStorage.getItem(`bao.video-style.selection:${projectId}`)||'null');
    const savedPipeline=JSON.parse(localStorage.getItem(`bao.openmontage.selection:${projectId}`)||'null');
    setVisualStyleId(VIDEO_STYLES.some(item=>item.id===savedStyle?.visualStyleId)?savedStyle.visualStyleId:'');
-   setStyleCategory(VIDEO_STYLE_GROUPS.some(group=>group.id===savedStyle?.styleCategory)?savedStyle.styleCategory:"original-99");
+   setStyleCategory(VIDEO_STYLE_GROUPS.some(group=>group.id===savedStyle?.styleCategory)?savedStyle.styleCategory:"lemo-opuscar");
    setPid(pipelines[0][0]);setStyle(pipelines[0][2].split(',')[0]);
    if(typeof savedPipeline?.pipeline==='string'&&pipelines.some(item=>item[0]===savedPipeline.pipeline)){
     setPid(savedPipeline.pipeline);setStyle(typeof savedPipeline.style==='string'?savedPipeline.style:pipelines.find(item=>item[0]===savedPipeline.pipeline)![2].split(',')[0]);

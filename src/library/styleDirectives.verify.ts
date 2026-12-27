@@ -18,7 +18,7 @@ for (const style of VIDEO_STYLES) {
   assert.ok(guide.agentPrompt.includes(guide.id));
   assert.ok(guide.medium.length > 20 && guide.surface.length > 20 && guide.motion.length > 10);
   assert.equal(guide.checks.length, 3);
-  if (getVideoStyleGroup(style) === 'original-99') {
+  if (getVideoStyleGroup(style) === 'lemo-opuscar') {
     const document = readFileSync(join(root, style.id, 'STYLE.md'), 'utf8');
     const demoDocument = readFileSync(join(root, style.id, 'DEMO.md'), 'utf8');
     const demoFrame = readFileSync(join(root, style.id, 'DEMO.svg'), 'utf8');

@@ -248,16 +248,12 @@ export function localVideoGenerationPlugin(): Plugin {
         try {
           const body = await readJsonBody(req);
           if (Array.isArray(body.scenes)) {
-            const requestedGroup = String(body.sourceGroup ?? 'original-99');
-            if (body.scenes.some((scene: any) => String(scene?.sourceGroup ?? 'original-99') !== requestedGroup)) {
+            const requestedGroup = String(body.sourceGroup ?? 'lemo-opuscar');
+            if (body.scenes.some((scene: any) => String(scene?.sourceGroup ?? 'lemo-opuscar') !== requestedGroup)) {
               send(res, 400, { error: 'Style source group does not match the scene plan' }); return;
             }
             const styleId = String(body.styleId ?? '');
             const scenes = validateStyledScenes(body.scenes);
-            if (requestedGroup === 'original-99') {
-              const result = await renderStyledScenes(scenes);
-              send(res, 200, { ok: true, renderer: 'OpenChatCut original-99', ...result }); return;
-            }
             if (!styleId) { send(res, 400, { error: 'Missing style id for native renderer.' }); return; }
             const duration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
             try {

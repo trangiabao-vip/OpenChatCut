@@ -10,3 +10,6 @@
 [submodule "vendor/style-packs/art-motion"]
 	path = vendor/style-packs/art-motion
 	url = https://github.com/Hostlife22/art-motion.git
+[submodule "vendor/style-packs/lemo-opuscar"]
+	path = vendor/style-packs/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git

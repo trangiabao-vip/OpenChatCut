@@ -66,7 +66,7 @@ function readSavedVideoStyle(projectId: string): { styleCategory: string; visual
     const saved = JSON.parse(window.localStorage.getItem(`bao.video-style.selection:${projectId}`) || 'null');
     if (!saved || typeof saved !== 'object') return null;
     return {
-      styleCategory: VIDEO_STYLE_GROUPS.some((group) => group.id === saved.styleCategory) ? saved.styleCategory : "original-99",
+      styleCategory: VIDEO_STYLE_GROUPS.some((group) => group.id === saved.styleCategory) ? saved.styleCategory : "lemo-opuscar",
       visualStyleId: VIDEO_STYLES.some((style) => style.id === saved.visualStyleId) ? saved.visualStyleId : '',
     };
   } catch {
@@ -98,7 +98,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
   const [wanConfigError, setWanConfigError] = useState<string | null>(null);
   const [frameModelType, setFrameModelType] = useState('ltx2_25_22B_distilled');
   const [frameAspect, setFrameAspect] = useState('16:9');
-  const [styleCategory, setStyleCategory] = useState<string>(savedStyle?.styleCategory ?? "original-99");
+  const [styleCategory, setStyleCategory] = useState<string>(savedStyle?.styleCategory ?? "lemo-opuscar");
   const [visualStyleId, setVisualStyleId] = useState<string>(savedStyle?.visualStyleId ?? '');
   const selectedStyle = VIDEO_STYLES.find((style) => style.id === visualStyleId) ?? null;
   const [framesResolution, setFramesResolution] = useState<string>('1280x704');

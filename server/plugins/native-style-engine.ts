@@ -127,6 +127,27 @@ async function publishSourceSceneVideo(input: string, scenes: Scene[], duration:
   return publish(await addSceneNarration(captioned,scenes,duration,work,prefix),prefix);
 }
 
+async function renderLemoOpuscar(style: CatalogStyle, scenes: Scene[], duration: number) {
+  const root = join(PACKS, 'lemo-opuscar');
+  const slug = String(style.sourceDetails?.slug ?? '');
+  const demo = join(root, 'styles', slug, 'demo');
+  await access(join(demo, 'index.html'));
+  const work = await mkdtemp(join(tmpdir(), 'occ-lemo-opuscar-'));
+  try {
+    const output = join(work, 'source.mp4');
+    // Lemo publishes one rendered film per style. Use that pinned upstream film as
+    // the visual source so the adapter does not silently substitute a generic SVG
+    // frame when the demo's optional source assets are absent from the checkout.
+    const previewUrl = `https://lemomo-ai.github.io/lemo-opuscar-films/${slug}.mp4`;
+    await run('/usr/bin/curl', ['-fsSL', '--retry', '2', '--connect-timeout', '15', '--max-time', '180', '-o', output, previewUrl], root, {}, 4 * 60_000);
+    // The source film supplies the exact Lemo visual grammar. Customer scenes are
+    // burned as captions and narrated over it; the source video loops/trims to the
+    // requested duration without falling back to the generic SVG renderer.
+    return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'lemo-opuscar', true)),
+      sourceRenderer: 'Lemo-Opuscar/' + slug + '/official-preview' };
+  } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
 async function renderArtMotion(style: CatalogStyle, scenes: Scene[], duration: number) {
   const root = join(PACKS, 'art-motion', 'scripts/engine');
   const work = await mkdtemp(join(tmpdir(), 'occ-art-motion-'));
@@ -233,8 +254,9 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
 
 export async function renderNativeStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {
   const style=selected(styleId);
-  if ((style.sourceGroup??'original-99')!==sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
+  if ((style.sourceGroup??'lemo-opuscar')!==sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
   const scenes=input as Scene[];
+  if (sourceGroup==='lemo-opuscar') return { ...await renderLemoOpuscar(style,scenes,duration), renderer:'Lemo-Opuscar' };
   if (sourceGroup==='art-motion') return { ...await renderArtMotion(style,scenes,duration), renderer:'Art Motion' };
   if (sourceGroup==='open-video-harness') return { ...await renderOpenVideoHarness(style,scenes,duration), renderer:'OpenVideoHarness' };
   if (sourceGroup==='animation-styles') return { ...await renderAnimationStyles(style,scenes,duration), renderer:'Animation Styles' };
