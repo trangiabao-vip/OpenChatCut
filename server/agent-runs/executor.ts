@@ -128,6 +128,37 @@ export function requiredSelectedStyleTool(
   return null;
 }
 
+function latestUserRequest(messages: readonly ModelMessage[]): string {
+  const latest = [...messages].reverse().find((message) => message.role === 'user');
+  if (!latest) return '';
+  if (typeof latest.content === 'string') return latest.content;
+  if (!Array.isArray(latest.content)) return '';
+  return latest.content
+    .map((part) => part && typeof part === 'object' && 'text' in part ? String(part.text ?? '') : '')
+    .join(' ');
+}
+
+/**
+ * Mistral Nemo occasionally serializes an otherwise valid generation call as
+ * plain JSON text when tool choice is left automatic. An explicit film job is
+ * an unambiguous mutation request, so force the dedicated tool on its first
+ * turn. Read-only/listing requests stay conversational and skill loading can
+ * still happen when the user has not asked to submit a job.
+ */
+export function requiredFilmSceneTool(
+  messages: readonly ModelMessage[],
+  requestIndex: number,
+): 'submit_film_scene' | null {
+  if (requestIndex !== 1) return null;
+  const request = latestUserRequest(messages);
+  if (!request || /chỉ\s+liệt\s+kê|liệt\s+kê\s+tên|list\s+(the\s+)?available|không\s+gửi\s+job|do\s+not\s+send\s+a?\s*job|chưa\s+gửi\s+job/i.test(request)) {
+    return null;
+  }
+  return /submit_film_scene|tạo\s+(?:ngay\s+)?(?:một\s+)?cảnh|render\s+(?:ngay\s+)?(?:một\s+)?cảnh|film\s+scene|ai\s+film/i.test(request)
+    ? 'submit_film_scene'
+    : null;
+}
+
 type ServerTurnInput = Omit<ServerContextInput, 'schemas'> & {
   readonly activation: ActivationState;
   readonly requestIndex: number;
@@ -218,6 +249,8 @@ async function runServerTurnOnce(
     tools,
     ...(requiredSelectedStyleTool(input.messages, input.requestIndex, input.instructions)
       ? { toolChoice: { type: 'tool' as const, toolName: requiredSelectedStyleTool(input.messages, input.requestIndex, input.instructions)! } }
+      : requiredFilmSceneTool(input.messages, input.requestIndex)
+        ? { toolChoice: { type: 'tool' as const, toolName: 'submit_film_scene' } }
       : {}),
     ...(options ? { providerOptions: options } : {}),
     maxOutputTokens,

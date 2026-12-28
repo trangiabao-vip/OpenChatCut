@@ -19,6 +19,7 @@ import {
   serverRunTextMetadata,
   turnDisposition,
   requiredSelectedStyleTool,
+  requiredFilmSceneTool,
 } from './executor.ts';
 import { ToolActivation } from '../../src/agent/tool-activation.ts';
 import { ToolFailureTracker } from '../../src/agent/toolFailure.ts';
@@ -91,6 +92,23 @@ assert.equal(requiredSelectedStyleTool([{
   role: 'user',
   content: 'Tôi muốn trao đổi ý tưởng [BAO_VIDEO_STYLE_SELECTION: colored-pencil-atlas]',
 }], 1), null, 'style discussion remains conversational');
+
+assert.equal(
+  requiredFilmSceneTool([{
+    role: 'user',
+    content: 'Gửi job submit_film_scene để render một cảnh núi và sông 5 giây.',
+  }], 1),
+  'submit_film_scene',
+  'an explicit film render forces the dedicated film tool',
+);
+assert.equal(
+  requiredFilmSceneTool([{
+    role: 'user',
+    content: 'Chỉ liệt kê tên tool tạo cảnh phim, chưa gửi job.',
+  }], 1),
+  null,
+  'film tool listing does not force a paid call',
+);
 
 const hostile = buildServerRunPrompt({
   projectId: 'project-message-check',
