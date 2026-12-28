@@ -375,9 +375,11 @@ async function handleDraftStore(req: IncomingMessage, res: ServerResponse, runId
   // post its initial draft in the same tick, so briefly retry only while the
   // in-memory run still exists; permanent validation failures still return 409.
   let accepted = false;
-  for (let attempt = 0; attempt < 8; attempt += 1) {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
     accepted = await storeAgentArtifact(draftRecord);
-    if (accepted || !getRun(runId)) break;
+    if (accepted) break;
+    // The in-memory run is already bound above; the durable sidecar may still
+    // be catching up under the project write lock. Keep the retry bounded.
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   if (!accepted) {
