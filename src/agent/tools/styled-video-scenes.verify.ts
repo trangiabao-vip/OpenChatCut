@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
-import { renderStyledVideo } from './styled-video-scenes';
+import { createStyledVideoScenes, renderStyledVideo } from './styled-video-scenes';
 import { activeTimeline } from '../../editor/types';
 import { deleteProject, loadProject } from '../../persist/projectStore';
 
@@ -28,6 +28,25 @@ const args = {
     seconds: 2,
   }],
 };
+const aliasPlan = await createStyledVideoScenes({
+  styleId: 'deep-space-explainer',
+  sourceGroup: 'open-video-harness',
+  durationSeconds: 1,
+  scenes: [{
+    title: 'Alias style',
+    caption: 'The selected style slug is normalized.',
+    visualDirection: 'Deep space explainer treatment with gold light and blue observers.',
+    narration: 'The style ID is normalized before rendering.',
+    language: 'en',
+    illustration: 'heart',
+    seconds: 1,
+  }],
+}, {} as never) as Record<string, unknown>;
+assert.equal(aliasPlan.ok, true);
+assert.equal(aliasPlan.styleId, 'open-video-harness-deep-space-explainer');
+assert.equal(aliasPlan.sourceGroup, 'open-video-harness');
+assert.equal((aliasPlan.scenes as Array<Record<string, unknown>>)[0]?.styleId, 'open-video-harness-deep-space-explainer');
+
 const ctx = {
   getDoc: () => ({}) as never,
   getState: () => ({}) as never,

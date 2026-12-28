@@ -20,7 +20,7 @@ const scenes = (styleId: string, sourceGroup: string) => [{
 }];
 const cases = [
   ['doorless-explainer-012-social-thread-viral', 'doorless-explainer', 'ExplainerVideo/SceneAdapter/social-thread-viral'],
-  ['stickman-director-b1', 'stickman-director', 'StickmanVideoDirector/SceneAdapter/B1'],
+  ['stickman-director-b1', 'stickman-director', 'StickmanVideoDirector/B1/CodeEngine'],
 ] as const;
 for (const [styleId, group, renderer] of cases) {
   assert.ok(VIDEO_STYLES.some((style) => style.id === styleId), styleId + ': catalog entry missing');
