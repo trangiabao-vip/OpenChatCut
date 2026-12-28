@@ -1947,6 +1947,83 @@
       }
     },
     {
+      "name": "submit_film_scene",
+      "description": "Submit one Bao Studio AI film scene from chat. mode=frames uses Khung hinh start/end images; mode=ingredients uses Thanh phan reference images. The result is added to the media pool after track_progress succeeds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "frames",
+              "ingredients"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "modelType": {
+            "type": "string",
+            "enum": [
+              "ltx2_25_22B",
+              "ltx2_25_22B_distilled",
+              "minimax_h3_fl2va_pdd",
+              "minimax_h3_singularity_v2",
+              "minimax_h3_ref2va_hyperflow",
+              "ltx2_25_22B_msr"
+            ]
+          },
+          "firstFrame": {
+            "type": "string",
+            "description": "Khung hinh start image asset ID."
+          },
+          "lastFrame": {
+            "type": "string",
+            "description": "Optional Khung hinh end image asset ID."
+          },
+          "refImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Thanh phan image asset IDs."
+          },
+          "hasBackground": {
+            "type": "boolean"
+          },
+          "durationSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "ratio": {
+            "type": "string"
+          },
+          "dispatchNow": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mode",
+          "prompt",
+          "modelType",
+          "durationSeconds",
+          "resolution"
+        ]
+      }
+    },
+    {
       "name": "submit_video",
       "description": "Submit a Bao Wan2GP, Fal catalog, Seedance 2.0, Kling, MiniMax Hailuo, BytePlus Seedance, xAI Grok Imagine, or OFox video generation job and create one video asset in the project media pool. Does not place the video on the timeline. Keep image, video, and audio references in their matching arrays.",
       "input_schema": {
