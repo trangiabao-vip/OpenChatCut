@@ -1,3 +1,5 @@
+import openchatcutIcon from '../../skills/openchatcut/assets/openchatcut-icon.png?no-inline';
+
 // Monochrome line icons (lucide-style, 24×24 stroke) for the editor
 // toolbar/track-header glyphs — replaces emoji for a consistent editor chrome.
 
@@ -135,7 +137,7 @@ export function Icon({ name, size = 16, color = 'currentColor', strokeWidth = 1.
  * (Skin Discipline Guaranteed ≥4.5 vs.). Use this when replacing sparkles before wordmark. */
 export function BrandMark({ size = 16 }: { size?: number }) {
   return (
-    <img src="/openchatcut-icon.png" alt="" aria-hidden width={size} height={size} style={{ display: 'block' }} />
+    <img src={openchatcutIcon} alt="" aria-hidden width={size} height={size} style={{ display: 'block' }} />
   );
 }
 

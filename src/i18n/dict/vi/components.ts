@@ -1,6 +1,13 @@
 // VI dictionary (field fragmentation, key = Chinese original text).
 // Cover partition: App.tsx / Editor.tsx / components root directory shell / reframe.
 export default {
+  '搜索 OpenRouter 模型或厂商…': 'Tìm model OpenRouter hoặc nhà cung cấp…',
+  '搜索 OpenRouter 模型': 'Tìm model OpenRouter',
+  '免费': 'Miễn phí',
+  '可调用工具': 'Hỗ trợ gọi công cụ',
+  '正在读取目录…': 'Đang tải danh mục…',
+  '个 OpenRouter 模型': 'model OpenRouter',
+  '稍后重试': 'thử lại sau',
   '背景颜色': 'Màu nền',
   '透明度': 'Độ mờ',
   "字体样式": "Kiểu chữ",

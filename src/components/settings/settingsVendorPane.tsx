@@ -231,7 +231,14 @@ export function TestConnectionRow({ page, ctx }: { page: SettingsVendorPage; ctx
     try {
       const { body, staged } = await requestProbe(page, ctx, t);
       const suffix = staged && body.ok ? t('（按当前输入测试，记得保存）') : '';
-      setResult({ page: page.key, ok: body.ok, message: t(body.message) + suffix });
+      let message = t(body.message);
+      if (body.ok && Array.isArray(body.models)) {
+        message += body.models.length
+          ? ` · ${t('已读取 {n} 个模型', { n: body.models.length })}`
+          : ` · ${t('接口未返回模型列表')}`;
+        if (body.latencyMs !== undefined) message += ` · ${t('{n}ms', { n: body.latencyMs })}`;
+      }
+      setResult({ page: page.key, ok: body.ok, message: message + suffix });
       const modelField = page.fields.find((field) => field.discoverableModel);
       if (body.ok && modelField && Array.isArray(body.models)) {
         ctx.onModelsDiscovered(modelField.name, body.models);

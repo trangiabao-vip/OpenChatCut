@@ -153,6 +153,38 @@ assert.match(networkMessage(Object.assign(new Error('The operation was aborted d
   }
 }
 
+// 7c. OpenRouter model listing is public: a failed key must not pass the connection test.
+{
+  const originalFetch = globalThis.fetch;
+  const calls: Array<{ url: string; auth: string | null }> = [];
+  let authStatus = 401;
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    calls.push({ url, auth: new Headers(init?.headers).get('authorization') });
+    if (url.endsWith('/key')) return Response.json({ error: { message: 'Invalid API key' } }, { status: authStatus });
+    return Response.json({ data: [{ id: 'nvidia/nemotron-3.5-lightning:free' }] });
+  };
+  try {
+    const rejected = await runProbe('llm/openrouter', { LLM_OPENROUTER_API_KEY: 'invalid-test-key' });
+    assert.equal(rejected.ok, false);
+    assert.equal(calls.length, 1, 'an invalid OpenRouter key must stop before reading the public catalog');
+    assert.match(calls[0].url, /\/api\/v1\/key$/);
+    calls.length = 0;
+    authStatus = 200;
+    const accepted = await runProbe('llm/openrouter', { LLM_OPENROUTER_API_KEY: 'valid-test-key' });
+    assert.equal(accepted.ok, true);
+    assert.equal(accepted.message, '连接成功 · 鉴权通过', 'model-count and latency labels are localized by the UI');
+    assert.deepEqual(accepted.models, ['nvidia/nemotron-3.5-lightning:free']);
+    assert.deepEqual(calls.map((call) => call.url), [
+      'https://openrouter.ai/api/v1/key',
+      'https://openrouter.ai/api/v1/models',
+    ]);
+    assert.ok(calls.every((call) => call.auth?.startsWith('Bearer ')));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
 // 7c. Cheaper Inference checks the key on /models and lists only the chat (type "text") models.
 {
   const originalFetch = globalThis.fetch;

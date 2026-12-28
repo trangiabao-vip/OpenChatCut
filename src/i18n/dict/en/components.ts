@@ -1,6 +1,13 @@
 // EN dictionary (field fragmentation, key = Chinese original text). Data files are exempt from the upper limit of row count.
 // Cover partition: App.tsx / Editor.tsx / components root directory shell / reframe.
 export default {
+  '搜索 OpenRouter 模型或厂商…': 'Search OpenRouter models or providers…',
+  '搜索 OpenRouter 模型': 'Search OpenRouter models',
+  '免费': 'Free',
+  '可调用工具': 'Tool calling',
+  '正在读取目录…': 'Loading catalog…',
+  '个 OpenRouter 模型': 'OpenRouter models',
+  '稍后重试': 'try again later',
   '背景颜色': 'Background color',
   '透明度': 'Opacity',
   "字体样式": "Font style",

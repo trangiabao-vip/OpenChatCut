@@ -102,6 +102,15 @@ function llmProbe(provider: LlmProvider): ProbeDef {
           ? { 'x-goog-api-key': key }
           : key ? bearer(key) : {};
       const root = resolveLlmBaseUrl(provider, get(baseUrlName), AI_SDK_BASE_URL_FORMAT);
+      // OpenRouter's /models catalog is public, so it cannot prove the supplied
+      // key works. Check the authenticated key endpoint first, then fetch the
+      // public catalog only after authentication succeeds.
+      if (provider === 'openrouter') {
+        return fetchWithProxy(`${root}/key`, { signal: t(), headers }).then(async (auth) => {
+          if (!auth.ok) return auth;
+          return fetchWithProxy(`${root}/models`, { signal: t(), headers });
+        });
+      }
       return fetchWithProxy(`${root}/models`, { signal: t(), headers });
     },
     models: parseModelCatalog,
@@ -469,7 +478,7 @@ export async function runProbe(page: string, overrides: Record<string, unknown>)
         ok: true,
         status: response.status,
         latencyMs,
-        message: `${okText}${modelText} · ${latencyMs}ms`,
+        message: models ? okText : `${okText} · ${latencyMs}ms`,
         ...(models ? { models } : {}),
       };
     }
