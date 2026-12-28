@@ -3,7 +3,7 @@ import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
 import type { AgentContext } from '../context';
 import { createStyledVideoProject } from './styled-video-project';
 
-type Scene = { title: string; caption: string; visualDirection: string; narration: string; soundCue?: string; language?: string; illustration: string; seconds: number };
+type Scene = { kind?: string; title: string; caption: string; visualDirection: string; narration: string; assets?: Array<{ type: string; label?: string; text?: string; role?: string }>; data?: Record<string, unknown>; soundCue?: string; language?: string; illustration: string; seconds: number };
 type StyledScene = Scene & { styleId: string; sourceGroup?: string };
 
 type CatalogStyle = (typeof VIDEO_STYLES)[number] & { sourceGroup?: string; sourceDetails?: unknown };
@@ -47,6 +47,7 @@ export async function createStyledVideoScenes(args: Record<string, unknown>, _ct
   for (const value of args.scenes) {
     if (!value || typeof value !== 'object') return { error: 'Invalid scene.' };
     const scene = value as Record<string, unknown>;
+    const kind = String(scene.kind ?? 'custom');
     const title = String(scene.title ?? '').trim();
     const caption = String(scene.caption ?? '').trim();
     const illustration = String(scene.illustration ?? '');
@@ -60,7 +61,10 @@ export async function createStyledVideoScenes(args: Record<string, unknown>, _ct
       || !Number.isFinite(seconds) || seconds < 1 || seconds > 15) {
       return { error: 'Each scene needs a short title, caption, valid illustration and 1 to 15 seconds.' };
     }
-scenes.push({ title, caption, visualDirection, narration, ...(soundCue ? { soundCue } : {}), language, illustration, seconds, styleId, sourceGroup });
+scenes.push({ kind, title, caption, visualDirection, narration,
+      assets: Array.isArray(scene.assets) ? scene.assets as Scene['assets'] : [],
+      data: scene.data && typeof scene.data === 'object' && !Array.isArray(scene.data) ? scene.data as Record<string, unknown> : {},
+      ...(soundCue ? { soundCue } : {}), language, illustration, seconds, styleId, sourceGroup });
   }
   const sceneDuration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
   if (sceneDuration !== durationSeconds) return { error: 'Scene durations total ' + sceneDuration + 's; the requested duration is ' + durationSeconds + 's. Adjust the scenes and retry.' };
@@ -92,10 +96,13 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
   const scenes: StyledScene[] = args.scenes.map((value) => {
     const scene = value && typeof value === 'object' ? value as Record<string, unknown> : {};
     return {
+      kind: String(scene.kind ?? 'custom'),
       title: String(scene.title ?? '').trim(),
       caption: String(scene.caption ?? '').trim(),
       visualDirection: String(scene.visualDirection ?? '').trim(),
       narration: String(scene.narration ?? '').trim(),
+      assets: Array.isArray(scene.assets) ? scene.assets as Scene['assets'] : [],
+      data: scene.data && typeof scene.data === 'object' && !Array.isArray(scene.data) ? scene.data as Record<string, unknown> : {},
       language: String(scene.language ?? 'vi'),
       ...(String(scene.soundCue ?? '').trim() ? { soundCue: String(scene.soundCue).trim() } : {}),
       illustration: String(scene.illustration ?? ''),
@@ -126,7 +133,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       response = await fetch('/generate/video-local', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes }),
+        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, renderMode: String(args.renderMode ?? 'content') }),
         signal: renderController.signal,
       });
       result = await response.json() as typeof result;

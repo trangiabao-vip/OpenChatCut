@@ -309,17 +309,35 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
     await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', output], work);
     const details = style.sourceDetails ?? {};
     const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
-    const prefix = sourceGroup === 'doorless-explainer' ? 'explainer-adapter' : 'stickman-adapter';
+    const prefix = sourceGroup === 'doorless-explainer'
+      ? 'explainer-adapter'
+      : sourceGroup === 'stickman-director'
+        ? 'stickman-adapter'
+        : 'content-' + sourceGroup;
     const rendered = await publishSourceSceneVideo(output, scenes, duration, work, prefix);
+    const sourceRenderer = sourceGroup === 'doorless-explainer'
+      ? 'ExplainerVideo/SceneAdapter/' + sourceId
+      : sourceGroup === 'stickman-director'
+        ? 'StickmanVideoDirector/SceneAdapter/' + sourceId
+        : 'ContentDriven/' + sourceGroup + '/' + sourceId;
     return {
       ...rendered,
-      sourceRenderer: sourceGroup === 'doorless-explainer'
-        ? 'ExplainerVideo/SceneAdapter/' + sourceId
-        : 'StickmanVideoDirector/SceneAdapter/' + sourceId,
+      sourceRenderer,
       sceneModel: 'shared-scene-json-v1',
       styleAdapter: sourceGroup + '/' + sourceId,
     };
   } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
+export async function renderContentDrivenStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {
+  const style = selected(styleId);
+  if ((style.sourceGroup ?? 'lemo-opuscar') !== sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
+  const scenes = input as Scene[];
+  return {
+    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration)),
+    renderer: 'ContentDrivenStyle',
+    renderMode: 'content',
+  };
 }
 
 export async function renderNativeStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {

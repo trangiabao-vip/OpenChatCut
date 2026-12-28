@@ -9,7 +9,7 @@ import { ffmpegBin, ffprobeBin } from '../media-binaries.ts';
 import { spawnMediaProcess } from '../media-process.ts';
 import { validateStyledScenes, styledSceneSvg } from './styled-video-render.ts';
 import { getStyleDirective } from '../../src/library/styleDirectives.ts';
-import { renderNativeStyledScenes } from './native-style-engine.ts';
+import { renderContentDrivenStyledScenes, renderNativeStyledScenes } from './native-style-engine.ts';
 
 /** POST /generate/video-local
  * Tạo video cục bộ trên VPS bằng FFmpeg/Remotion, không cần WanGP GPU.
@@ -256,19 +256,24 @@ export function localVideoGenerationPlugin(): Plugin {
             const scenes = validateStyledScenes(body.scenes);
             if (!styleId) { send(res, 400, { error: 'Missing style id for native renderer.' }); return; }
             const duration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
+            const renderMode = String(body.renderMode ?? 'content');
+            if (renderMode !== 'content' && renderMode !== 'source') {
+              send(res, 400, { error: 'renderMode must be content or source' }); return;
+            }
             try {
-              const result = await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration);
-              send(res, 200, { ok: true, ...result }); return;
+              const result = renderMode === 'source'
+                ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
+                : await renderContentDrivenStyledScenes(styleId, requestedGroup, scenes, duration);
+              send(res, 200, { ok: true, renderMode, ...result }); return;
             } catch (nativeError) {
-              // Never silently replace a selected source style with the generic SVG renderer.
-              // A successful response must mean the requested upstream renderer actually ran.
+              // A successful response means the selected content or source renderer completed.
               const reason = nativeError instanceof Error ? nativeError.message : String(nativeError);
               server.config.logger.error(
-                '[generate:video-local] Source style renderer failed: ' + reason,
+                '[generate:video-local] Style renderer failed: ' + reason,
               );
               send(res, 503, {
                 ok: false,
-                error: 'The selected source-style renderer is unavailable or failed. No fallback video was generated.',
+                error: 'The selected style renderer is unavailable or failed. No fallback video was generated.',
                 styleId,
                 sourceGroup: requestedGroup,
               });

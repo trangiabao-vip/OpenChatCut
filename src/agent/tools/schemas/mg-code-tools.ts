@@ -8,6 +8,7 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
       type: 'object',
       properties: {
         styleId: { type: 'string', description: 'The exact selected style ID.' },
+        renderMode: { type: 'string', enum: ['content','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source style group returned by create_styled_video_scenes; pass it unchanged.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact target duration. The scene durations must sum to this value.' },
         scenes: {
@@ -15,6 +16,9 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
           items: {
             type: 'object',
             properties: {
+              kind: { type: 'string', enum: ['chat','choices','steps','comparison','timeline','diagram','character_action','custom'] },
+              assets: { type: 'array', maxItems: 8, items: { type: 'object' } },
+              data: { type: 'object' },
               title: { type: 'string', maxLength: 65 },
               caption: { type: 'string', maxLength: 125 },
               visualDirection: { type: 'string', maxLength: 180, description: 'Specific subject action, composition and style-specific marks for this shot.' },
@@ -39,6 +43,7 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
       type: 'object',
       properties: {
         styleId: { type: 'string', description: 'The exact selected style ID from BAO_VIDEO_STYLE_SELECTION.' },
+        renderMode: { type: 'string', enum: ['content','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source group for the selected style, when it is returned by the scene planner.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact requested total video duration in seconds.' },
         scenes: {
@@ -46,6 +51,9 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
           items: {
             type: 'object',
             properties: {
+              kind: { type: 'string', enum: ['chat','choices','steps','comparison','timeline','diagram','character_action','custom'] },
+              assets: { type: 'array', maxItems: 8, items: { type: 'object' } },
+              data: { type: 'object' },
               title: { type: 'string', description: 'Short scene heading.' },
               caption: { type: 'string', description: 'One short explanatory sentence.' },
               visualDirection: { type: 'string', description: 'Specific visible action, composition and style-specific marks.' },
