@@ -75,7 +75,7 @@ function missingPacksSettingsRoute(result: unknown): string | undefined {
 
 // Style instructions travel with the model request and stay out of the chat bubble.
 export function visibleUserText(text: string): string {
-  return text.split(/\n\n\[BAO_VIDEO_STYLE_SELECTION: [^\]\n]+\]/, 1)[0] ?? text;
+  return text.split(/\n\n\[(?:BAO_VIDEO_STYLE_SELECTION: [^\]\n]+|BAO_CREATIVE_VIDEO_MODE)\]/, 1)[0] ?? text;
 }
 
 export function ChatMessage({ msg, streaming, running = false, retry, onRetry, onWidgetSubmit, widgetSubmitted, onContinue, onOpenSettings }: ChatMessageProps) {

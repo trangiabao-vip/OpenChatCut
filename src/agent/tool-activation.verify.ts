@@ -5,7 +5,7 @@ import { activationProviderOptions, ToolActivation } from './tool-activation';
 import { normalizeLlmMessages, prepareMessagesForProvider } from './messages';
 import { TOOL_SCHEMAS } from './tools';
 import { execCoreTool } from './tools/core-tools';
-import { isSelectedStyleRenderRequest } from './tool-routing';
+import { isFreeformVideoRenderRequest, isSelectedStyleRenderRequest } from './tool-routing';
 
 const schema = (name: string): AgentToolSchema => ({
   name,
@@ -92,6 +92,30 @@ assert.equal(isSelectedStyleRenderRequest('Tạo video hoàn chỉnh 20 giây [B
 assert.equal(isSelectedStyleRenderRequest('Hỏi ý tưởng trước [BAO_VIDEO_STYLE_SELECTION: colored-pencil-atlas]'), false);
 assert.equal(styledVideo.names().includes('submit_voice'), false, 'negated TTS policy does not route audio tools');
 assert.equal(styledVideo.names().includes('submit_video'), false, 'selected-style render excludes paid video generation');
+
+const freeformVideo = new ToolActivation(catalog, [{
+  role: 'user',
+  content: 'Tạo video kể chuyện ma dân gian 30 giây, tự do sáng tạo.\n\n[BAO_CREATIVE_VIDEO_MODE]',
+}]);
+assert.ok(freeformVideo.names().includes('create_motion_graphic_from_code'), 'freeform video exposes code authoring');
+assert.ok(freeformVideo.names().includes('edit_item'), 'freeform video exposes scene placement');
+assert.ok(freeformVideo.names().includes('submit_render_job'), 'freeform video exposes local export');
+assert.ok(freeformVideo.names().includes('track_export'), 'freeform video exposes export polling');
+assert.ok(freeformVideo.names().includes('verify_export'), 'freeform video exposes final MP4 QA');
+assert.equal(freeformVideo.names().includes('create_styled_video_scenes'), false, 'freeform video does not require catalog style selection');
+assert.equal(isFreeformVideoRenderRequest('Tạo video 30 giây [BAO_CREATIVE_VIDEO_MODE]'), true);
+assert.equal(isFreeformVideoRenderRequest('Hỏi ý tưởng [BAO_CREATIVE_VIDEO_MODE]'), false);
+const freeformCasual = new ToolActivation(catalog, [{
+  role: 'user',
+  content: 'Xin chào, giải thích giúp tôi style này.\n\n[BAO_CREATIVE_VIDEO_MODE]',
+}]);
+assert.deepEqual(freeformCasual.names(), neutral.names(), 'casual freeform chat does not expose render tools');
+const freeformEdit = new ToolActivation(catalog, [{
+  role: 'user',
+  content: 'Cắt đoạn đầu của clip V1.\n\n[BAO_CREATIVE_VIDEO_MODE]',
+}]);
+assert.ok(freeformEdit.names().includes('edit_item'), 'freeform chat keeps normal edit routing');
+assert.equal(freeformEdit.names().includes('submit_render_job'), false, 'editing does not start a video render');
 const styledDiscussion = new ToolActivation(catalog, [{
   role: 'user',
   content: 'Mình muốn hỏi về nội dung trước.\n\n[BAO_VIDEO_STYLE_SELECTION: colored-pencil-atlas]\nWhen user asks to create a finished video, render it locally.',

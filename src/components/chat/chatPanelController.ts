@@ -277,7 +277,10 @@ Before tool calls, silently compare three narrative treatments and choose the cl
     const pipelineContext = workflow?.mode === 'pipeline' && workflow?.pipeline && workflow?.style
       ? `\n\n[OpenMontage workflow selection: pipeline=${workflow.pipeline}; playbook=${workflow.style}. Follow this selected pipeline manifest for this request.]`
       : '';
-    const workflowContext = visualStyleContext + pipelineContext;
+    const creativeVideoContext = !visualStyle && workflow?.mode !== 'pipeline'
+      ? '\n\n[BAO_CREATIVE_VIDEO_MODE]\nNo catalog visual style is selected. For a finished video request, infer a style specification from the user brief and author new scenes with the local code renderer, like a code-first creative agent. Use create_motion_graphic_from_code with complete JSX for each scene, use edit_item to place and time every scene, re-read the timeline, then call submit_render_job, track_export with action=wait, and verify_export before reporting success. Keep the requested visual language, typography, palette, characters and camera direction consistent across scenes. Choose 2D or layered 2.5D by default for a 3D-looking brief (perspective, parallax, depth layers, shadows and camera push); use true Three.js only when a Three renderer is explicitly available, and never claim Three.js when the current JSX renderer is being used. Do not import unavailable packages. Do not ask the user to choose a catalog style unless the request is ambiguous; do not call paid video providers for this free mode.'
+      : '';
+    const workflowContext = visualStyleContext + creativeVideoContext + pipelineContext;
     const ideaText = composer.input.trim();
     if (pipelineContext && ideaText) {
       window.localStorage.setItem('bao.openmontage.idea', JSON.stringify({ text: ideaText, pipeline: workflow.pipeline, style: workflow.style, createdAt: Date.now() }));
