@@ -6,47 +6,23 @@ import { ensureLocaleDict, getLocale, prefetchLocaleDicts } from './i18n/locale'
 import { loadProjectFonts } from './fonts/googleFonts';
 import { hydratePlugins } from './plugins/store';
 import { initSkins } from './skins';
+import { BAO_API_BASE, installBaoApiBridge } from './baoHttpBridge';
 
-const API_ORIGIN = 'https://taovideoai-api.bao-trangia012.workers.dev';
-const API_BASE = API_ORIGIN + '/api/bao-edit';
-const API_PATHS = ['/api/', '/llm', '/e2b', '/generate', '/render', '/export', '/upload', '/media', '/assemblyai', '/agent-runs', '/jobs', '/skills'];
 let cssNode: HTMLStyleElement | null = null;
 let mediaObserver: MutationObserver | null = null;
 const mounted = new Map<HTMLElement, { root: Root; restoreFetch: () => void; previousEmbeddedMode?: boolean }>();
 
 function installApiBridge(token: string): () => void {
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
-    try {
-      const request = input instanceof Request ? input : undefined;
-      const sourceUrl = new URL(request ? request.url : String(input), window.location.href);
-      if (sourceUrl.origin !== window.location.origin) return originalFetch(input, init);
-      const isApi = API_PATHS.some((prefix) => sourceUrl.pathname.startsWith(prefix));
-      if (!isApi) return originalFetch(input, init);
-      const apiUrl = new URL(API_ORIGIN);
-      sourceUrl.protocol = apiUrl.protocol;
-      sourceUrl.host = apiUrl.host;
-      sourceUrl.pathname = '/api/bao-edit' + sourceUrl.pathname;
-      const method = (init?.method ?? request?.method ?? 'GET').toUpperCase();
-      const headers = new Headers(request?.headers);
-      new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
-      if (token) headers.set('Authorization', `Bearer ${token}`);
-      if (method !== 'GET' && method !== 'HEAD') headers.set('x-bao-tenant-request', '1');
-      const target = request ? new Request(sourceUrl, request) : sourceUrl;
-      return originalFetch(target, { ...init, headers, credentials: 'omit' });
-    } catch { return originalFetch(input, init); }
-  }) as typeof window.fetch;
-  return () => { window.fetch = originalFetch; };
+  return installBaoApiBridge(token);
 }
-
 function installMediaBridge(): void {
   if (mediaObserver) return;
   const rewrite = (element: Element) => {
     if (!(element instanceof HTMLMediaElement) && !(element instanceof HTMLImageElement) && !(element instanceof HTMLSourceElement)) return;
     const value = element.getAttribute('src');
     if (!value || !value.startsWith('/media/')) return;
-    element.crossOrigin = 'anonymous';
-    element.setAttribute('src', API_BASE + value);
+    if (element instanceof HTMLMediaElement || element instanceof HTMLImageElement) element.crossOrigin = 'anonymous';
+    element.setAttribute('src', BAO_API_BASE + value);
   };
   mediaObserver = new MutationObserver((records) => {
     for (const record of records) {

@@ -1,6 +1,12 @@
 // VI dictionary (field fragmentation, key = Chinese original text).
 // Override: components/settings/* + shortcuts/ShortcutsDialog + media/MediaCleanupDialog.
 export default {
+  '常规服务密钥保存在应用服务器 .env.local（已 gitignore）；VieNeu 客户 key 只留在此浏览器，生成语音时才发送。': 'API key dịch vụ thường được lưu trong .env.local trên máy chủ ứng dụng (đã gitignore); key VieNeu của khách hàng chỉ lưu trong trình duyệt này và chỉ gửi khi tạo giọng nói.',
+  '本浏览器': 'Trình duyệt này',
+  '连接成功 · 鉴权通过': 'Kết nối thành công · xác thực thành công',
+  '已读取 {n} 个模型': 'Đã đọc {n} model',
+  '接口未返回模型列表': 'API không trả danh sách model',
+  '{n}ms': '{n} ms',
   '当前版本号：{version}': 'Phiên bản hiện tại: {version}',
   '检查更新': 'Kiểm tra cập nhật',
   '检查中…': 'Đang kiểm tra…',
