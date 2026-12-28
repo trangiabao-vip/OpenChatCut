@@ -24,6 +24,11 @@ import { LocalModelPackPane } from './LocalModelPackPane';
 import { SemanticModelPackPane } from './SemanticModelPackPane';
 import { SettingsNoteAction } from './SettingsNoteAction.tsx';
 import {
+  loadStyledVideoRenderTarget,
+  saveStyledVideoRenderTarget,
+  type StyledVideoRenderTarget,
+} from '../../agent/settings/styledVideoRenderTarget';
+import {
   fieldPlaceholder, isModelField, localSecretConfigured, modelValue, readLocalSecret, selectOptionLabel, selectOptions, vendorConfigured,
   type KeyStatusResponse, type SelectOption, type SettingsField, type SettingsVendorPage,
   type StagedValues as Values,
@@ -87,6 +92,7 @@ export function VendorPane({ page, hint, ctx }: {
   );
   if (page.connection === 'xai-oauth') return <XaiOauthVendorPane page={page} hint={hint} ctx={ctx} />;
   if (page.key === 'llm/vision') return <VisionModelPane />;
+  if (page.kind === 'client-render') return <StyledVideoRenderPane />;
   if (page.kind === 'local-models') return <LocalModelsPane page={page} fields={page.fields} ctx={ctx} />;
   const on = vendorConfigured(ctx.status, page, ctx.codex.status, ctx.copilot.status, ctx.claudeCode.status);
   return (
@@ -155,6 +161,64 @@ function CodexVendorPane({ page, hint, ctx }: {
             rawOverrides={capabilityOverridesValue(ctx)}
             onChange={(value) => ctx.onStage(CAPABILITY_OVERRIDE_FIELD, value)} />
         )}
+      </section>
+    </div>
+  );
+}
+
+
+function StyledVideoRenderPane() {
+  const [target, setTarget] = useState<StyledVideoRenderTarget>(loadStyledVideoRenderTarget);
+  const choose = (next: StyledVideoRenderTarget): void => {
+    // The customer companion is deliberately disabled until its health check and
+    // file handoff are implemented. Never let the UI claim that a local render ran.
+    if (next === 'customer-companion') return;
+    setTarget(next);
+    saveStyledVideoRenderTarget(next);
+  };
+  return (
+    <div style={pane}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <VendorIcon vendor="localdisk" size={18} />
+          <b style={{ fontSize: 13 }}>99 Style · Nơi chạy</b>
+          <span style={{ fontSize: 11, color: ON }}>Mặc định</span>
+        </div>
+        <div style={{ fontSize: 11.5, color: theme.textDim, marginTop: 3, paddingLeft: 26 }}>
+          Chọn nơi chạy workflow Không AI (99 Style). Thiết lập này chỉ lưu trên trình duyệt hiện tại.
+        </div>
+      </div>
+      <section style={fieldCardBox}>
+        <div style={pageNote}>Video 99 Style hiện được tạo trên máy chủ Bao; nút xuất video vẫn dùng máy của khách.</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 11 }}>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer' }}>
+            <input
+              type="radio"
+              name="styled-video-render-target"
+              checked={target === 'bao-server'}
+              onChange={() => choose('bao-server')}
+              style={{ marginTop: 2, accentColor: theme.accent }}
+            />
+            <span>
+              <b style={{ display: 'block', fontSize: 12 }}>VPS Bao</b>
+              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>Đang hoạt động và là lựa chọn an toàn mặc định.</span>
+            </span>
+          </label>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, opacity: 0.55, cursor: 'not-allowed' }}>
+            <input
+              type="radio"
+              name="styled-video-render-target"
+              checked={target === 'customer-companion'}
+              disabled
+              onChange={() => choose('customer-companion')}
+              style={{ marginTop: 2 }}
+            />
+            <span>
+              <b style={{ display: 'block', fontSize: 12 }}>Máy khách (cần Bao Studio Companion)</b>
+              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>Chưa kết nối. Cài Companion trên máy khách để bật chạy local.</span>
+            </span>
+          </label>
+        </div>
       </section>
     </div>
   );

@@ -243,6 +243,7 @@ export function vendorConfigured(
   copilotStatus?: CopilotAgentStatus | null,
   claudeCodeStatus?: ClaudeCodeAgentStatus | null,
 ): boolean {
+  if (page.key === 'agent/styled-video-render') return true;
   if (page.connection === 'codex') {
     return Boolean(codexStatus?.installed && codexStatus.account?.type === 'chatgpt');
   }
