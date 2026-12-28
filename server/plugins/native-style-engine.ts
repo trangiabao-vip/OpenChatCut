@@ -184,6 +184,23 @@ async function renderOpenVideoHarness(style: CatalogStyle, scenes: Scene[], dura
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error(`OpenVideoHarness source slug is missing for ${style.id}`);
     const source = join(root, 'styles', slug);
     await access(join(source, 'swatch.js'));
+    const prepUv = process.env.OPEN_VIDEO_HARNESS_UV_BIN || (process.platform === 'linux' ? '/root/.local/bin/uv' : 'uv');
+    const prepEnv = {
+      PATH: dirname(prepUv) + ':' + (process.env.PATH || ''),
+      PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH || join(process.env.HOME || '/root', '.cache/ms-playwright'),
+    };
+    // The upstream renderer writes generated custom WAVs under the repository root,
+    // while this adapter renders a staged copy. Generate them before copying so
+    // relative sfx/*.wav paths in events.json remain available in the stage.
+    try {
+      const events = await readFile(join(source, 'events.json'), 'utf8');
+      if (events.includes(String.fromCharCode(34) + 'sfx/')) {
+        await run(prepUv, ['run','-q','--no-project','--with','numpy','--with','scipy','python',
+          join(root, 'styles/_swatch/custom_sfx.py'), slug], root, prepEnv, 120_000);
+      }
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
     await cp(source, join(work, slug), { recursive: true });
     const sourceDir = join(work, slug);
     const uv = process.env.OPEN_VIDEO_HARNESS_UV_BIN || (process.platform === 'linux' ? '/root/.local/bin/uv' : 'uv');
