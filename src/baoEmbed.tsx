@@ -45,7 +45,10 @@ function installMediaBridge(): void {
     if (!(element instanceof HTMLMediaElement) && !(element instanceof HTMLImageElement) && !(element instanceof HTMLSourceElement)) return;
     const value = element.getAttribute('src');
     if (!value || !value.startsWith('/media/')) return;
-    element.crossOrigin = 'anonymous';
+    const mediaOwner = element instanceof HTMLSourceElement ? element.parentElement : element;
+    if (mediaOwner instanceof HTMLMediaElement || mediaOwner instanceof HTMLImageElement) {
+      mediaOwner.crossOrigin = 'anonymous';
+    }
     element.setAttribute('src', API_BASE + value);
   };
   mediaObserver = new MutationObserver((records) => {

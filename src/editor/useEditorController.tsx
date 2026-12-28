@@ -38,7 +38,7 @@ export interface EditorProps {
 
 function useEditorBaseStage({ initial, project }: EditorProps) {
   const t = useT();
-  const editor = useEditor(initial);
+  const editor = useEditor(initial, project.id);
   useAutoMusicAnalysis(editor.doc.assets);
   const selection = useEditorSelectionState(editor.state, editor.doc, editor.commands, project.id);
   return { ...editor, selection, t };

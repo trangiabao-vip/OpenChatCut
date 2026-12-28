@@ -8,7 +8,7 @@ import {
 } from './app/appShell';
 import { AppSplash, DashboardRoute, EditorRoute } from './app/AppViews';
 import { BaoLoginGate } from './components/auth/BaoLoginGate';
-import { getBaoStudioToken, subscribeBaoStudioToken, setBaoStudioToken } from './baoStudioSession';
+import { getBaoStudioToken, subscribeBaoStudioToken } from './baoStudioSession';
 import { useInferenceWarmup } from './hooks/useInferenceWarmup';
 import { useUiScaleShortcuts } from './hooks/useUiScaleShortcuts';
 

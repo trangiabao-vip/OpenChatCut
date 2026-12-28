@@ -10,6 +10,9 @@ let reloadCalls = 0;
 
 const { handleExternalBridgeAttemptError } = await import('./external-bridge-attempt-error.ts');
 const { EditorBridgeRequestError } = await import('./external-bridge-registration.ts');
+const registrationLost = new EditorBridgeRequestError('poll', 409, 'registration-lost');
+assert.equal(registrationLost.code, 'registration-lost');
+assert.match(registrationLost.message, /registration-lost/);
 
 function bridgeError(operation: string, status: number): unknown {
   return new EditorBridgeRequestError(operation, status);

@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import {
   getAuth, GoogleAuthProvider,
-  signInWithPopup,
+  getRedirectResult, signInWithPopup, signInWithRedirect,
   signOut,
   setPersistence,
   browserLocalPersistence
@@ -33,6 +33,18 @@ export async function signInWithGoogle() {
   const result = await signInWithPopup(auth, googleProvider);
   const idToken = await result.user.getIdToken();
   return { user: result.user, idToken };
+}
+
+export async function startGoogleRedirectSignIn() {
+  await authReady;
+  await signInWithRedirect(auth, googleProvider);
+}
+
+export async function completeGoogleRedirectSignIn() {
+  await authReady;
+  const result = await getRedirectResult(auth);
+  if (!result) return null;
+  return { user: result.user, idToken: await result.user.getIdToken() };
 }
 
 export async function firebaseSignOut() {

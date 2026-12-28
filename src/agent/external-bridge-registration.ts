@@ -7,12 +7,14 @@ const EDITOR_REGISTRATION_CAPABILITY_HEADER = 'X-OpenChatCut-Editor-Registration
 export class EditorBridgeRequestError extends Error {
   readonly operation: string;
   readonly status: number;
+  readonly code?: string;
 
-  constructor(operation: string, status: number) {
-    super(`${operation} failed: HTTP ${status}`);
+  constructor(operation: string, status: number, code?: string) {
+    super(`${operation} failed: HTTP ${status}${code ? ` (${code})` : ''}`);
     this.name = 'EditorBridgeRequestError';
     this.operation = operation;
     this.status = status;
+    this.code = code;
   }
 }
 

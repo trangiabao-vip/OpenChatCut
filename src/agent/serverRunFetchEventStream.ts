@@ -26,7 +26,6 @@ export class FetchServerRunEventStream extends EventTarget implements ServerRunE
   private readonly fetchImpl: typeof fetch;
   private readonly url: string;
   private readonly capability: string;
-  private readonly initialCursor: number;
   private closed = false;
   private terminalEventSeen = false;
   private lastEventId: string;
@@ -42,7 +41,6 @@ export class FetchServerRunEventStream extends EventTarget implements ServerRunE
     }
     this.fetchImpl = input.fetch ?? fetch;
     this.capability = input.capability;
-    this.initialCursor = input.after;
     this.lastEventId = String(input.after);
     this.url = `/api/agent-runs/${input.runId}/events?projectId=${encodeURIComponent(input.projectId)}&after=${input.after}`;
     queueMicrotask(() => { void this.connect(); });

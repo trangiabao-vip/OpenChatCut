@@ -1,6 +1,19 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { setBaoStudioToken } from '../../baoStudioSession';
-import { signInWithGoogle } from '../../firebase';
+import { completeGoogleRedirectSignIn, signInWithGoogle, startGoogleRedirectSignIn } from '../../firebase';
+
+async function exchangeGoogleIdToken(idToken: string): Promise<string> {
+  const response = await fetch('/api/bao-login-google', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ idToken }),
+  });
+  const data = (await response.json().catch(() => ({}))) as { token?: string; error?: string };
+  if (!response.ok || !data.token) {
+    throw new Error(data.error && data.error !== 'bao_studio_unavailable' ? data.error : `Đăng nhập Google thất bại (HTTP ${response.status})`);
+  }
+  return data.token;
+}
 
 const GoogleIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -24,6 +37,35 @@ export function BaoLoginGate({ onSuccess }: { onSuccess: () => void }) {
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const onSuccessRef = useRef(onSuccess);
+  onSuccessRef.current = onSuccess;
+
+  useEffect(() => {
+    let active = true;
+    void completeGoogleRedirectSignIn().then(async (googleResult) => {
+      if (!active || !googleResult) return;
+      setGoogleBusy(true);
+      try {
+        const token = await exchangeGoogleIdToken(googleResult.idToken);
+        if (!active) return;
+        setBaoStudioToken(token);
+        void fetch('/api/openmontage/provider-key-sync', { method: 'POST' }).catch(() => {});
+        onSuccessRef.current();
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        if (active) setGoogleBusy(false);
+      }
+    }).catch((err: unknown) => {
+      if (!active) return;
+      const code = (err as { code?: string } | null)?.code || '';
+      const message = code === 'auth/unauthorized-domain'
+        ? 'Tên miền này chưa được thêm vào Firebase Authorized domains.'
+        : err instanceof Error ? err.message : String(err);
+      setError(message);
+    });
+    return () => { active = false; };
+  }, []);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -58,16 +100,8 @@ export function BaoLoginGate({ onSuccess }: { onSuccess: () => void }) {
     setError(null);
     try {
       const googleResult = await signInWithGoogle();
-      const response = await fetch('/api/bao-login-google', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken: googleResult.idToken }),
-      });
-      const data = (await response.json().catch(() => ({}))) as { token?: string; error?: string };
-      if (!response.ok || !data.token) {
-        throw new Error(data.error && data.error !== 'bao_studio_unavailable' ? data.error : `Đăng nhập Google thất bại (HTTP ${response.status})`);
-      }
-      setBaoStudioToken(data.token);
+      const token = await exchangeGoogleIdToken(googleResult.idToken);
+      setBaoStudioToken(token);
       void fetch('/api/openmontage/provider-key-sync', { method: 'POST' }).catch(() => {});
       onSuccess();
     } catch (err) {
@@ -89,10 +123,8 @@ export function BaoLoginGate({ onSuccess }: { onSuccess: () => void }) {
     setGoogleBusy(true);
     setError(null);
     try {
-      const { signInWithRedirect, getRedirectResult, auth, googleProvider } = await import('../../firebase');
-      await signInWithRedirect(auth, googleProvider);
-      // Page will redirect to Google, then back here
-      // On return, getRedirectResult will be called in App.tsx or appShell
+      await startGoogleRedirectSignIn();
+      // The login gate consumes Firebase's redirect result when the page returns.
     } catch (err) {
       const code = (err as { code?: string } | null)?.code || '';
       let msg = err instanceof Error ? err.message : String(err);
