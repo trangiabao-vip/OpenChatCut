@@ -23,22 +23,28 @@ const scenePlan = (style: (typeof VIDEO_STYLES)[number]) => {
   const group = String((style as any).sourceGroup ?? 'lemo-opuscar');
   return [
     {
+      kind: 'chat',
       title: 'Lời mời cụ thể',
       caption: 'Mời đi chơi bằng thời gian và địa điểm rõ ràng.',
       visualDirection: 'Tin nhắn xuất hiện từng dòng; lịch và địa điểm được nhấn bằng màu chủ đạo.',
       narration: 'Mời đi chơi bằng thời gian và địa điểm rõ ràng.',
       illustration: 'conversation',
+      assets: [{ type: 'phone', label: 'Tin nhắn' }],
+      data: { messages: ['Chiều thứ Bảy đi cà phê nhé?', 'Quán gần công viên, 3 giờ'] },
       seconds: 1,
       styleId: style.id,
       sourceGroup: group,
       language: 'vi',
     },
     {
+      kind: 'choices',
       title: 'Tạo cảm giác thoải mái',
       caption: 'Để người ấy có quyền chọn, cuộc hẹn sẽ tự nhiên hơn.',
       visualDirection: 'Hai lựa chọn hiện thành thẻ; chuyển động camera nhẹ sang cảnh kết luận.',
       narration: 'Để người ấy có quyền chọn, cuộc hẹn sẽ tự nhiên hơn.',
       illustration: 'rings',
+      assets: [{ type: 'calendar', label: 'Lịch' }],
+      data: { choices: ['Thứ Bảy · 15:00', 'Chủ Nhật · 10:00'] },
       seconds: 1,
       styleId: style.id,
       sourceGroup: group,
