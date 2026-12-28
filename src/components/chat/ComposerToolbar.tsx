@@ -70,7 +70,7 @@ export function ComposerToolbar({
           title="Model mặc định do Bao Studio quản lý"
           style={{ height: 28, minWidth: 0, maxWidth: 196, display: 'flex', alignItems: 'center', gap: 4, padding: '0 6px', borderRadius: 4, color: contextNearLimit ? theme.gold : theme.textDim, fontSize: 11, flexShrink: 1 }}>
           <Icon name="cloud" size={13} />
-          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Nemo</span>
+          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Gemini 2.5 Flash</span>
           {contextLabel && <span className="cc-chat-context-label" style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', fontSize: 10 }}>{contextLabel}</span>}
         </span>
         <span className="cc-composer-secondary">

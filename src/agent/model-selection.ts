@@ -121,7 +121,7 @@ function apiChoices(
     backend: 'api',
     provider: 'openrouter',
     providerLabel: 'Bao Studio',
-    model: 'Nemo',
+    model: 'google/gemini-2.5-flash',
     capabilities: modelCapabilities(identity),
   }];
 }
