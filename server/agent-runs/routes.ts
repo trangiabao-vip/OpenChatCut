@@ -354,12 +354,12 @@ async function handleDraftStore(req: IncomingMessage, res: ServerResponse, runId
     return;
   }
   const rawBody = typeof artifact.body === 'string' ? artifact.body : '';
-  const accepted = await storeAgentArtifact({
-    version: 1,
+  const draftRecord = {
+    version: 1 as const,
     artifactId: typeof artifact.artifactId === 'string' ? artifact.artifactId : '',
     projectId,
     runId,
-    kind: 'server-run-draft',
+    kind: 'server-run-draft' as const,
     // Recompute server-side: never trust client-claimed digests/sizes.
     bodySha256: await sha256Text(rawBody),
     originalBytes: new TextEncoder().encode(rawBody).byteLength,
@@ -370,7 +370,16 @@ async function handleDraftStore(req: IncomingMessage, res: ServerResponse, runId
     body: rawBody,
     ...(typeof artifact.toolCallId === 'string' ? { toolCallId: artifact.toolCallId } : {}),
     ...(typeof artifact.toolName === 'string' ? { toolName: artifact.toolName } : {}),
-  });
+  };
+  // Run creation mirrors the durable sidecar asynchronously. The browser can
+  // post its initial draft in the same tick, so briefly retry only while the
+  // in-memory run still exists; permanent validation failures still return 409.
+  let accepted = false;
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    accepted = await storeAgentArtifact(draftRecord);
+    if (accepted || !getRun(runId)) break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
   if (!accepted) {
     sendJson(res, 409, { error: 'draft artifact was rejected (invalid, duplicate, or over the limit)' });
     return;
