@@ -93,9 +93,10 @@ try {
   assert.equal(progress.length, 2);
 
   const originalWindow = (globalThis as unknown as { window?: unknown }).window;
-  (globalThis as unknown as { window: { localStorage: { getItem: () => string; setItem: () => void } } }).window = {
-    localStorage: { getItem: () => 'customer-companion', setItem: () => undefined },
-  };
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: { localStorage: { getItem: () => 'customer-companion', setItem: () => undefined } },
+  });
   calls.length = 0;
   globalThis.fetch = async (input, init) => {
     const url = String(input);
@@ -125,7 +126,7 @@ try {
     ? 'companion' : call.url.startsWith('/upload?') ? 'upload' : 'verify'),
     ['companion', 'companion', 'upload', 'verify']);
   if (originalWindow === undefined) delete (globalThis as unknown as { window?: unknown }).window;
-  else (globalThis as unknown as { window?: unknown }).window = originalWindow;
+  else Object.defineProperty(globalThis, 'window', { configurable: true, value: originalWindow });
 
   globalThis.fetch = async () => {
     throw new DOMException('Local renderer timed out', 'TimeoutError');
