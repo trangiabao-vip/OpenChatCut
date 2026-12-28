@@ -92,6 +92,41 @@ try {
     'both renderer and MP4 verification requests are bounded');
   assert.equal(progress.length, 2);
 
+  const originalWindow = (globalThis as unknown as { window?: unknown }).window;
+  (globalThis as unknown as { window: { localStorage: { getItem: () => string; setItem: () => void } } }).window = {
+    localStorage: { getItem: () => 'customer-companion', setItem: () => undefined },
+  };
+  calls.length = 0;
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    calls.push({ url, init });
+    if (url === 'http://127.0.0.1:5199/generate/video-local') {
+      return Response.json({
+        ok: true, url: '/media/uploads/companion.mp4', renderer: 'OpenChatCut',
+        durationSeconds: 1, sizeBytes: 123,
+      });
+    }
+    if (url === 'http://127.0.0.1:5199/media/uploads/companion.mp4') {
+      return new Response(new Blob(['mp4'], { type: 'video/mp4' }), { status: 200 });
+    }
+    if (url.startsWith('/upload?name=')) {
+      return Response.json({ path: '/media/uploads/uploaded-companion.mp4' });
+    }
+    return new Response(new Uint8Array([
+      0, 0, 0, 16, 0x66, 0x74, 0x79, 0x70,
+      0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0,
+    ]), { status: 206, headers: { 'content-type': 'video/mp4' } });
+  };
+  const companionResult = await renderStyledVideo(args, { ...ctx, onToolProgress: () => undefined }) as Record<string, unknown>;
+  assert.equal(companionResult.ok, true);
+  assert.equal(companionResult.downloadUrl, '/media/uploads/uploaded-companion.mp4');
+  assert.match(String(companionResult.renderer), /customer Companion/);
+  assert.deepEqual(calls.map((call) => call.url.startsWith('http://127.0.0.1:5199')
+    ? 'companion' : call.url.startsWith('/upload?') ? 'upload' : 'verify'),
+    ['companion', 'companion', 'upload', 'verify']);
+  if (originalWindow === undefined) delete (globalThis as unknown as { window?: unknown }).window;
+  else (globalThis as unknown as { window?: unknown }).window = originalWindow;
+
   globalThis.fetch = async () => {
     throw new DOMException('Local renderer timed out', 'TimeoutError');
   };

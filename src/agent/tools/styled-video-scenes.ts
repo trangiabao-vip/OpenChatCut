@@ -2,6 +2,10 @@ import { drawings } from '../../library/styledSceneArtwork';
 import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
 import type { AgentContext } from '../context';
 import { createStyledVideoProject } from './styled-video-project';
+import {
+  loadStyledVideoRenderTarget,
+  STYLED_VIDEO_COMPANION_ORIGIN,
+} from '../settings/styledVideoRenderTarget';
 
 type Scene = { title: string; caption: string; visualDirection: string; narration: string; soundCue?: string; language?: string; illustration: string; seconds: number };
 type StyledScene = Scene & { styleId: string; sourceGroup?: string };
@@ -87,7 +91,11 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
   if (plannedDuration !== durationSeconds) return { error: 'Scene durations total ' + plannedDuration + 's, but the requested video is ' + durationSeconds + 's.' };
   const startedAt = Date.now();
   try {
-    ctx.onToolProgress?.('Rendering this style on the VPS CPU…');
+    const renderTarget = loadStyledVideoRenderTarget();
+    const usingCompanion = renderTarget === 'customer-companion';
+    ctx.onToolProgress?.(usingCompanion
+      ? 'Rendering this style on the customer machine CPU…'
+      : 'Rendering this style on the VPS CPU…');
     // Bound the renderer request and response body so a broken local renderer
     // settles the Agent tool instead of leaving its run pending indefinitely.
     const renderTimeoutMs = Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
@@ -98,13 +106,39 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
     let response: Response;
     let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number; width?: number; height?: number; error?: string };
     try {
-      response = await fetch('/generate/video-local', {
+      const renderOrigin = usingCompanion ? STYLED_VIDEO_COMPANION_ORIGIN : '';
+      response = await fetch(renderOrigin + '/generate/video-local', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes }),
         signal: renderController.signal,
       });
       result = await response.json() as typeof result;
+      if (usingCompanion && response.ok && result.ok && result.url?.startsWith('/media/uploads/')) {
+        const localFile = await fetch(STYLED_VIDEO_COMPANION_ORIGIN + result.url, {
+          cache: 'no-store',
+          signal: renderController.signal,
+        });
+        if (!localFile.ok) throw new Error('Companion returned a video that could not be downloaded.');
+        const blob = await localFile.blob();
+        if (!blob.size || !blob.type.includes('video/mp4')) throw new Error('Companion returned an invalid MP4.');
+        const upload = await fetch('/upload?name=' + encodeURIComponent('styled-companion-' + Date.now() + '.mp4'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'video/mp4' },
+          body: blob,
+          signal: renderController.signal,
+        });
+        const uploaded = await upload.json().catch(() => null) as { path?: string; error?: string } | null;
+        if (!upload.ok || !uploaded?.path?.startsWith('/media/uploads/')) {
+          throw new Error(uploaded?.error ?? 'Could not transfer the Companion MP4 to Results.');
+        }
+        result = {
+          ...result,
+          url: uploaded.path,
+          sizeBytes: blob.size,
+          renderer: (result.renderer ?? 'OpenChatCut local renderer') + ' · customer Companion',
+        };
+      }
     } finally {
       clearTimeout(renderTimer);
     }
@@ -144,7 +178,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
           engineLabel: renderer + ' · ' + (sourceGroup ?? 'lemo-opuscar') + ' style rules', outputSize: result.sizeBytes ?? null,
           processedFrames: Math.round(result.durationSeconds * 30), totalFrames: Math.round(result.durationSeconds * 30),
           progressDetail: null, qaStatus: 'MP4 signature verified', error: null, costUsd: 0,
-          costNote: 'Render trên VPS — không phát sinh phí API video' });
+          costNote: usingCompanion ? 'Render trên máy khách bằng Bao Studio Companion — không phát sinh phí API video' : 'Render trên VPS — không phát sinh phí API video' });
       } catch { /* A local history write must not hide a verified server result. */ }
     }
     let project: Awaited<ReturnType<typeof createStyledVideoProject>> | null = null;
@@ -169,8 +203,11 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       ...(project ? { projectId: project.projectId, projectName: project.projectName, editorUrl: project.editorUrl, sceneClipCount: project.clipCount } : {}),
       ...(projectError ? { projectError } : {}),
       note: project
-        ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original project was left unchanged.`
-        : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error') };
+        ? 'Verified MP4 ' + (usingCompanion ? 'rendered on the customer machine and uploaded to Results' : 'saved')
+          + '. A new editable project contains ' + project.clipCount + ' timeline clips; narration and captions are baked into the MP4. The original project was left unchanged.'
+        : (usingCompanion
+          ? 'Verified MP4 rendered on the customer machine and uploaded to Results, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error')
+          : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error')) };
 
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

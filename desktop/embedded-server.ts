@@ -86,7 +86,8 @@ export async function startEmbeddedServer(distDir: string): Promise<EmbeddedServ
   app.use((req, res, next) => {
     const origin = req.headers.origin;
     const allowedEditorOrigin = configuredEditorOrigin();
-    if (typeof origin === 'string' && allowedEditorOrigin && origin === allowedEditorOrigin) {
+    const companionOrigins = new Set(['https://ai.baobaooo.com', allowedEditorOrigin].filter(Boolean));
+    if (typeof origin === 'string' && companionOrigins.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Credentials', 'true');
       res.setHeader('Vary', 'Origin');
@@ -100,6 +101,22 @@ export async function startEmbeddedServer(distDir: string): Promise<EmbeddedServ
       }
     }
     next();
+  });
+
+  app.use('/companion/health', (req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end(JSON.stringify({
+      ok: true,
+      product: 'Bao Studio Companion',
+      version: 'desktop-embedded',
+      renderer: 'OpenChatCut local FFmpeg renderer',
+    }));
   });
 
   // Authorize the renderer request before the proxy can inject the provider key.

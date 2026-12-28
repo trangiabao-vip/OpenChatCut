@@ -1,5 +1,5 @@
 // Provider configuration page, field rendering, and connection tests.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { theme, themeAlpha } from '../../theme';
 import { t, useT } from '../../i18n/locale';
 import { VendorIcon } from './vendorIcons';
@@ -25,6 +25,7 @@ import { SemanticModelPackPane } from './SemanticModelPackPane';
 import { SettingsNoteAction } from './SettingsNoteAction.tsx';
 import {
   loadStyledVideoRenderTarget,
+  probeStyledVideoCompanion,
   saveStyledVideoRenderTarget,
   type StyledVideoRenderTarget,
 } from '../../agent/settings/styledVideoRenderTarget';
@@ -169,27 +170,46 @@ function CodexVendorPane({ page, hint, ctx }: {
 
 function StyledVideoRenderPane() {
   const [target, setTarget] = useState<StyledVideoRenderTarget>(loadStyledVideoRenderTarget);
+  const [companion, setCompanion] = useState<{ checking: boolean; available: boolean; renderer?: string }>({
+    checking: true, available: false,
+  });
+  useEffect(() => {
+    let alive = true;
+    void probeStyledVideoCompanion().then((status) => {
+      if (alive) setCompanion({ checking: false, available: status.available, renderer: status.renderer });
+    });
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => {
+    if (!companion.checking && !companion.available && target === 'customer-companion') {
+      setTarget('bao-server');
+      saveStyledVideoRenderTarget('bao-server');
+    }
+  }, [companion.available, companion.checking, target]);
   const choose = (next: StyledVideoRenderTarget): void => {
-    // The customer companion is deliberately disabled until its health check and
-    // file handoff are implemented. Never let the UI claim that a local render ran.
-    if (next === 'customer-companion') return;
+    if (next === 'customer-companion' && !companion.available) return;
     setTarget(next);
     saveStyledVideoRenderTarget(next);
   };
+  const companionLabel = companion.checking
+    ? 'Đang kiểm tra Companion…'
+    : companion.available
+      ? 'Đã kết nối · ' + (companion.renderer ?? 'local renderer')
+      : 'Chưa kết nối';
   return (
     <div style={pane}>
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <VendorIcon vendor="localdisk" size={18} />
           <b style={{ fontSize: 13 }}>99 Style · Nơi chạy</b>
-          <span style={{ fontSize: 11, color: ON }}>Mặc định</span>
+          <span style={{ fontSize: 11, color: companion.available ? ON : theme.textDim }}>{companionLabel}</span>
         </div>
         <div style={{ fontSize: 11.5, color: theme.textDim, marginTop: 3, paddingLeft: 26 }}>
           Chọn nơi chạy workflow Không AI (99 Style). Thiết lập này chỉ lưu trên trình duyệt hiện tại.
         </div>
       </div>
       <section style={fieldCardBox}>
-        <div style={pageNote}>Video 99 Style hiện được tạo trên máy chủ Bao; nút xuất video vẫn dùng máy của khách.</div>
+        <div style={pageNote}>VPS Bao tạo video mặc định. Khi Companion kết nối, scene sẽ render bằng CPU máy khách rồi MP4 được tải về Results.</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 11 }}>
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer' }}>
             <input
@@ -204,18 +224,20 @@ function StyledVideoRenderPane() {
               <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>Đang hoạt động và là lựa chọn an toàn mặc định.</span>
             </span>
           </label>
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, opacity: 0.55, cursor: 'not-allowed' }}>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, opacity: companion.available ? 1 : 0.55, cursor: companion.available ? 'pointer' : 'not-allowed' }}>
             <input
               type="radio"
               name="styled-video-render-target"
               checked={target === 'customer-companion'}
-              disabled
+              disabled={!companion.available}
               onChange={() => choose('customer-companion')}
-              style={{ marginTop: 2 }}
+              style={{ marginTop: 2, accentColor: theme.accent }}
             />
             <span>
-              <b style={{ display: 'block', fontSize: 12 }}>Máy khách (cần Bao Studio Companion)</b>
-              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>Chưa kết nối. Cài Companion trên máy khách để bật chạy local.</span>
+              <b style={{ display: 'block', fontSize: 12 }}>Máy khách (Bao Studio Companion)</b>
+              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>
+                {companion.available ? 'Scene sẽ render bằng CPU trên máy khách.' : 'Cài và mở Bao Studio Companion để bật lựa chọn này.'}
+              </span>
             </span>
           </label>
         </div>
