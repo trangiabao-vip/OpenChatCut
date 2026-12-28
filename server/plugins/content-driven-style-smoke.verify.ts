@@ -15,7 +15,8 @@ process.env.OPENCHATCUT_FFPROBE = '/usr/bin/ffprobe';
 const representatives = new Map<string, (typeof VIDEO_STYLES)[number]>();
 for (const style of VIDEO_STYLES) {
   const group = String((style as any).sourceGroup ?? 'lemo-opuscar');
-  if (!representatives.has(group)) representatives.set(group, style);
+  const sourceId = String((style as any).sourceDetails?.sourceStyleId ?? '');
+  if (!representatives.has(group) || (group === 'stickman-director' && sourceId === 'B1')) representatives.set(group, style);
 }
 assert.equal(representatives.size, 7, 'expected all seven source groups');
 
@@ -60,6 +61,7 @@ for (const [group, style] of representatives) {
   assert.equal(rendered.sceneModel, 'shared-scene-json-v1');
   const sourceId = String((style as any).sourceDetails?.sourceStyleId ?? (style as any).sourceDetails?.slug ?? style.id);
   assert.equal(rendered.styleAdapter, group + '/' + sourceId);
+  if (group === 'stickman-director' && sourceId === 'B1') assert.equal(rendered.sourceRenderer, 'StickmanVideoDirector/B1/CodeEngine');
   const path = join(uploadDir(), basename(rendered.url));
   try {
     const bytes = await readFile(path);

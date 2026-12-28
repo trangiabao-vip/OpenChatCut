@@ -281,6 +281,116 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
 
 
 
+async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], duration: number) {
+  const root = join(PACKS, 'stickman-video-director');
+  const engine = join(root, 'skills/directing-stickman-videos/scripts/autopilot.mjs');
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b1-'));
+  try {
+    const voiceFiles: Array<{ path: string; start: number }> = [];
+    const captions: Array<{ start: number; end: number; text: string }> = [];
+    const voices: Record<string, string> = {
+      vi: 'vi-vn-x-south', en: 'en-us', zh: 'zh', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de',
+    };
+    let cursor = 0;
+    const ascii = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^\x00-\x7F]/g, '').trim();
+    const shortTitle = (value: string) => ascii(value).toUpperCase().slice(0, 38) || 'STICKMAN STORY';
+    const shortDirection = (value: string) => ascii(value).toUpperCase().slice(0, 42) || 'CLEAR STORY';
+    const propFor = (scene: Scene, index: number) => {
+      if (scene.kind === 'chat') return 'idea-note-crayon.png';
+      if (scene.kind === 'choices' || scene.kind === 'timeline' || scene.kind === 'steps') return 'calendar-crayon.png';
+      if (scene.kind === 'diagram') return 'idea-bulb-crayon.png';
+      if (scene.kind === 'character_action') return 'camera-handdrawn.png';
+      return index % 2 ? 'idea-note-crayon.png' : 'idea-bulb-crayon.png';
+    };
+    for (const [index, scene] of scenes.entries()) {
+      const voice = join(work, 'voice-' + index + '.wav');
+      const lang = voices[scene.language ?? 'vi'] ?? voices.vi;
+      await run('/usr/bin/espeak-ng', ['-v', lang, '-s', '170', '-a', '150', '-w', voice, scene.narration], work);
+      voiceFiles.push({ path: voice, start: cursor });
+      captions.push({ start: Math.round((cursor + 0.05) * 1000) / 1000, end: Math.round((cursor + scene.seconds - 0.05) * 1000) / 1000, text: scene.caption });
+      cursor += scene.seconds;
+    }
+    const narrationWav = join(work, 'narration.wav');
+    const audioArgs = ['-nostdin', '-v', 'error', '-y'];
+    for (const item of voiceFiles) audioArgs.push('-i', item.path);
+    const audioFilters = voiceFiles.map((item, index) => {
+      const delay = Math.round(item.start * 1000);
+      return '[' + index + ':a]adelay=' + delay + '|' + delay + ',apad=whole_dur=' + duration + '[v' + index + ']';
+    });
+    const mixed = voiceFiles.map((_, index) => '[v' + index + ']').join('');
+    audioFilters.push(mixed + 'amix=inputs=' + voiceFiles.length + ':duration=longest:normalize=0,alimiter=limit=0.95[a]');
+    audioArgs.push('-filter_complex', audioFilters.join(';'), '-map', '[a]', '-t', String(duration),
+      '-ar', '48000', '-ac', '2', narrationWav);
+    await run(ffmpegBin(), audioArgs, work);
+    const narration = join(work, 'narration.m4a');
+    await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-i', narrationWav, '-c:a', 'aac', '-b:a', '128k', '-t', String(duration), narration], work);
+    const ambience = join(work, 'ambience.wav');
+    await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-f', 'lavfi',
+      '-i', 'anoisesrc=color=white:amplitude=0.003:duration=' + duration,
+      '-ar', '48000', '-ac', '2', ambience], work);
+
+    const shots: Array<Record<string, unknown>> = [];
+    cursor = 0;
+    for (const [index, scene] of scenes.entries()) {
+      const start = cursor;
+      const end = Math.min(duration, cursor + scene.seconds);
+      const poseX = index % 2 ? 70 : 690;
+      const propX = index % 2 ? 720 : 120;
+      const poseY = 35;
+      const propY = 285;
+      const propW = scene.kind === 'chat' ? 220 : 190;
+      const motionReason = 'Story action for ' + shortTitle(scene.title);
+      const poseId = 'shot' + index + '-pose';
+      const propId = 'shot' + index + '-prop';
+      const localEnd = Math.max(0.2, end - start);
+      const layers: Array<Record<string, unknown>> = [
+        { type: 'text', text: shortTitle(scene.title), x: 95, y: 110, size: 56, bold: true },
+        { type: 'text', text: shortDirection(scene.visualDirection), x: 95, y: 180, size: 40, bold: true, color: '#EC4338' },
+        { type: 'pose', id: poseId, pose: index % 3, x: poseX, y: poseY, w: 445,
+          motion: { role: 'actor', reason: motionReason },
+          keys: [{ t: 0, x: poseX, y: poseY, w: 445 }, { t: localEnd, x: poseX + (index % 2 ? 10 : -10), y: poseY, w: 445 }] },
+        { type: 'image', id: propId, path: '@b1/' + propFor(scene, index), x: propX, y: propY, w: propW,
+          motion: { role: 'prop', reason: motionReason + '; prop reveal' },
+          keys: [{ t: 0, x: propX, y: propY, w: propW, angle: index % 2 ? -0.05 : 0.04 },
+            { t: localEnd, x: propX + (index % 2 ? -24 : 24), y: propY - 10, w: propW, angle: 0 }] },
+      ];
+      if (scene.kind === 'chat' || scene.kind === 'choices') {
+        layers.push({ type: 'arrow', x: index % 2 ? 610 : 420, y: 410, w: 180,
+          keys: [{ t: 0.15, progress: 0 }, { t: Math.min(localEnd - 0.1, 0.7), progress: 1 }] });
+      }
+      shots.push({ start, end, layers });
+      cursor = end;
+    }
+    const project = {
+      version: 1, style: 'B1', width: 1280, height: 720, fps: 30,
+      voice: { path: 'narration.m4a', lead: 0, tail: 0, contains_sfx: false },
+      captions, shots, sfx: [],
+      ambience: [{ path: 'ambience.wav', start: 0, end: duration, gain: 0.04 }],
+      captionFont: join(root, 'skills/directing-stickman-videos/assets/fonts/NotoSans.ttf'),
+      caption_override: {
+        kind: 'language_fallback', language: 'vi',
+        reason: 'B1 bundled caption font lacks Vietnamese diacritics; use the bundled Noto Sans fallback.',
+      },
+    };
+    const projectFile = join(work, 'project.json');
+    await writeFile(projectFile, JSON.stringify(project, null, 2), 'utf8');
+    await run(process.execPath, [engine, 'preview', projectFile, '--seconds', String(duration), '--replace'], root, {}, 12 * 60_000);
+    const output = join(work, 'output', 'preview.mp4');
+    const rendered = await publish(output, 'stickman-b1');
+    const details = style.sourceDetails ?? {};
+    const sourceId = String(details.sourceStyleId ?? 'B1');
+    return {
+      ...rendered,
+      sourceRenderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
+      sceneModel: 'shared-scene-json-v1',
+      styleAdapter: 'stickman-director/' + sourceId,
+    };
+  } finally {
+    await rm(work, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+
 /**
  * Shared Scene JSON -> source-style adapter for packs that publish style grammar
  * and previews but do not expose a server-side arbitrary-content API. It creates
@@ -288,6 +398,11 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
  * palette/style metadata through styledSceneSvg before caption/narration muxing.
  */
 async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number) {
+  const details = style.sourceDetails ?? {};
+  const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
+  if (sourceGroup === 'stickman-director' && sourceId.toUpperCase() === 'B1') {
+    return renderStickmanB1CodeEngine(style, scenes, duration);
+  }
   const work = await mkdtemp(join(tmpdir(), 'occ-' + sourceGroup + '-adapter-'));
   try {
     const parts: string[] = [];
