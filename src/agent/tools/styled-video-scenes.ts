@@ -1,6 +1,7 @@
 import { drawings } from '../../library/styledSceneArtwork';
 import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
 import type { AgentContext } from '../context';
+import { createStyledVideoProject } from './styled-video-project';
 
 type Scene = { title: string; caption: string; visualDirection: string; narration: string; soundCue?: string; language?: string; illustration: string; seconds: number };
 type StyledScene = Scene & { styleId: string; sourceGroup?: string };
@@ -95,7 +96,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
     let response: Response;
-    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number; error?: string };
+    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number; width?: number; height?: number; error?: string };
     try {
       response = await fetch('/generate/video-local', {
         method: 'POST',
@@ -146,10 +147,31 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
           costNote: 'Render trên VPS — không phát sinh phí API video' });
       } catch { /* A local history write must not hide a verified server result. */ }
     }
+    let project: Awaited<ReturnType<typeof createStyledVideoProject>> | null = null;
+    let projectError: string | null = null;
+    try {
+      project = await createStyledVideoProject({
+        styleId,
+        styleName,
+        sourceGroup: sourceGroup ?? 'lemo-opuscar',
+        videoUrl: result.url,
+        durationSeconds,
+        width: Number.isInteger(result.width) && (result.width ?? 0) > 0 ? result.width! : 1280,
+        height: Number.isInteger(result.height) && (result.height ?? 0) > 0 ? result.height! : 720,
+        scenes,
+      });
+    } catch (error) {
+      projectError = error instanceof Error ? error.message : String(error);
+    }
     return { ok: true, status: 'completed', styleId, styleName, sourceGroup: sourceGroup ?? 'lemo-opuscar', renderer,
       downloadUrl: result.url, durationSeconds: result.durationSeconds,
       sizeBytes: result.sizeBytes ?? null,
-      note: 'Verified MP4 saved in server Results. The project timeline was not changed.' };
+      ...(project ? { projectId: project.projectId, projectName: project.projectName, editorUrl: project.editorUrl, sceneClipCount: project.clipCount } : {}),
+      ...(projectError ? { projectError } : {}),
+      note: project
+        ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original project was left unchanged.`
+        : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error') };
+
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (error instanceof DOMException && error.name === 'TimeoutError') {

@@ -7,6 +7,7 @@ import { spawnMediaProcess } from '../media-process.ts';
 import { uploadDir } from '../media-dir.ts';
 import { ffmpegBin, ffprobeBin } from '../media-binaries.ts';
 import { VIDEO_STYLES } from '../../src/library/videoStyleCatalog.ts';
+import { styledSceneSvg } from './styled-video-render.ts';
 import type { validateStyledScenes } from './styled-video-render.ts';
 
 type Scene = ReturnType<typeof validateStyledScenes>[number];
@@ -42,22 +43,31 @@ function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEn
   });
 }
 
-function probe(file: string): Promise<number> {
-  return new Promise((resolvePromise, rejectPromise) => execFile(ffprobeBin(), ['-v','error','-show_entries','format=duration','-of','csv=p=0',file], { timeout: 30_000 },
-    (error, stdout) => {
-      const duration = Number.parseFloat(String(stdout).trim());
-      if (error || !Number.isFinite(duration) || duration <= 0) rejectPromise(error ?? new Error('ffprobe did not find a video duration'));
-      else resolvePromise(duration);
-    }));
+function probe(file: string): Promise<{ durationSeconds: number; width: number; height: number }> {
+  return new Promise((resolvePromise, rejectPromise) => execFile(ffprobeBin(), [
+    '-v','error','-select_streams','v:0','-show_entries','stream=width,height','-show_entries','format=duration','-of','json',file,
+  ], { timeout: 30_000 }, (error, stdout) => {
+    try {
+      const result = JSON.parse(String(stdout)) as { format?: { duration?: string }; streams?: Array<{ width?: number; height?: number }> };
+      const durationSeconds = Number.parseFloat(String(result.format?.duration ?? ''));
+      const width = Number(result.streams?.[0]?.width);
+      const height = Number(result.streams?.[0]?.height);
+      if (error || !Number.isFinite(durationSeconds) || durationSeconds <= 0 || !Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1) {
+        rejectPromise(error ?? new Error('ffprobe did not find valid video duration and dimensions'));
+      } else resolvePromise({ durationSeconds, width, height });
+    } catch (cause) { rejectPromise(cause); }
+  }));
 }
 
-async function publish(file: string, prefix: string): Promise<{ url: string; durationSeconds: number; sizeBytes: number }> {
+async function publish(file: string, prefix: string): Promise<{ url: string; durationSeconds: number; sizeBytes: number; width: number; height: number }> {
   const dir = uploadDir();
   await mkdir(dir, { recursive: true });
   const bytes = await readFile(file);
   const name = `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,8)}.mp4`;
+  const media = await probe(file);
   await writeFile(join(dir, name), bytes, { flag: 'wx' });
-  return { url: '/media/uploads/' + name, durationSeconds: Math.round((await probe(file)) * 100) / 100, sizeBytes: bytes.length };
+  return { url: '/media/uploads/' + name, durationSeconds: Math.round(media.durationSeconds * 100) / 100, sizeBytes: bytes.length,
+    width: media.width, height: media.height };
 }
 
 async function burnSceneCaptions(input: string, scenes: Scene[], duration: number, work: string, prefix: string, loop = false) {
@@ -252,6 +262,49 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
   } finally { await rm(work,{recursive:true,force:true}).catch(()=>{}); }
 }
 
+
+
+/**
+ * Shared Scene JSON -> source-style adapter for packs that publish style grammar
+ * and previews but do not expose a server-side arbitrary-content API. It creates
+ * a new scene plate for every customer scene, then applies the selected pack's
+ * palette/style metadata through styledSceneSvg before caption/narration muxing.
+ */
+async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number) {
+  const work = await mkdtemp(join(tmpdir(), 'occ-' + sourceGroup + '-adapter-'));
+  try {
+    const parts: string[] = [];
+    for (const [index, scene] of scenes.entries()) {
+      const svg = join(work, 'scene-' + index + '.svg');
+      const png = join(work, 'scene-' + index + '.png');
+      const mp4 = join(work, 'scene-' + index + '.mp4');
+      await writeFile(svg, styledSceneSvg(scene), 'utf8');
+      await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-f', 'image2', '-vcodec', 'librsvg', '-i', svg, '-frames:v', '1', png], work);
+      const motion = index % 2 === 0
+        ? "zoompan=z='min(1.035,1+on*0.00045)':x='(iw-iw/zoom)/2+on*0.05':y='(ih-ih/zoom)/2':d=1:s=1280x720:fps=30,format=yuv420p"
+        : "zoompan=z='min(1.035,1+on*0.00045)':x='(iw-iw/zoom)/2-on*0.05':y='(ih-ih/zoom)/2':d=1:s=1280x720:fps=30,format=yuv420p";
+      await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-loop', '1', '-framerate', '30', '-i', png, '-t', String(scene.seconds), '-vf', motion, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', mp4], work);
+      parts.push("file '" + mp4 + "'");
+    }
+    const list = join(work, 'parts.txt');
+    const output = join(work, 'source.mp4');
+    await writeFile(list, parts.join('\n') + '\n', 'utf8');
+    await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', output], work);
+    const details = style.sourceDetails ?? {};
+    const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
+    const prefix = sourceGroup === 'doorless-explainer' ? 'explainer-adapter' : 'stickman-adapter';
+    const rendered = await publishSourceSceneVideo(output, scenes, duration, work, prefix);
+    return {
+      ...rendered,
+      sourceRenderer: sourceGroup === 'doorless-explainer'
+        ? 'ExplainerVideo/SceneAdapter/' + sourceId
+        : 'StickmanVideoDirector/SceneAdapter/' + sourceId,
+      sceneModel: 'shared-scene-json-v1',
+      styleAdapter: sourceGroup + '/' + sourceId,
+    };
+  } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
 export async function renderNativeStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {
   const style=selected(styleId);
   if ((style.sourceGroup??'lemo-opuscar')!==sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
@@ -261,5 +314,7 @@ export async function renderNativeStyledScenes(styleId: string, sourceGroup: str
   if (sourceGroup==='open-video-harness') return { ...await renderOpenVideoHarness(style,scenes,duration), renderer:'OpenVideoHarness' };
   if (sourceGroup==='animation-styles') return { ...await renderAnimationStyles(style,scenes,duration), renderer:'Animation Styles' };
   if (sourceGroup==='motion-pack') return { ...await renderMotionPack(style,scenes,duration), renderer:'Motion Pack' };
+  if (sourceGroup==='doorless-explainer') return { ...await renderContentDrivenAdapter(style,sourceGroup,scenes,duration), renderer:'Doorless Explainer scene adapter' };
+  if (sourceGroup==='stickman-director') return { ...await renderContentDrivenAdapter(style,sourceGroup,scenes,duration), renderer:'Stickman Video Director scene adapter' };
   throw new Error('No source renderer is registered for this style group.');
 }

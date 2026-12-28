@@ -7,21 +7,21 @@ import { renderStyledScenes } from './local-video-generation.ts';
 import { styledSceneSvg, validateStyledScenes } from './styled-video-render.ts';
 
 const scenes = validateStyledScenes([
-  { title: 'Bản đồ kết nối', caption: 'Một câu chuyện bắt đầu bằng sự tôn trọng.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'globe', seconds: 5, styleId: 'colored-pencil-atlas' },
-  { title: 'Bản đồ kết nối', caption: 'Một câu chuyện bắt đầu bằng sự tôn trọng.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'globe', seconds: 5, styleId: 'ink-and-wash' },
+  { title: 'Bản đồ kết nối', caption: 'Một câu chuyện bắt đầu bằng sự tôn trọng.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'globe', seconds: 5, styleId: 'lemo-opuscar-colored-pencil' },
+  { title: 'Bản đồ kết nối', caption: 'Một câu chuyện bắt đầu bằng sự tôn trọng.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'globe', seconds: 5, styleId: 'lemo-opuscar-ink-wash' },
 ]);
 assert.equal(scenes.length, 2);
 const pencil = styledSceneSvg(scenes[0]!);
 const ink = styledSceneSvg(scenes[1]!);
-assert.match(pencil, /COLORED PENCIL ATLAS/);
+assert.match(pencil, /COLORED[- ]PENCIL/);
 assert.match(pencil, /FIELD NOTE 01/);
 assert.match(pencil, /url\(#surface\)/);
 assert.notEqual(pencil, ink, 'styles in the same category receive distinct visual treatments');
-assert.match(ink, /INK &amp; WASH/);
-assert.throws(() => validateStyledScenes([{ title: 'x', caption: 'y', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'unknown', seconds: 5, styleId: 'ink-and-wash' }]), /Invalid styled scene/);
+assert.match(ink, /CHINESE INK WASH/);
+assert.throws(() => validateStyledScenes([{ title: 'x', caption: 'y', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'unknown', seconds: 5, styleId: 'lemo-opuscar-ink-wash' }]), /Invalid styled scene/);
 const rendered = await renderStyledScenes([
-  { title: 'Nối nhịp sống', caption: 'Tôn trọng ngôn ngữ và khác biệt văn hóa.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'conversation', soundCue: 'soft paper turn and gentle chime', seconds: 3, styleId: 'colored-pencil-atlas' },
-  { title: 'Cùng một hành trình', caption: 'Hai người cùng chuẩn bị tương lai chung.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'rings', seconds: 3, styleId: 'colored-pencil-atlas' },
+  { title: 'Nối nhịp sống', caption: 'Tôn trọng ngôn ngữ và khác biệt văn hóa.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'conversation', soundCue: 'soft paper turn and gentle chime', seconds: 3, styleId: 'lemo-opuscar-colored-pencil' },
+  { title: 'Cùng một hành trình', caption: 'Hai người cùng chuẩn bị tương lai chung.', visualDirection: 'Nét vẽ theo đúng chất liệu riêng của style, chủ thể đang hành động trong cảnh.', narration: 'Tìm hiểu kỹ và cùng nhau chuẩn bị tương lai.', illustration: 'rings', seconds: 3, styleId: 'lemo-opuscar-colored-pencil' },
 ]);
 const outputPath = join(uploadDir(), basename(rendered.url));
 try {

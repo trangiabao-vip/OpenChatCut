@@ -11697,6 +11697,4959 @@ export const VIDEO_STYLES = [
     "sourceDocUrl": "https://github.com/Hostlife22/art-motion/blob/8898657084435f0c92f1ad7228b210306536b121/references/style-recipes/36_picasso_blue.md",
     "sourcePreviewUrl": "https://raw.githubusercontent.com/Hostlife22/art-motion/8898657084435f0c92f1ad7228b210306536b121/assets/all-styles-overview.jpg"
   }
+,
+  {
+      "id": "doorless-explainer-054-3d-globe-network",
+      "name": "3D Subsea & Orbital Network",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Trace a signal across the Atlantic, inside an armored fiber cable and through low Earth orbit.. Global cloud & CDN infrastructure films; Telecom, subsea cable & satellite explainers",
+      "sourceDetails": {
+        "slug": "3d-globe-network",
+        "order": 54,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#142235",
+          "#344A61",
+          "#ECF2F6",
+          "#1761AB",
+          "#65CEDD",
+          "#FFAD52"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "3d-globe-network",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/3d-globe-network",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/3d-globe-network/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/054-3d-globe-network.jpg"
+    },
+    {
+      "id": "doorless-explainer-022-agent-swarm-orch",
+      "name": "Multi-Agent Topology",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Central orchestrator fanning tasks across six live sandbox panes with self-healing QA feedback.. Multi-agent framework, SDK & orchestrator launches; Autonomous coding, shader & QA pipeline demos",
+      "sourceDetails": {
+        "slug": "agent-swarm-orch",
+        "order": 22,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#0F1117",
+          "#1B1F2A",
+          "#F59E0B",
+          "#38BDF8",
+          "#F8FAFC"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "agent-swarm-orch",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/agent-swarm-orch",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/agent-swarm-orch/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/022-agent-swarm-orch.jpg"
+    },
+    {
+      "id": "doorless-explainer-032-ai-automation-pipeline",
+      "name": "Autonomous Content & Lead Pipeline",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Slate marbles pass through three brass gates and a glass prism. A stream of gold takes over the flywheel.. Publishing automation; Lead generation demos",
+      "sourceDetails": {
+        "slug": "ai-automation-pipeline",
+        "order": 32,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#F2EFE9",
+          "#D4AF37",
+          "#2563EB",
+          "#18181B",
+          "#DDD7CC"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "ai-automation-pipeline",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ai-automation-pipeline",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ai-automation-pipeline/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/032-ai-automation-pipeline.jpg"
+    },
+    {
+      "id": "doorless-explainer-031-ai-risk-creature-fable",
+      "name": "Illustrated Thought-Experiment Fable",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A one-eyed guard earns a medal for locking up the rabbits it was meant to protect.. AI alignment and reward hacking; Thought experiments about power and oversight",
+      "sourceDetails": {
+        "slug": "ai-risk-creature-fable",
+        "order": 31,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#0D0A12",
+          "#FA202C",
+          "#741526",
+          "#FFF0CB",
+          "#FFC34D",
+          "#599F95"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "ai-risk-creature-fable",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ai-risk-creature-fable",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ai-risk-creature-fable/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/031-ai-risk-creature-fable.jpg"
+    },
+    {
+      "id": "doorless-explainer-027-algorithm-manim-canvas",
+      "name": "Animated Algorithm Visualizer",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Watch two search fronts cross a river of violet ink and trace the same shortest path.. Shortest paths and route planning; Visual comparisons of search algorithms",
+      "sourceDetails": {
+        "slug": "algorithm-manim-canvas",
+        "order": 27,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#100D25",
+          "#361080",
+          "#7B32E3",
+          "#D9C6FF",
+          "#A7C5FF",
+          "#FFF568",
+          "#FFFBFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "algorithm-manim-canvas",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/algorithm-manim-canvas",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/algorithm-manim-canvas/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/027-algorithm-manim-canvas.jpg"
+    },
+    {
+      "id": "doorless-explainer-094-amerra-medical-3d",
+      "name": "Clinical 3D Tissue Cutaway",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a fine mist through a translucent nasal passage to the surface of the lining.. Airway anatomy; Pharmaceutical device animation",
+      "sourceDetails": {
+        "slug": "amerra-medical-3d",
+        "order": 94,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#E4FFF6",
+          "#81C8B8",
+          "#204C3D",
+          "#FDD0C5",
+          "#FBD4DA",
+          "#FBEF56",
+          "#A7364F",
+          "#502628",
+          "#BBDFE6",
+          "#745F5E"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "amerra-medical-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/amerra-medical-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/amerra-medical-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/094-amerra-medical-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-110-anatomy-orbit-tutorial",
+      "name": "3D Anatomy Orbit Tutorial",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Orbit a dissected shoulder and follow each golden muscle from the shoulder blade to the upper arm.. Musculoskeletal anatomy; Muscle attachment tutorials",
+      "sourceDetails": {
+        "slug": "anatomy-orbit-tutorial",
+        "order": 110,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#343C46",
+          "#B6C3D8",
+          "#F2E4CB",
+          "#AC3929",
+          "#FFDA43",
+          "#206E6B"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "anatomy-orbit-tutorial",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/anatomy-orbit-tutorial",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/anatomy-orbit-tutorial/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/110-anatomy-orbit-tutorial.jpg"
+    },
+    {
+      "id": "doorless-explainer-095-ancient-athens-3d",
+      "name": "3D Classical Temple Reconstruction",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Fly over a marble roof, look up into a painted pediment and cross the shaded hall toward daylight.. Classical architecture; Archaeological site tours",
+      "sourceDetails": {
+        "slug": "ancient-athens-3d",
+        "order": 95,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#EEF2F5",
+          "#C4DBF2",
+          "#9094C0",
+          "#9D8F75",
+          "#312429",
+          "#3E2512",
+          "#483B46"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "ancient-athens-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ancient-athens-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ancient-athens-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/095-ancient-athens-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-075-ancient-civ-mapboard",
+      "name": "Ancient Civilization Mapboard",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Ink portraits give way to a parchment atlas of sea crossings, coastal cities and painted pottery.. Ancient history explainers; Migration and settlement maps",
+      "sourceDetails": {
+        "slug": "ancient-civ-mapboard",
+        "order": 75,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#FCF8EE",
+          "#211711",
+          "#E61710",
+          "#E4BD78",
+          "#87B9BB",
+          "#203D62"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "ancient-civ-mapboard",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ancient-civ-mapboard",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ancient-civ-mapboard/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/075-ancient-civ-mapboard.jpg"
+    },
+    {
+      "id": "doorless-explainer-036-api-cost-showdown",
+      "name": "SaaS vs. Open-Source Cost Breakdown",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Break a monthly software bill into four replaceable line items.. Software budget audits; Self-hosted stack reviews",
+      "sourceDetails": {
+        "slug": "api-cost-showdown",
+        "order": 36,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#18181B",
+          "#0284C7",
+          "#E11D48"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "api-cost-showdown",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/api-cost-showdown",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/api-cost-showdown/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/036-api-cost-showdown.jpg"
+    },
+    {
+      "id": "doorless-explainer-096-astrum-space-odyssey",
+      "name": "Deep Space Planetary Flyby",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow Voyager 1 past the cloud belts of Jupiter and the rings of Saturn into interstellar space.. Planetary flybys; Spacecraft anatomy",
+      "sourceDetails": {
+        "slug": "astrum-space-odyssey",
+        "order": 96,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#04060A",
+          "#141C35",
+          "#404A57",
+          "#828377",
+          "#D5EEFD",
+          "#563A3C",
+          "#F5FCFD"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "astrum-space-odyssey",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/astrum-space-odyssey",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/astrum-space-odyssey/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/096-astrum-space-odyssey.jpg"
+    },
+    {
+      "id": "doorless-explainer-045-aviation-blackbox-radar",
+      "name": "Flight Radar & Black-Box Timeline",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Radar loses Flight 721. The recorders capture another 36 seconds.. Flight data reconstruction; ATC track visualizations",
+      "sourceDetails": {
+        "slug": "aviation-blackbox-radar",
+        "order": 45,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#15376E",
+          "#91C0EA",
+          "#FF3436",
+          "#FFFCF2",
+          "#061823",
+          "#65F3BA",
+          "#FFB655"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "aviation-blackbox-radar",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/aviation-blackbox-radar",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/aviation-blackbox-radar/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/045-aviation-blackbox-radar.jpg"
+    },
+    {
+      "id": "doorless-explainer-049-aviation-design-chronicle",
+      "name": "Cinematic 3D Aviation Cutaway",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Orbit a polar airliner, peel back its silver skin and trace the route that shaped its wings.. Airliner design histories; Engineering cutaways",
+      "sourceDetails": {
+        "slug": "aviation-design-chronicle",
+        "order": 49,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#141426",
+          "#144555",
+          "#77CEC7",
+          "#F6FBF3",
+          "#FFC662",
+          "#CD502B"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "aviation-design-chronicle",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/aviation-design-chronicle",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/aviation-design-chronicle/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/049-aviation-design-chronicle.jpg"
+    },
+    {
+      "id": "doorless-explainer-062-battle-map-tactics",
+      "name": "Tactical Battle Maps",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Rank by rank, an army disappears inside a closing crescent on a sculpted parchment map.. Ancient history documentaries; Battlefield reconstructions",
+      "sourceDetails": {
+        "slug": "battle-map-tactics",
+        "order": 62,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#E5CB99",
+          "#9F192C",
+          "#184C98",
+          "#F5C765",
+          "#FFF4D7",
+          "#488F91",
+          "#312016"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "battle-map-tactics",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/battle-map-tactics",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/battle-map-tactics/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/062-battle-map-tactics.jpg"
+    },
+    {
+      "id": "doorless-explainer-081-bazbattles-war-parchment",
+      "name": "Parchment Heraldry Battle Map",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Ivory portraits and gilded standards track two armies across a crimson relief map.. Campaign histories; Frontier maps",
+      "sourceDetails": {
+        "slug": "bazbattles-war-parchment",
+        "order": 81,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#681B20",
+          "#44151B",
+          "#485D5B",
+          "#181509",
+          "#375328",
+          "#C8B8A9",
+          "#FFFCD7"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "bazbattles-war-parchment",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/bazbattles-war-parchment",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/bazbattles-war-parchment/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/081-bazbattles-war-parchment.jpg"
+    },
+    {
+      "id": "doorless-explainer-008-before-after-ux-slider",
+      "name": "Before & After Split Wipe",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "One checkout stays in register as a laser handle strips away competing controls.. Checkout redesign launches; UX case studies",
+      "sourceDetails": {
+        "slug": "before-after-ux-slider",
+        "order": 8,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#2563EB",
+          "#94A3B8",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "before-after-ux-slider",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/before-after-ux-slider",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/before-after-ux-slider/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/008-before-after-ux-slider.jpg"
+    },
+    {
+      "id": "doorless-explainer-006-bento-keynote",
+      "name": "Keynote Bento Grid",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Daylight architectural Bento layout with macro camera dives into custom silicon and performance tiles.. Apple-style hardware & flagship v2.0 keynotes; AI model benchmark & capability summary walls",
+      "sourceDetails": {
+        "slug": "bento-keynote",
+        "order": 6,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#FBF9F5",
+          "#E5E0D5",
+          "#18181B",
+          "#D4AF37",
+          "#2563EB"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "bento-keynote",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/bento-keynote",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/bento-keynote/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/006-bento-keynote.jpg"
+    },
+    {
+      "id": "doorless-explainer-063-billion-dark-cinema",
+      "name": "Dark Minimalist Wealth Essay",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A gold pawn advances, sand falls and a staircase climbs out of black marble.. Short essays on saving and patience; Visual explanations of compound growth",
+      "sourceDetails": {
+        "slug": "billion-dark-cinema",
+        "order": 63,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#08090B",
+          "#222329",
+          "#895024",
+          "#E7B665",
+          "#FFF3D9"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "billion-dark-cinema",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/billion-dark-cinema",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/billion-dark-cinema/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/063-billion-dark-cinema.jpg"
+    },
+    {
+      "id": "doorless-explainer-088-bio-cellular-micro",
+      "name": "Clinical Anatomy & Cellular Cutaways",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Travel from a glistening organ surface to the cells and ducts beneath it.. Clinical anatomy; Cell physiology",
+      "sourceDetails": {
+        "slug": "bio-cellular-micro",
+        "order": 88,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#CDE7FA",
+          "#9F4225",
+          "#F2ACA3",
+          "#EBC184",
+          "#922E48",
+          "#414990"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "bio-cellular-micro",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/bio-cellular-micro",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/bio-cellular-micro/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/088-bio-cellular-micro.jpg"
+    },
+    {
+      "id": "doorless-explainer-085-blackhole-glsl",
+      "name": "Relativistic Black Hole",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Fall feet first toward a black hole and follow the light from the far side of its disk.. Astrophysics & hard-science explainers; Deep-tech & compute engine reveals",
+      "sourceDetails": {
+        "slug": "blackhole-glsl",
+        "order": 85,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#090519",
+          "#56245E",
+          "#FF5321",
+          "#FFBF52",
+          "#3865FC",
+          "#8EEBFF",
+          "#FFFDEB",
+          "#FF1015"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "blackhole-glsl",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/blackhole-glsl",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/blackhole-glsl/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/085-blackhole-glsl.jpg"
+    },
+    {
+      "id": "doorless-explainer-071-border-microcartography",
+      "name": "Border Microcartography",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a pin from a shaded world map into the twists of a single border.. Enclaves and exclaves; Political geography",
+      "sourceDetails": {
+        "slug": "border-microcartography",
+        "order": 71,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#0D304E",
+          "#768445",
+          "#DFCB96",
+          "#D00D30",
+          "#050507",
+          "#FFFFFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "border-microcartography",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/border-microcartography",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/border-microcartography/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/071-border-microcartography.jpg"
+    },
+    {
+      "id": "doorless-explainer-039-branch-hardware-3d",
+      "name": "3D Microchip & Silicon Cutaway",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a processor from its voltage regulators down to a single conducting channel.. CPU architecture and electronics; Product teardowns",
+      "sourceDetails": {
+        "slug": "branch-hardware-3d",
+        "order": 39,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#1E1E1E",
+          "#BEBFBA",
+          "#58615E",
+          "#AAA9A3",
+          "#C77B4E",
+          "#FBEC65",
+          "#30D7F4"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "branch-hardware-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/branch-hardware-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/branch-hardware-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/039-branch-hardware-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-115-canon-ship-turntable",
+      "name": "Cinematic Ship Turntable",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Orbit a weathered cargo tug, duck beneath its hull and measure the gap that makes the whole design work.. Fictional spacecraft design critiques; Vehicle scale comparisons",
+      "sourceDetails": {
+        "slug": "canon-ship-turntable",
+        "order": 115,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#101722",
+          "#718499",
+          "#D5D2BF",
+          "#EB4828",
+          "#FFC256"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "canon-ship-turntable",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/canon-ship-turntable",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/canon-ship-turntable/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/115-canon-ship-turntable.jpg"
+    },
+    {
+      "id": "doorless-explainer-020-casually-minimal-doodle",
+      "name": "Deadpan Minimalist Stick Doodle",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A crooked marker line, an uncomfortably long stare and a chart that gives away the joke.. Workplace satire; Social psychology explainers",
+      "sourceDetails": {
+        "slug": "casually-minimal-doodle",
+        "order": 20,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#FFFFFF",
+          "#000000",
+          "#79C9FF",
+          "#F40000",
+          "#F7BA61",
+          "#C5ECFD",
+          "#FAFF0C",
+          "#BB3EE0",
+          "#75FF59"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "casually-minimal-doodle",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/casually-minimal-doodle",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/casually-minimal-doodle/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/020-casually-minimal-doodle.jpg"
+    },
+    {
+      "id": "doorless-explainer-097-cellular-bio-3d",
+      "name": "Bioluminescent Microscopic 3D Biology",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Travel from a capillary bed through a translucent cell to the rotating machinery of a mitochondrial membrane.. Cell biology; Molecular mechanisms of action",
+      "sourceDetails": {
+        "slug": "cellular-bio-3d",
+        "order": 97,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#4F0A1E",
+          "#E7C1C3",
+          "#032B34",
+          "#176864",
+          "#95C9C2",
+          "#C8ECF4",
+          "#29424E",
+          "#628997",
+          "#183643"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "cellular-bio-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cellular-bio-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cellular-bio-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/097-cellular-bio-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-125-cgpgrey-stick-logic",
+      "name": "Monochrome Stick-Figure Logic",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Nine pirates, three candidates and a single very important hat.. Voting systems; Game theory",
+      "sourceDetails": {
+        "slug": "cgpgrey-stick-logic",
+        "order": 125,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#050505",
+          "#D4D4D4",
+          "#B4B4B4",
+          "#393F49",
+          "#487EA4",
+          "#6C8F59",
+          "#183998",
+          "#C21223",
+          "#087458",
+          "#F9CE49"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "cgpgrey-stick-logic",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cgpgrey-stick-logic",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cgpgrey-stick-logic/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/125-cgpgrey-stick-logic.jpg"
+    },
+    {
+      "id": "doorless-explainer-023-cinema-code-diff",
+      "name": "Code Diff & Flamegraph",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Clean dark-mode editor showing a live algorithmic refactor alongside a collapsing latency flamegraph.. Developer tool & compiler release notes; Performance optimization case studies",
+      "sourceDetails": {
+        "slug": "cinema-code-diff",
+        "order": 23,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#DC2626",
+          "#059669",
+          "#18181B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "cinema-code-diff",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cinema-code-diff",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cinema-code-diff/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/023-cinema-code-diff.jpg"
+    },
+    {
+      "id": "doorless-explainer-106-civic-infra-exploded",
+      "name": "Civic Infrastructure Exploded",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Lift a city street, peel back a submarine cable and follow a flash of light across the Atlantic.. Submarine fiber and urban broadband; District heating and water mains",
+      "sourceDetails": {
+        "slug": "civic-infra-exploded",
+        "order": 106,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#041626",
+          "#126479",
+          "#73DDE8",
+          "#FF9845",
+          "#FFE0A1",
+          "#F6FAFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "civic-infra-exploded",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/civic-infra-exploded",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/civic-infra-exploded/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/106-civic-infra-exploded.jpg"
+    },
+    {
+      "id": "doorless-explainer-091-clean-vector-explainer",
+      "name": "Clean Vector Explainer",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A tiny runner pushes a giant switch. Each morning, a colored signal traces the habit taking shape.. Habit formation and behavioral science; Feedback loops and control systems",
+      "sourceDetails": {
+        "slug": "clean-vector-explainer",
+        "order": 91,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#B9E6F7",
+          "#162A45",
+          "#FF7848",
+          "#3677F6",
+          "#16B994",
+          "#FFF8E6"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "bento_warm",
+        "sourceStyleId": "clean-vector-explainer",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/clean-vector-explainer",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/clean-vector-explainer/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/091-clean-vector-explainer.jpg"
+    },
+    {
+      "id": "doorless-explainer-024-cli-terminal-launch",
+      "name": "Frosted CLI Walkthrough",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Translucent terminal over an aurora desktop running a one-line build alongside a live preview window.. Open-source CLI & developer SDK launches; GitHub README & Product Hunt release trailers",
+      "sourceDetails": {
+        "slug": "cli-terminal-launch",
+        "order": 24,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#F2EFE9",
+          "#D4D4D8",
+          "#18181B",
+          "#EA580C",
+          "#059669"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "cli-terminal-launch",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cli-terminal-launch",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cli-terminal-launch/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/024-cli-terminal-launch.jpg"
+    },
+    {
+      "id": "doorless-explainer-112-clinical-procedure-3d",
+      "name": "Clinical Procedures & Childbirth in 3D",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a birth from the first incision to the last stitch with close surgical views and a four-stage timeline.. Childbirth education; Patient guides to surgery",
+      "sourceDetails": {
+        "slug": "clinical-procedure-3d",
+        "order": 112,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#072A34",
+          "#12666B",
+          "#ECA378",
+          "#D87561",
+          "#FFF6E9"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "clinical-procedure-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/clinical-procedure-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/clinical-procedure-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/112-clinical-procedure-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-040-coldfusion-empire",
+      "name": "Dark Tech Empire Documentary",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a graphics chip from a flight simulator to the racks of an AI data center.. Technology histories; Semiconductor supply chains",
+      "sourceDetails": {
+        "slug": "coldfusion-empire",
+        "order": 40,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#07111E",
+          "#343438",
+          "#CDCDCE",
+          "#FEFEFE",
+          "#83BDD1",
+          "#FFC728",
+          "#C50035",
+          "#62330D"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "coldfusion-empire",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/coldfusion-empire",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/coldfusion-empire/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/040-coldfusion-empire.jpg"
+    },
+    {
+      "id": "doorless-explainer-113-cosmos-ambient-odyssey",
+      "name": "Ambient Cosmos Odyssey",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Drift through a spiral galaxy, follow filaments around a void and pull back to the horizon of visible space.. Narrated astronomy documentaries; Cosmic distance comparisons",
+      "sourceDetails": {
+        "slug": "cosmos-ambient-odyssey",
+        "order": 113,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#02040C",
+          "#235796",
+          "#91DFFF",
+          "#856ACD",
+          "#FE948E",
+          "#FFF6E9"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "cosmos-ambient-odyssey",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cosmos-ambient-odyssey",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cosmos-ambient-odyssey/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/113-cosmos-ambient-odyssey.jpg"
+    },
+    {
+      "id": "doorless-explainer-098-crash-physics-3d",
+      "name": "3D Vehicle Trajectory & Impact Physics",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a yellow coupe into a tunnel and replay the instant a glancing blow turns its nose.. Vehicle dynamics; Collision replays",
+      "sourceDetails": {
+        "slug": "crash-physics-3d",
+        "order": 98,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#D8E233",
+          "#A8D3EA",
+          "#C4BDB7",
+          "#24272B",
+          "#5A181F",
+          "#FBF3B7",
+          "#A0E9CF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "crash-physics-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/crash-physics-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/crash-physics-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/098-crash-physics-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-129-cyberpunk-glitch",
+      "name": "Industrial Glitch HUD",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "High-contrast yellow and carbon frames with chamfered type, telemetry matrices, and RGB cuts.. AI infrastructure, security & high-speed GPU launches; Cybersecurity, Red-Team & Web3 protocol trailers",
+      "sourceDetails": {
+        "slug": "cyberpunk-glitch",
+        "order": 129,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#0F1117",
+          "#1B1F2A",
+          "#F43F5E",
+          "#22D3EE",
+          "#F8FAFC"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "cyberpunk-glitch",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/cyberpunk-glitch",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/cyberpunk-glitch/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/129-cyberpunk-glitch.jpg"
+    },
+    {
+      "id": "doorless-explainer-017-day30-challenge-tracker",
+      "name": "30-Day Experiment Scoreboard",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A printmaker's order log stamps every sale and every quiet day.. Side-hustle experiments; Monthly habit recaps",
+      "sourceDetails": {
+        "slug": "day30-challenge-tracker",
+        "order": 17,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#D97706",
+          "#059669",
+          "#18181B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "bento_warm",
+        "sourceStyleId": "day30-challenge-tracker",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/day30-challenge-tracker",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/day30-challenge-tracker/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/017-day30-challenge-tracker.jpg"
+    },
+    {
+      "id": "doorless-explainer-048-dayone-docu-essay",
+      "name": "Monochrome Ink & Crimson Essay",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A shadow offers one more minute. A bedside clock keeps the receipt.. Personal essays about attention and sleep; Visual investigations of hidden costs",
+      "sourceDetails": {
+        "slug": "dayone-docu-essay",
+        "order": 48,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#0C0C0C",
+          "#040404",
+          "#2B2C3E",
+          "#646470",
+          "#DFDECD",
+          "#EEE9D5",
+          "#CF2D32"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "dayone-docu-essay",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/dayone-docu-essay",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/dayone-docu-essay/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/048-dayone-docu-essay.jpg"
+    },
+    {
+      "id": "doorless-explainer-120-desktop-stickman-studio",
+      "name": "Desktop Stickman Animation",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A stick figure steals the marquee tool and turns the tables on a very pushy cursor.. Wordless physical comedy; Creative software demos",
+      "sourceDetails": {
+        "slug": "desktop-stickman-studio",
+        "order": 120,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#191732",
+          "#FF5724",
+          "#FFBD54",
+          "#10E6DC",
+          "#346CFA",
+          "#F8F5FF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "desktop-stickman-studio",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/desktop-stickman-studio",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/desktop-stickman-studio/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/120-desktop-stickman-studio.jpg"
+    },
+    {
+      "id": "doorless-explainer-124-domain-knowledge-poster",
+      "name": "Subject Map & Knowledge Poster",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a falling apple, a curved grid and a photon across one hand-lettered map of physics.. Subject overviews; Illustrated book summaries",
+      "sourceDetails": {
+        "slug": "domain-knowledge-poster",
+        "order": 124,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#FFBDA8",
+          "#A9D9EF",
+          "#DAADE2",
+          "#ACD488",
+          "#FFF6DD",
+          "#211B23"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "domain-knowledge-poster",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/domain-knowledge-poster",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/domain-knowledge-poster/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/124-domain-knowledge-poster.jpg"
+    },
+    {
+      "id": "doorless-explainer-118-domino-chain-3d",
+      "name": "Exponential Domino Chain",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A steel ball tips a five-centimetre domino. The thirtieth towers over the park at 101 metres.. Compounding habits, strategy & leverage essays; Startup flywheel, growth & viral loop explainers",
+      "sourceDetails": {
+        "slug": "domino-chain-3d",
+        "order": 118,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#D9DEDA",
+          "#596976",
+          "#EFD9AC",
+          "#908547",
+          "#91BEED",
+          "#22282D"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "domino-chain-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/domino-chain-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/domino-chain-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/118-domino-chain-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-090-dopamine-brain-spike",
+      "name": "Neural Pathway Medical Diagram",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow dopamine across a synapse, then compare a sharp spike with a gradual rise.. Reward-system explainers; Habit psychology essays",
+      "sourceDetails": {
+        "slug": "dopamine-brain-spike",
+        "order": 90,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#000000",
+          "#081478",
+          "#244BFF",
+          "#FFF576",
+          "#48C474",
+          "#FFA36D",
+          "#81E6CA",
+          "#FFFFFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "dopamine-brain-spike",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/dopamine-brain-spike",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/dopamine-brain-spike/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/090-dopamine-brain-spike.jpg"
+    },
+    {
+      "id": "doorless-explainer-082-eastory-frontline-map",
+      "name": "Animated Frontline War Map",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a changing front day by day, from a continental atlas to individual counters on a relief map.. Historical campaign maps; Territorial change over time",
+      "sourceDetails": {
+        "slug": "eastory-frontline-map",
+        "order": 82,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#736E5B",
+          "#B56548",
+          "#E9EDED",
+          "#557093",
+          "#D3675E",
+          "#E8B598",
+          "#742F28",
+          "#F3DF69"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "eastory-frontline-map",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/eastory-frontline-map",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/eastory-frontline-map/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/082-eastory-frontline-map.jpg"
+    },
+    {
+      "id": "doorless-explainer-070-empire-rank-timeline",
+      "name": "Empire Rank Timeline",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow five empires across the map and watch each take its place by peak land area.. Historical geography; Territorial comparisons",
+      "sourceDetails": {
+        "slug": "empire-rank-timeline",
+        "order": 70,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#393E41",
+          "#5CABCB",
+          "#EBEBEB",
+          "#FF8083",
+          "#F5B840",
+          "#389672",
+          "#9369BA",
+          "#E94C58"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "empire-rank-timeline",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/empire-rank-timeline",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/empire-rank-timeline/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/070-empire-rank-timeline.jpg"
+    },
+    {
+      "id": "doorless-explainer-061-empire-territory-timelapse",
+      "name": "Market Conquest Map Timelapse",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a fictional parcel carrier from one Portland depot to six rail hubs and 74% of U.S. parcel volume.. Market concentration stories; Regional rollout timelines",
+      "sourceDetails": {
+        "slug": "empire-territory-timelapse",
+        "order": 61,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#070707",
+          "#FF8A00",
+          "#FFFFFF",
+          "#FFEA19",
+          "#C99865",
+          "#176575"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "empire-territory-timelapse",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/empire-territory-timelapse",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/empire-territory-timelapse/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/061-empire-territory-timelapse.jpg"
+    },
+    {
+      "id": "doorless-explainer-105-engineering-force-diagram",
+      "name": "Engineering Force Diagram",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a streamline through a narrowing pipe as section cuts, pressure forces and equations explain the flow.. Fluid mechanics and hydraulics; Free-body diagrams and force balances",
+      "sourceDetails": {
+        "slug": "engineering-force-diagram",
+        "order": 105,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#073782",
+          "#080F28",
+          "#900037",
+          "#49DEFF",
+          "#FFD458",
+          "#FAFCFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "engineering-force-diagram",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/engineering-force-diagram",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/engineering-force-diagram/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/105-engineering-force-diagram.jpg"
+    },
+    {
+      "id": "doorless-explainer-052-epichistory-3d-campaign",
+      "name": "Atmospheric 3D Historical Campaign",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A commander signals through a break in the storm. A painted chart follows his fleet through the narrows.. Ancient campaigns; Naval history",
+      "sourceDetails": {
+        "slug": "epichistory-3d-campaign",
+        "order": 52,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#DCECF4",
+          "#535660",
+          "#420F45",
+          "#661D26",
+          "#D7AB64",
+          "#1A303C",
+          "#457267",
+          "#F6EEE2"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "epichistory-3d-campaign",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/epichistory-3d-campaign",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/epichistory-3d-campaign/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/052-epichistory-3d-campaign.jpg"
+    },
+    {
+      "id": "doorless-explainer-099-evolution-agent-blobs",
+      "name": "Evolutionary Blob Agents",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Watch two blobs fight over lunch, then follow the cost of that fight across fifty generations.. Evolutionary game theory; Agent-based simulations",
+      "sourceDetails": {
+        "slug": "evolution-agent-blobs",
+        "order": 99,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#1B1C1E",
+          "#F6F3EB",
+          "#F4EC66",
+          "#4799BF",
+          "#EF705B",
+          "#FFBD29"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "bento_warm",
+        "sourceStyleId": "evolution-agent-blobs",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/evolution-agent-blobs",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/evolution-agent-blobs/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/099-evolution-agent-blobs.jpg"
+    },
+    {
+      "id": "doorless-explainer-086-exploded-3d",
+      "name": "3D Compute Node Cutaway",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow coolant through copper fins, then lift the cooler to trace data from stacked memory to silicon.. AI accelerators and advanced packaging; Liquid cooling and thermal design",
+      "sourceDetails": {
+        "slug": "exploded-3d",
+        "order": 86,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#101C29",
+          "#C7D4DE",
+          "#E58649",
+          "#42D7FF",
+          "#63F5BD",
+          "#FFC266"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "exploded-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/exploded-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/exploded-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/086-exploded-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-046-fern-3d-crime-room",
+      "name": "3D Isometric Crime Scene",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A steel door swings open. Follow a seven-second walk through the vault, then read the route on the floor plan.. Spatial investigations; Witness timelines",
+      "sourceDetails": {
+        "slug": "fern-3d-crime-room",
+        "order": 46,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#0A1420",
+          "#90A4AF",
+          "#72E6FF",
+          "#FFAA42",
+          "#FF3752",
+          "#F4F4EC"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "fern-3d-crime-room",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/fern-3d-crime-room",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/fern-3d-crime-room/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/046-fern-3d-crime-room.jpg"
+    },
+    {
+      "id": "doorless-explainer-078-finance-diorama-3d",
+      "name": "Stylized Finance History Diorama",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a bank receipt from a moonlit deal to a boardroom reckoning in Bombay.. Stock market history; Banking investigations",
+      "sourceDetails": {
+        "slug": "finance-diorama-3d",
+        "order": 78,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#19191F",
+          "#1C2335",
+          "#614136",
+          "#AB7954",
+          "#F9F2D9",
+          "#45635D",
+          "#C95356"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "finance-diorama-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/finance-diorama-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/finance-diorama-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/078-finance-diorama-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-077-flotilla-track-diagram",
+      "name": "Flotilla Track Diagram",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow two white tracks across a midnight sea and watch the order of events reverse.. Naval history; Parallel event timelines",
+      "sourceDetails": {
+        "slug": "flotilla-track-diagram",
+        "order": 77,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#041524",
+          "#FFD21B",
+          "#33CFFA",
+          "#FAFBEE",
+          "#F76410",
+          "#56BC2C"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "flotilla-track-diagram",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/flotilla-track-diagram",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/flotilla-track-diagram/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/077-flotilla-track-diagram.jpg"
+    },
+    {
+      "id": "doorless-explainer-010-founder-mrr-milestone",
+      "name": "Founder Revenue Milestone",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow the first subscription through a sapphire ledger to a five-figure monthly run rate.. Founder updates; Subscription product launches",
+      "sourceDetails": {
+        "slug": "founder-mrr-milestone",
+        "order": 10,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#DCEAF7",
+          "#1E4E8C",
+          "#FFFFFF",
+          "#D4AF37",
+          "#0F172A"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "founder-mrr-milestone",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/founder-mrr-milestone",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/founder-mrr-milestone/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/010-founder-mrr-milestone.jpg"
+    },
+    {
+      "id": "doorless-explainer-072-geo-puzzle-diagram",
+      "name": "Geography Puzzles",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Spot the difference between two maps, then follow a boat and a grain of silt to the answer.. Ancient coastlines and lost ports; Landlocked countries and trade routes",
+      "sourceDetails": {
+        "slug": "geo-puzzle-diagram",
+        "order": 72,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#E4CBA9",
+          "#4866A4",
+          "#548479",
+          "#FFDA16",
+          "#151419",
+          "#DA4328"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "geo-puzzle-diagram",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/geo-puzzle-diagram",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/geo-puzzle-diagram/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/072-geo-puzzle-diagram.jpg"
+    },
+    {
+      "id": "doorless-explainer-083-geohistory-map-chronicle",
+      "name": "Flat Atlas & Border Timelapse",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow the line between two German states until it disappears from the map.. Border changes; Diplomatic history",
+      "sourceDetails": {
+        "slug": "geohistory-map-chronicle",
+        "order": 83,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#1585AB",
+          "#F2F2F2",
+          "#F55464",
+          "#8EA2F9",
+          "#F690F6",
+          "#FFDE14"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "geohistory-map-chronicle",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/geohistory-map-chronicle",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/geohistory-map-chronicle/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/083-geohistory-map-chronicle.jpg"
+    },
+    {
+      "id": "doorless-explainer-055-geopolitics-chokepoint",
+      "name": "3D Geopolitical Map & Globe",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Dive from a paper globe to tanker level, measure a strait and follow the oil east.. Geopolitical documentaries about maritime trade; Oil and LNG supply chains",
+      "sourceDetails": {
+        "slug": "geopolitics-chokepoint",
+        "order": 55,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#0B2531",
+          "#DBC39A",
+          "#F4EBD4",
+          "#FFDA36",
+          "#71E9ED",
+          "#FF4A32"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "geopolitics-chokepoint",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/geopolitics-chokepoint",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/geopolitics-chokepoint/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/055-geopolitics-chokepoint.jpg"
+    },
+    {
+      "id": "doorless-explainer-005-github-3d-skyline",
+      "name": "Commit Skyline",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Isometric 3D city of emerald contribution towers with low-altitude camera fly-through and release milestones.. Open-source GitHub repository announcements; Developer year-in-review & milestone reels",
+      "sourceDetails": {
+        "slug": "github-3d-skyline",
+        "order": 5,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#060D14",
+          "#10B981",
+          "#34D399",
+          "#FACC15",
+          "#E2E8F0"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "github-3d-skyline",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/github-3d-skyline",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/github-3d-skyline/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/005-github-3d-skyline.jpg"
+    },
+    {
+      "id": "doorless-explainer-133-glb-3d-showcase",
+      "name": "Showcase Your Own 3D Model",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Drop a .glb file exported from Blender into the template. Show your model in studio lighting, keep its animation and render both landscape and portrait video.. Custom Blender or open-source .glb product showcases; Mechanical cutaways and sci-fi hardware launches",
+      "sourceDetails": {
+        "slug": "glb-3d-showcase",
+        "order": 133,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#070D18",
+          "#46C2FF",
+          "#9FB7CE",
+          "#D98B4A",
+          "#EAF4FF"
+        ],
+        "duration": 16,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "glb-3d-showcase",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/glb-3d-showcase",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/glb-3d-showcase/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/133-glb-3d-showcase.jpg"
+    },
+    {
+      "id": "doorless-explainer-116-globaldata-3d-scale",
+      "name": "Dark Studio 3D Scale Arena",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Track a row of sculpted worlds from Hyperion to Ganymede, with their diameters suspended above the floor.. Moon and planet diameters; Natural history specimens",
+      "sourceDetails": {
+        "slug": "globaldata-3d-scale",
+        "order": 116,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#000000",
+          "#545454",
+          "#343434",
+          "#C0B9B3",
+          "#BABDC4",
+          "#C3B09C",
+          "#F4F4F4"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "globaldata-3d-scale",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/globaldata-3d-scale",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/globaldata-3d-scale/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/116-globaldata-3d-scale.jpg"
+    },
+    {
+      "id": "doorless-explainer-093-heritage-architecture-walk",
+      "name": "Heritage Architecture Walk",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Descend from tiled rooftops to a Roman forum, walk beneath its marble arches and watch the roof rise one truss at a time.. Virtual heritage tours; Architectural reconstruction",
+      "sourceDetails": {
+        "slug": "heritage-architecture-walk",
+        "order": 93,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#F0E3CB",
+          "#CBB494",
+          "#AA5032",
+          "#762F2B",
+          "#C99C51",
+          "#394638",
+          "#342924"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "heritage-architecture-walk",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/heritage-architecture-walk",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/heritage-architecture-walk/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/093-heritage-architecture-walk.jpg"
+    },
+    {
+      "id": "doorless-explainer-100-hoog-3d-monolith",
+      "name": "Stylized 3D Civil Engineering",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A cargo ship approaches a low bridge. Four counterweights sink as the road rises above the mast.. Civil engineering; Moving architecture",
+      "sourceDetails": {
+        "slug": "hoog-3d-monolith",
+        "order": 100,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#DEDBCD",
+          "#944347",
+          "#C98A37",
+          "#12181E",
+          "#1F2520",
+          "#F3F6F5"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "hoog-3d-monolith",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/hoog-3d-monolith",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/hoog-3d-monolith/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/100-hoog-3d-monolith.jpg"
+    },
+    {
+      "id": "doorless-explainer-123-illustrated-civilization-story",
+      "name": "Hand-Drawn Chalkboard History",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A raised eyebrow, a clay impression and a question the Indus Valley left us.. Illustrated history; Archaeology explainers",
+      "sourceDetails": {
+        "slug": "illustrated-civilization-story",
+        "order": 123,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#232726",
+          "#242328",
+          "#DCDCDC",
+          "#171219",
+          "#F3C441",
+          "#E6C68B",
+          "#BD2A3A",
+          "#27728B",
+          "#614B78"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "illustrated-civilization-story",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/illustrated-civilization-story",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/illustrated-civilization-story/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/123-illustrated-civilization-story.jpg"
+    },
+    {
+      "id": "doorless-explainer-108-industrial-flow-cutaway",
+      "name": "Industrial Flow Cutaway",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a stream through a cutaway plant, from the feed pipe to a glass of separated product.. Refinery and chemical plant walkthroughs; Industrial process training",
+      "sourceDetails": {
+        "slug": "industrial-flow-cutaway",
+        "order": 108,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#030608",
+          "#94DFE9",
+          "#D7DFE6",
+          "#FF941B",
+          "#FFF126"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "industrial-flow-cutaway",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/industrial-flow-cutaway",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/industrial-flow-cutaway/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/108-industrial-flow-cutaway.jpg"
+    },
+    {
+      "id": "doorless-explainer-059-inflation-basket-shrink",
+      "name": "Purchasing Power & Shrinkflation",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow $100 through a grocery aisle, weigh a lighter pack and compare cash with a hypothetical CPI hedge.. CPI comparisons; Package downsizing",
+      "sourceDetails": {
+        "slug": "inflation-basket-shrink",
+        "order": 59,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#FFCF36",
+          "#101116",
+          "#FFF6DE",
+          "#C42021",
+          "#AB732B"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "inflation-basket-shrink",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/inflation-basket-shrink",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/inflation-basket-shrink/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/059-inflation-basket-shrink.jpg"
+    },
+    {
+      "id": "doorless-explainer-021-infographics-flat-motion",
+      "name": "Bold Flat Motion Infographic",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A broker takes a four-dollar coupon from the bank steps to a crowded market and a classroom.. Economic explainers; Public policy stories",
+      "sourceDetails": {
+        "slug": "infographics-flat-motion",
+        "order": 21,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#2DC9B3",
+          "#6FE0CC",
+          "#D9A947",
+          "#AD3131",
+          "#6C8782",
+          "#0D0C2B",
+          "#F5F3E7"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "infographics-flat-motion",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/infographics-flat-motion",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/infographics-flat-motion/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/021-infographics-flat-motion.jpg"
+    },
+    {
+      "id": "doorless-explainer-028-intuitive-3d-physics",
+      "name": "Intuitive 3D Physics",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow the red arrows around a gold circuit, then look inside the transistor to see what sets the electrons in motion.. Transistors and circuits; Electric fields and charge transport",
+      "sourceDetails": {
+        "slug": "intuitive-3d-physics",
+        "order": 28,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#000000",
+          "#FFCA22",
+          "#FF1018",
+          "#173DFF",
+          "#28ED42",
+          "#75E5FF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "intuitive-3d-physics",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/intuitive-3d-physics",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/intuitive-3d-physics/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/028-intuitive-3d-physics.jpg"
+    },
+    {
+      "id": "doorless-explainer-003-iphone-spatial-reel",
+      "name": "Mobile Studio Reel",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Warm cyclorama 3D smartphone showcase with live Dynamic Island waveforms and swipeable cards.. iOS & Android flagship app launches; AI voice assistant & fintech promos",
+      "sourceDetails": {
+        "slug": "iphone-spatial-reel",
+        "order": 3,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#F5EFE6",
+          "#111827",
+          "#2563EB",
+          "#EC4899",
+          "#10B981"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "bento_warm",
+        "sourceStyleId": "iphone-spatial-reel",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/iphone-spatial-reel",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/iphone-spatial-reel/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/003-iphone-spatial-reel.jpg"
+    },
+    {
+      "id": "doorless-explainer-050-kento-bento-blueprint",
+      "name": "Paper-Cut Heist Blueprint",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A broken cord, three suspects and two photographs trace a missing theatre mask.. Heist reconstructions; Witness accounts",
+      "sourceDetails": {
+        "slug": "kento-bento-blueprint",
+        "order": 50,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#18171F",
+          "#EEB474",
+          "#38452B",
+          "#476C96",
+          "#4E2B4B",
+          "#FAF3ED",
+          "#B53031"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "kento-bento-blueprint",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/kento-bento-blueprint",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/kento-bento-blueprint/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/050-kento-bento-blueprint.jpg"
+    },
+    {
+      "id": "doorless-explainer-029-kinetic-data-poster",
+      "name": "Kinetic Data Poster",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A red electric sedan races from a factory floor to a global delivery tally, one illustrated chart at a time.. EV and hardware launches; Quarterly company results",
+      "sourceDetails": {
+        "slug": "kinetic-data-poster",
+        "order": 29,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#211E36",
+          "#FFCF49",
+          "#F9F7EF",
+          "#EA2643",
+          "#829BCD",
+          "#100F19"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "kinetic-data-poster",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/kinetic-data-poster",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/kinetic-data-poster/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/029-kinetic-data-poster.jpg"
+    },
+    {
+      "id": "doorless-explainer-011-kinetic-stomp-drums",
+      "name": "Percussion Type Stomp",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Full-bleed color inversions and beat-synced typographic slams built for fast-paced teasers.. High-voltage product teasers & sizzle openers; Thumb-stopping X, TikTok & Shorts launch ads",
+      "sourceDetails": {
+        "slug": "kinetic-stomp-drums",
+        "order": 11,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#BEF264",
+          "#09090B",
+          "#2563EB",
+          "#FB7185",
+          "#FFFFFF"
+        ],
+        "duration": 18,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "kinetic_drums",
+        "sourceStyleId": "kinetic-stomp-drums",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/kinetic-stomp-drums",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/kinetic-stomp-drums/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/011-kinetic-stomp-drums.jpg"
+    },
+    {
+      "id": "doorless-explainer-087-kurzgesagt-cosmos",
+      "name": "Flat Vector Science Cosmos",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A seaside expedition follows a beam of white light through a crystal and into a sky full of color.. Light and color experiments; Character-led science stories",
+      "sourceDetails": {
+        "slug": "kurzgesagt-cosmos",
+        "order": 87,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#78EBF9",
+          "#56FFE8",
+          "#153E32",
+          "#3D1662",
+          "#FF5770",
+          "#ED278F",
+          "#FFD349",
+          "#F2FFFA"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "kurzgesagt-cosmos",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/kurzgesagt-cosmos",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/kurzgesagt-cosmos/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/087-kurzgesagt-cosmos.jpg"
+    },
+    {
+      "id": "doorless-explainer-051-lemmino-noir-dossier",
+      "name": "Dark Minimalist Mystery Dossier",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "An ink portrait leads to a single red landing and two witnesses, seventy-five minutes apart.. Historical investigations; Witness accounts",
+      "sourceDetails": {
+        "slug": "lemmino-noir-dossier",
+        "order": 51,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#101010",
+          "#EAE9E5",
+          "#C9CDD0",
+          "#D83D43",
+          "#98B7BA",
+          "#C7AD79"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "lemmino-noir-dossier",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/lemmino-noir-dossier",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/lemmino-noir-dossier/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/051-lemmino-noir-dossier.jpg"
+    },
+    {
+      "id": "doorless-explainer-101-lesics-engineering-3d",
+      "name": "3D Electromechanical Cutaway",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Slide a motor apart and follow the current from copper windings to a spinning fan.. Electric machines and drives; Electromagnetism",
+      "sourceDetails": {
+        "slug": "lesics-engineering-3d",
+        "order": 101,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#F2F2F2",
+          "#9E9E9E",
+          "#29292C",
+          "#BFC1C3",
+          "#CB733B",
+          "#00F2FA",
+          "#F4AC19",
+          "#00C848",
+          "#FFED16"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "lesics-engineering-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/lesics-engineering-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/lesics-engineering-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/101-lesics-engineering-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-130-liquid-glass-manifesto",
+      "name": "Liquid Glass & Serif Manifesto",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Three turning optics bring a suspended pair of crimson and cobalt spheres into and out of focus.. Design manifestos; Luxury object reveals",
+      "sourceDetails": {
+        "slug": "liquid-glass-manifesto",
+        "order": 130,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#FBF9F5",
+          "#14161C",
+          "#E11D48",
+          "#93C5FD",
+          "#5A5E6B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "liquid-glass-manifesto",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/liquid-glass-manifesto",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/liquid-glass-manifesto/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/130-liquid-glass-manifesto.jpg"
+    },
+    {
+      "id": "doorless-explainer-025-llm-transformer-3d",
+      "name": "3D Neural & Math Matrix",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow four tokens through a stack of matrices to see how context shapes the next word.. LLM & foundation model architecture films; AI research paper visual summaries",
+      "sourceDetails": {
+        "slug": "llm-transformer-3d",
+        "order": 25,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#080808",
+          "#FAF9F5",
+          "#58C4DD",
+          "#83C167",
+          "#FC6255",
+          "#FFFF00",
+          "#FFE36A"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "llm-transformer-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/llm-transformer-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/llm-transformer-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/025-llm-transformer-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-037-local-vs-cloud-stack",
+      "name": "Cloud vs. Local AI Architecture",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a single prompt from a throttled cloud gate into a shielded GPU.. Offline inference demos; Cloud cost explainers",
+      "sourceDetails": {
+        "slug": "local-vs-cloud-stack",
+        "order": 37,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#18181B",
+          "#059669",
+          "#DC2626"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "local-vs-cloud-stack",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/local-vs-cloud-stack",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/local-vs-cloud-stack/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/037-local-vs-cloud-stack.jpg"
+    },
+    {
+      "id": "doorless-explainer-001-macbook-3d-showcase",
+      "name": "Titanium Laptop Reveal",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A hinged notebook opens on a porcelain turntable. Its live blue display carries the camera into a personalized repository launch.. SaaS & developer tool launches; Product Hunt & X announcement videos",
+      "sourceDetails": {
+        "slug": "macbook-3d-showcase",
+        "order": 1,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#FBF9F5",
+          "#D4D4D8",
+          "#18181B",
+          "#2563EB",
+          "#52525B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "macbook-3d-showcase",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/macbook-3d-showcase",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/macbook-3d-showcase/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/001-macbook-3d-showcase.jpg"
+    },
+    {
+      "id": "doorless-explainer-104-machine-cutaway-3d",
+      "name": "3D Engineering Cutaway",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a moving part from the whole machine into a working cross section and back.. Construction equipment; Hydraulic systems",
+      "sourceDetails": {
+        "slug": "machine-cutaway-3d",
+        "order": 104,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#090A0C",
+          "#F4B633",
+          "#C6CDD2",
+          "#40C363",
+          "#169BFF",
+          "#FF5627"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "machine-cutaway-3d",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/machine-cutaway-3d",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/machine-cutaway-3d/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/104-machine-cutaway-3d.jpg"
+    },
+    {
+      "id": "doorless-explainer-053-macmave-3d-mystery",
+      "name": "Noir 3D Night Mystery Scene",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A search helicopter banks over a mountain lake. A second light holds still above the water.. Night searches; Eyewitness reconstructions",
+      "sourceDetails": {
+        "slug": "macmave-3d-mystery",
+        "order": 53,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#021627",
+          "#1F3A53",
+          "#3C5E7D",
+          "#82A1B9",
+          "#062024",
+          "#46120C",
+          "#CC8C48",
+          "#E5CF99"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "macmave-3d-mystery",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/macmave-3d-mystery",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/macmave-3d-mystery/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/053-macmave-3d-mystery.jpg"
+    },
+    {
+      "id": "doorless-explainer-057-macro-cycle-clock",
+      "name": "Macroeconomic Gear Train",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A brass gear train shows how a rate change travels through credit, spending, inflation and asset prices.. Macroeconomic cycle & central bank explainers; Interest rate, inflation & liquidity breakdowns",
+      "sourceDetails": {
+        "slug": "macro-cycle-clock",
+        "order": 57,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#030921",
+          "#FBF8EE",
+          "#D7BD83",
+          "#9D6230",
+          "#B35132",
+          "#274263"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "macro-cycle-clock",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/macro-cycle-clock",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/macro-cycle-clock/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/057-macro-cycle-clock.jpg"
+    },
+    {
+      "id": "doorless-explainer-042-magnates-corkboard",
+      "name": "Investigative Evidence Board",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a crimson thread from a shared mailbox to a midnight wire under a moving tungsten lamp.. Offshore ownership investigations; Forensic accounting and wire transfers",
+      "sourceDetails": {
+        "slug": "magnates-corkboard",
+        "order": 42,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#171213",
+          "#855736",
+          "#E7AC51",
+          "#F32238",
+          "#FFF4DC"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "magnates-corkboard",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/magnates-corkboard",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/magnates-corkboard/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/042-magnates-corkboard.jpg"
+    },
+    {
+      "id": "doorless-explainer-064-metro-line-growth",
+      "name": "Metro Line Growth",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a waterfront railway across the river and out to the suburbs, one station at a time.. Metro histories; Rail expansion plans",
+      "sourceDetails": {
+        "slug": "metro-line-growth",
+        "order": 64,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#ACCCDF",
+          "#DEDEDC",
+          "#EC1625",
+          "#1244C7",
+          "#008949",
+          "#E7AA00",
+          "#101216"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "metro-line-growth",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/metro-line-growth",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/metro-line-growth/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/064-metro-line-growth.jpg"
+    },
+    {
+      "id": "doorless-explainer-066-military-toe-cards",
+      "name": "Military TO&E Cards",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow one field ambulance from an empty slot on a team card to the platoon inventory.. Unit organization charts; Illustrated equipment inventories",
+      "sourceDetails": {
+        "slug": "military-toe-cards",
+        "order": 66,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#101913",
+          "#F8EBC7",
+          "#697345",
+          "#0B3531",
+          "#F6A435",
+          "#C33922"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "military-toe-cards",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/military-toe-cards",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/military-toe-cards/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/066-military-toe-cards.jpg"
+    },
+    {
+      "id": "doorless-explainer-121-mindset-minimal-ink",
+      "name": "Minimal Ink Mindset Essays",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A reader loses their place. A little red bell shows how to get it back.. Attention and habit explainers; Everyday psychology stories",
+      "sourceDetails": {
+        "slug": "mindset-minimal-ink",
+        "order": 121,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#30302F",
+          "#FAF7EF",
+          "#FF6461",
+          "#B6B5AD",
+          "#454542"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "mindset-minimal-ink",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/mindset-minimal-ink",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/mindset-minimal-ink/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/121-mindset-minimal-ink.jpg"
+    },
+    {
+      "id": "doorless-explainer-092-motorsport-crash-replay",
+      "name": "Motorsport Crash Replay",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow the draft into a banked chicane and freeze the instant two wheels touch.. Race incident analysis; Slipstream explainers",
+      "sourceDetails": {
+        "slug": "motorsport-crash-replay",
+        "order": 92,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#E71024",
+          "#1353C7",
+          "#FFC328",
+          "#58595D",
+          "#0B1018",
+          "#F7FAFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "motorsport-crash-replay",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/motorsport-crash-replay",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/motorsport-crash-replay/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/092-motorsport-crash-replay.jpg"
+    },
+    {
+      "id": "doorless-explainer-117-nasa-cosmos-sim",
+      "name": "Scientific Orbital & Space Simulation",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow light from an orbiting observatory to the warped image of a black hole’s disk.. Space observatories; Stellar outflows",
+      "sourceDetails": {
+        "slug": "nasa-cosmos-sim",
+        "order": 117,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#060606",
+          "#1B1C30",
+          "#80604E",
+          "#9991B8",
+          "#E1D6E7",
+          "#F67720",
+          "#F9D972",
+          "#FDF8B1"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "nasa-cosmos-sim",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/nasa-cosmos-sim",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/nasa-cosmos-sim/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/117-nasa-cosmos-sim.jpg"
+    },
+    {
+      "id": "doorless-explainer-073-nation-animated-chronicle",
+      "name": "Nation Animated Chronicle",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "The courtiers reach across the table. On the map beneath their hands, a country disappears.. National histories; Shifting borders",
+      "sourceDetails": {
+        "slug": "nation-animated-chronicle",
+        "order": 73,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#A32140",
+          "#E6B15B",
+          "#36567B",
+          "#428575",
+          "#EED4A1",
+          "#20151E"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "nation-animated-chronicle",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/nation-animated-chronicle",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/nation-animated-chronicle/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/073-nation-animated-chronicle.jpg"
+    },
+    {
+      "id": "doorless-explainer-109-nautical-diagram-cutaway",
+      "name": "Nautical Engineering Cutaways",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a trimaran from overhead to the waterline and see how a small float can right a leaning ship.. Ship design and naval architecture; Buoyancy and stability lessons",
+      "sourceDetails": {
+        "slug": "nautical-diagram-cutaway",
+        "order": 109,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#04224A",
+          "#007ACE",
+          "#67E5FF",
+          "#F6FBFF",
+          "#FF9827",
+          "#FF303A",
+          "#B5FF32"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "nautical-diagram-cutaway",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/nautical-diagram-cutaway",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/nautical-diagram-cutaway/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/109-nautical-diagram-cutaway.jpg"
+    },
+    {
+      "id": "doorless-explainer-068-naval-convoy-chart",
+      "name": "Naval Convoy Chart",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a convoy from a banked aerial view to the pencil line on a wartime chart.. Naval history documentaries; Merchant shipping and convoy routes",
+      "sourceDetails": {
+        "slug": "naval-convoy-chart",
+        "order": 68,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#121725",
+          "#454F65",
+          "#B6B9C2",
+          "#F4EDDA",
+          "#AB3026",
+          "#EBA755"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "naval-convoy-chart",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/naval-convoy-chart",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/naval-convoy-chart/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/068-naval-convoy-chart.jpg"
+    },
+    {
+      "id": "doorless-explainer-033-old-vs-new-workflow",
+      "name": "Manual vs. AI Split Comparison",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Run one edit through a tangled timeline and a single command.. Editing workflow comparisons; Creator time studies",
+      "sourceDetails": {
+        "slug": "old-vs-new-workflow",
+        "order": 33,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#DC2626",
+          "#2563EB",
+          "#18181B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "kinetic_drums",
+        "sourceStyleId": "old-vs-new-workflow",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/old-vs-new-workflow",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/old-vs-new-workflow/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/033-old-vs-new-workflow.jpg"
+    },
+    {
+      "id": "doorless-explainer-065-ops-room-track",
+      "name": "Tactical Radar & Naval Unit Tracks",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a fleet and an air wing past a moonlit coastline, one GMT fix at a time.. Animated maritime history; Fleet and air movement timelines",
+      "sourceDetails": {
+        "slug": "ops-room-track",
+        "order": 65,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#071C29",
+          "#226065",
+          "#81905A",
+          "#64DBFF",
+          "#FF6552",
+          "#FFCF78",
+          "#FFF9E9"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "ops-room-track",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ops-room-track",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ops-room-track/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/065-ops-room-track.jpg"
+    },
+    {
+      "id": "doorless-explainer-111-organ-physiology-anim",
+      "name": "Clean Clinical Anatomy & Bloodflow",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a red cell through a vessel, examine separated blood and watch a valve close in a leg vein.. Blood composition; Anatomical landmarks",
+      "sourceDetails": {
+        "slug": "organ-physiology-anim",
+        "order": 111,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#FFFFFF",
+          "#0D0306",
+          "#AA060D",
+          "#D9B078",
+          "#101010",
+          "#213EB2",
+          "#FEAA9C",
+          "#783B91",
+          "#4D767A"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "organ-physiology-anim",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/organ-physiology-anim",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/organ-physiology-anim/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/111-organ-physiology-anim.jpg"
+    },
+    {
+      "id": "doorless-explainer-084-oversimplified-history-stage",
+      "name": "Comic Character & Map History",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Two armies cross Europe for one carrot. A horse settles the dispute.. History spoofs; Animated campaign maps",
+      "sourceDetails": {
+        "slug": "oversimplified-history-stage",
+        "order": 84,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#FAF0E7",
+          "#393536",
+          "#538B34",
+          "#5DAA2A",
+          "#646043",
+          "#3B51B7",
+          "#C31136",
+          "#BC682A"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "oversimplified-history-stage",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/oversimplified-history-stage",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/oversimplified-history-stage/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/084-oversimplified-history-stage.jpg"
+    },
+    {
+      "id": "doorless-explainer-119-pareto-80-20-lever",
+      "name": "Minimalist Productivity & Lever Diagram",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Four iron weights, one gold ball. See how a small share of the work can drive most of the results.. Sales concentration analysis; Solopreneur time audits",
+      "sourceDetails": {
+        "slug": "pareto-80-20-lever",
+        "order": 119,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#F8F8F8",
+          "#009ECC",
+          "#E9090B",
+          "#F5B638",
+          "#101013"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "pareto-80-20-lever",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/pareto-80-20-lever",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/pareto-80-20-lever/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/119-pareto-80-20-lever.jpg"
+    },
+    {
+      "id": "doorless-explainer-103-pharma-moa-whiteboard",
+      "name": "Pharmacology MOA Whiteboard",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow the marker from a stomach cutaway to the receptor where famotidine acts.. Drug mechanisms; Receptor pharmacology",
+      "sourceDetails": {
+        "slug": "pharma-moa-whiteboard",
+        "order": 103,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#FFFFFF",
+          "#131315",
+          "#39B7F6",
+          "#F3B4A7",
+          "#247E55",
+          "#8346B5",
+          "#C82B39"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "pharma-moa-whiteboard",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/pharma-moa-whiteboard",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/pharma-moa-whiteboard/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/103-pharma-moa-whiteboard.jpg"
+    },
+    {
+      "id": "doorless-explainer-069-polity-year-morph",
+      "name": "Year-by-Year Political Atlas",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a moving frontier one year at a time, from the whole continent down to a single strait.. Political geography; Historical border changes",
+      "sourceDetails": {
+        "slug": "polity-year-morph",
+        "order": 69,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#151516",
+          "#535355",
+          "#61F345",
+          "#198DE4",
+          "#38D7F5",
+          "#F73E85",
+          "#F29A24",
+          "#E02134"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "polity-year-morph",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/polity-year-morph",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/polity-year-morph/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/069-polity-year-morph.jpg"
+    },
+    {
+      "id": "doorless-explainer-079-polymatter-vector-econ",
+      "name": "Pastel Vector Economics",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow one bag of tortilla chips from a store roof to a doorstep and isolate the online markup.. Retail pricing; Last-mile logistics",
+      "sourceDetails": {
+        "slug": "polymatter-vector-econ",
+        "order": 79,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#191F18",
+          "#F0F7EF",
+          "#13359D",
+          "#F9F4E8",
+          "#D56242",
+          "#64AEA5",
+          "#192D49",
+          "#64C66A"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "polymatter-vector-econ",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/polymatter-vector-econ",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/polymatter-vector-econ/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/079-polymatter-vector-econ.jpg"
+    },
+    {
+      "id": "doorless-explainer-047-ponzi-pyramid-collapse",
+      "name": "3D Ponzi Liquidity Collapse",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Trace a $100 deposit up a glass pyramid and watch the base split when the money stops.. Ponzi cash-flow explainers; Liquidity stress illustrations",
+      "sourceDetails": {
+        "slug": "ponzi-pyramid-collapse",
+        "order": 47,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#BC2026",
+          "#FFFFFF",
+          "#090909",
+          "#ED554C",
+          "#28A6D9",
+          "#AACA35",
+          "#FFD450",
+          "#D49B33"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "ponzi-pyramid-collapse",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/ponzi-pyramid-collapse",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/ponzi-pyramid-collapse/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/047-ponzi-pyramid-collapse.jpg"
+    },
+    {
+      "id": "doorless-explainer-009-pricing-tier-magnet",
+      "name": "SaaS Pricing & Pro-Tier Spotlight",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Three glass plans orbit a billing switch before the Pro cohort resolves into monthly revenue.. SaaS pricing launches; Billing cycle walkthroughs",
+      "sourceDetails": {
+        "slug": "pricing-tier-magnet",
+        "order": 9,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#2563EB",
+          "#D4AF37",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "bento_warm",
+        "sourceStyleId": "pricing-tier-magnet",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/pricing-tier-magnet",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/pricing-tier-magnet/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/009-pricing-tier-magnet.jpg"
+    },
+    {
+      "id": "doorless-explainer-007-product-hunt-teaser",
+      "name": "Launch Day Reel",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Before-and-after workflow contrast, 3D product card flip, maker quotes, and launch-day milestone lockup.. Product Hunt launch day #1 gallery trailers; Open-source & indie SaaS problem-to-solution reels",
+      "sourceDetails": {
+        "slug": "product-hunt-teaser",
+        "order": 7,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#EA580C",
+          "#D4AF37",
+          "#18181B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "product-hunt-teaser",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/product-hunt-teaser",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/product-hunt-teaser/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/007-product-hunt-teaser.jpg"
+    },
+    {
+      "id": "doorless-explainer-034-prompt-to-profit-loop",
+      "name": "Multi-Channel Content Flywheel",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Watch one research idea take five shapes and feed the next edition.. Content repurposing; Newsletter launches",
+      "sourceDetails": {
+        "slug": "prompt-to-profit-loop",
+        "order": 34,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#D4AF37",
+          "#2563EB",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "prompt-to-profit-loop",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/prompt-to-profit-loop",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/prompt-to-profit-loop/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/034-prompt-to-profit-loop.jpg"
+    },
+    {
+      "id": "doorless-explainer-127-quantum-fluid-shader",
+      "name": "Iridescent Wavefield",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Domain-warped liquid shader resolving from organic turbulence into coherent wave interference.. Frontier AI & foundation model launches; Quantum computing & research keynotes",
+      "sourceDetails": {
+        "slug": "quantum-fluid-shader",
+        "order": 127,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#0F1117",
+          "#1B1F2A",
+          "#38BDF8",
+          "#E2E8F0",
+          "#F59E0B"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_zen",
+        "sourceStyleId": "quantum-fluid-shader",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/quantum-fluid-shader",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/quantum-fluid-shader/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/127-quantum-fluid-shader.jpg"
+    },
+    {
+      "id": "doorless-explainer-015-quiz-countdown-hook",
+      "name": "5-Second Brain-Teaser Quiz Reel",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Three folds, one hole, and five seconds to call the result.. Spatial puzzles; Classroom warm-ups",
+      "sourceDetails": {
+        "slug": "quiz-countdown-hook",
+        "order": 15,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#2563EB",
+          "#D97706",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "quiz-countdown-hook",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/quiz-countdown-hook",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/quiz-countdown-hook/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/015-quiz-countdown-hook.jpg"
+    },
+    {
+      "id": "doorless-explainer-018-quote-highlighter-reel",
+      "name": "Editorial Book Quote Highlighter",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "An open clothbound book becomes a two-color pull quote you can pass on.. Original poetry reels; Reading journal excerpts",
+      "sourceDetails": {
+        "slug": "quote-highlighter-reel",
+        "order": 18,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#372E2B",
+          "#D79A35",
+          "#438E73",
+          "#FAEBCB",
+          "#382B22"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "quote-highlighter-reel",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/quote-highlighter-reel",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/quote-highlighter-reel/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/018-quote-highlighter-reel.jpg"
+    },
+    {
+      "id": "doorless-explainer-080-realdata-3d-columns",
+      "name": "3D Monument Scale Comparison",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Travel along a waterfront line of statues, then read their heights on flag-topped towers above the clouds.. Monument heights; International rankings",
+      "sourceDetails": {
+        "slug": "realdata-3d-columns",
+        "order": 80,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#DDF9FA",
+          "#899FB2",
+          "#384F77",
+          "#10151D",
+          "#FFFFFF",
+          "#F9D525",
+          "#DD8D32",
+          "#68A997"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "realdata-3d-columns",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/realdata-3d-columns",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/realdata-3d-columns/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/080-realdata-3d-columns.jpg"
+    },
+    {
+      "id": "doorless-explainer-016-receipt-expose-scroll",
+      "name": "Itemized Cost Receipt Unroll",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "An adding machine follows a cabin quote all the way to checkout.. Checkout breakdowns; Travel budgets",
+      "sourceDetails": {
+        "slug": "receipt-expose-scroll",
+        "order": 16,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#211D22",
+          "#FF5C68",
+          "#EABB84",
+          "#FFF0CE",
+          "#75696C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "receipt-expose-scroll",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/receipt-expose-scroll",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/receipt-expose-scroll/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/016-receipt-expose-scroll.jpg"
+    },
+    {
+      "id": "doorless-explainer-058-rich-vs-broke-cashflow",
+      "name": "Dual-Path Cashflow Diagram",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "One paycheck splits between car payments and shares that can pay dividends.. Household cashflow; Creator income models",
+      "sourceDetails": {
+        "slug": "rich-vs-broke-cashflow",
+        "order": 58,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#60275F",
+          "#FFD51B",
+          "#FFFFFF",
+          "#504B92",
+          "#EB1764",
+          "#14345A",
+          "#27D699"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "rich-vs-broke-cashflow",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/rich-vs-broke-cashflow",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/rich-vs-broke-cashflow/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/058-rich-vs-broke-cashflow.jpg"
+    },
+    {
+      "id": "doorless-explainer-074-rise-fall-map-essay",
+      "name": "Bold Flat History Character & Map",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Two envoys agree on a price. A flag comes down and Alaska changes color.. Diplomatic history; Territorial change",
+      "sourceDetails": {
+        "slug": "rise-fall-map-essay",
+        "order": 74,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#F57783",
+          "#067447",
+          "#F5CD4B",
+          "#010026",
+          "#3CD96C",
+          "#F3B351",
+          "#181419",
+          "#FFF6D9",
+          "#679FA4"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "rise-fall-map-essay",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/rise-fall-map-essay",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/rise-fall-map-essay/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/074-rise-fall-map-essay.jpg"
+    },
+    {
+      "id": "doorless-explainer-002-saas-spatial-tour",
+      "name": "Spatial Glass Walkthrough",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Perspective-tilted frosted workspace with animated cursor choreography, Command-K modal, and live metrics.. B2B SaaS & AI workspace product tours; Linear, Raycast & developer cloud feature launches",
+      "sourceDetails": {
+        "slug": "saas-spatial-tour",
+        "order": 2,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#2563EB",
+          "#93C5FD",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "saas-spatial-tour",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/saas-spatial-tour",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/saas-spatial-tour/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/002-saas-spatial-tour.jpg"
+    },
+    {
+      "id": "doorless-explainer-014-satire-punch-explainer",
+      "name": "Satire Punch Explainer",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A smug stick figure makes one tiny change. Hand-lettered punchlines and a row of toppling dominoes do the rest.. Satirical science and technology explainers; Study habits and dubious productivity hacks",
+      "sourceDetails": {
+        "slug": "satire-punch-explainer",
+        "order": 14,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#020202",
+          "#5DDDE5",
+          "#F8F8F4",
+          "#FF3D41",
+          "#4DE983",
+          "#62A6FF",
+          "#FF863D",
+          "#FFD454"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "satire-punch-explainer",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/satire-punch-explainer",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/satire-punch-explainer/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/014-satire-punch-explainer.jpg"
+    },
+    {
+      "id": "doorless-explainer-126-schooloflife-vintage-collage",
+      "name": "Vintage Paper-Collage Essay",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Six paper portraits, two quiet people and a record that keeps skipping.. Dating and attachment; Philosophical questions",
+      "sourceDetails": {
+        "slug": "schooloflife-vintage-collage",
+        "order": 126,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#CE9E54",
+          "#F8D5B5",
+          "#8C4845",
+          "#8A6F42",
+          "#60493B",
+          "#C8ACDD",
+          "#F74F0E",
+          "#13E3CB",
+          "#0F0E0D",
+          "#FCFCFC"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "schooloflife-vintage-collage",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/schooloflife-vintage-collage",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/schooloflife-vintage-collage/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/126-schooloflife-vintage-collage.jpg"
+    },
+    {
+      "id": "doorless-explainer-102-science-scale-journeys",
+      "name": "3D Aerospace & Cosmic Scale",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a silver research aircraft above the clouds, then pull back from a solar loop to the observable universe.. Aviation documentaries; Solar physics",
+      "sourceDetails": {
+        "slug": "science-scale-journeys",
+        "order": 102,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#CFD4C4",
+          "#525E69",
+          "#F9F6E8",
+          "#B1110C",
+          "#E87F36",
+          "#483C6C",
+          "#3D84B2",
+          "#112732",
+          "#000000"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "science-scale-journeys",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/science-scale-journeys",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/science-scale-journeys/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/102-science-scale-journeys.jpg"
+    },
+    {
+      "id": "doorless-explainer-035-side-hustle-scoreboard",
+      "name": "ROI Tier & Ranking Scoreboard",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Put five creator businesses on the same ninety-day score sheet.. Creator business comparisons; ROI case studies",
+      "sourceDetails": {
+        "slug": "side-hustle-scoreboard",
+        "order": 35,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#DCEAF7",
+          "#1E4E8C",
+          "#FFFFFF",
+          "#D4AF37",
+          "#0F172A"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "side-hustle-scoreboard",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/side-hustle-scoreboard",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/side-hustle-scoreboard/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/035-side-hustle-scoreboard.jpg"
+    },
+    {
+      "id": "doorless-explainer-067-siege-fortress-diagram",
+      "name": "Siege Fortress Diagram",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "An engraved map of Candia tilts into relief as twenty-one years pass along the coast of Crete.. Siege chronologies; Fortified port cities",
+      "sourceDetails": {
+        "slug": "siege-fortress-diagram",
+        "order": 67,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#209FE4",
+          "#699342",
+          "#F5E3BD",
+          "#91232B",
+          "#201A1C"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "siege-fortress-diagram",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/siege-fortress-diagram",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/siege-fortress-diagram/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/067-siege-fortress-diagram.jpg"
+    },
+    {
+      "id": "doorless-explainer-012-social-thread-viral",
+      "name": "Thread & Chat Breakdown",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "3D-angled social post thread paired with team chat excerpts and optical highlight zoom.. Founder build-in-public stories & viral X thread breakdowns; SaaS ROI teardowns & leaked chat receipt reels",
+      "sourceDetails": {
+        "slug": "social-thread-viral",
+        "order": 12,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#0284C7",
+          "#F43F5E",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "kinetic_drums",
+        "sourceStyleId": "social-thread-viral",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/social-thread-viral",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/social-thread-viral/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/012-social-thread-viral.jpg"
+    },
+    {
+      "id": "doorless-explainer-004-spatial-command-k",
+      "name": "Command-K Spotlight",
+      "category": "Explainer · Product & App Showcases",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Aurora mesh-gradient shader behind a frosted spotlight bar, keystroke search, and edge deployment pulse.. Developer productivity & AI CLI/IDE tools; Cloud edge, serverless & API platform launches",
+      "sourceDetails": {
+        "slug": "spatial-command-k",
+        "order": 4,
+        "station": "01-product-launch",
+        "stationTitleEn": "Product & App Showcases",
+        "palette": [
+          "#F2EFE9",
+          "#DDD7CC",
+          "#18181B",
+          "#D97706",
+          "#2563EB"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "spatial-command-k",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/spatial-command-k",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/spatial-command-k/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/004-spatial-command-k.jpg"
+    },
+    {
+      "id": "doorless-explainer-114-speculative-ship-systems",
+      "name": "Speculative Ship Systems",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Orbit a starship, peel back its armor and follow a pulse from the core to the exhaust.. Fictional spacecraft tours; Propulsion system cutaways",
+      "sourceDetails": {
+        "slug": "speculative-ship-systems",
+        "order": 114,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#FFCC00",
+          "#0A0B0D",
+          "#F9E3C7",
+          "#DA2139",
+          "#71E8FF",
+          "#F4F6F8"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "speculative-ship-systems",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/speculative-ship-systems",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/speculative-ship-systems/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/114-speculative-ship-systems.jpg"
+    },
+    {
+      "id": "doorless-explainer-043-split-timeline-heist",
+      "name": "Split Timeline Heist",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "One clock follows a figure at a window and a car on the street until their paths meet.. Escape and heist reconstructions; Parallel eyewitness accounts",
+      "sourceDetails": {
+        "slug": "split-timeline-heist",
+        "order": 43,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#C5B8A4",
+          "#F5EBD6",
+          "#17232B",
+          "#EAB565",
+          "#FF560B",
+          "#F32809",
+          "#FFFFFF"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "split-timeline-heist",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/split-timeline-heist",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/split-timeline-heist/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/043-split-timeline-heist.jpg"
+    },
+    {
+      "id": "doorless-explainer-132-sports-telestrator",
+      "name": "3D Sports Tactical Telestrator",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A winger pulls a defender wide. Freeze the play, draw the passing lane and watch the move unfold.. Football & basketball tactical breakdowns; Competitive strategy & market positioning analogies",
+      "sourceDetails": {
+        "slug": "sports-telestrator",
+        "order": 132,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#2BCE7D",
+          "#128455",
+          "#FFDA59",
+          "#101827",
+          "#F5FF40",
+          "#ED3651",
+          "#FFFEF2"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "sports-telestrator",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/sports-telestrator",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/sports-telestrator/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/132-sports-telestrator.jpg"
+    },
+    {
+      "id": "doorless-explainer-060-spotlight-map-flyover",
+      "name": "Dark Topographic Spotlight Map",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A spotlight follows one gold container from a ship in Honolulu to a barge bound for Hilo.. Island logistics; Port transfers",
+      "sourceDetails": {
+        "slug": "spotlight-map-flyover",
+        "order": 60,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#061827",
+          "#137384",
+          "#55DDD3",
+          "#FFC134",
+          "#FA4939",
+          "#FFFDF6",
+          "#050506"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "spotlight-map-flyover",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/spotlight-map-flyover",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/spotlight-map-flyover/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/060-spotlight-map-flyover.jpg"
+    },
+    {
+      "id": "doorless-explainer-030-stat-chart-race",
+      "name": "Animated Bar Chart Race",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow ten colorful bars through a thousand years of changing ranks.. Long-run rankings; Technology adoption by category",
+      "sourceDetails": {
+        "slug": "stat-chart-race",
+        "order": 30,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#FFFFFF",
+          "#131D32",
+          "#40B6B3",
+          "#F47358",
+          "#DA407C",
+          "#265AF1",
+          "#FFB734"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "stat-chart-race",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/stat-chart-race",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/stat-chart-race/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/030-stat-chart-race.jpg"
+    },
+    {
+      "id": "doorless-explainer-122-stick-qa-history",
+      "name": "Stick-Figure History Q&A",
+      "category": "Explainer · Mindset, Psychology & Books",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "The Americans came for a port. France offered an entire territory.. Short history documentaries; Map-based explainers",
+      "sourceDetails": {
+        "slug": "stick-qa-history",
+        "order": 122,
+        "station": "07-courses-books",
+        "stationTitleEn": "Mindset, Psychology & Books",
+        "palette": [
+          "#507B9D",
+          "#0B2B51",
+          "#FFFCF1",
+          "#D63245",
+          "#F9C34D",
+          "#17171D"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "stick-qa-history",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/stick-qa-history",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/stick-qa-history/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/122-stick-qa-history.jpg"
+    },
+    {
+      "id": "doorless-explainer-107-structural-load-sketch",
+      "name": "Structural Load Sketches",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Trace a load through a concrete section with force arrows, bending diagrams and a rotating cutaway.. Civil engineering lectures; Structural mechanics exam review",
+      "sourceDetails": {
+        "slug": "structural-load-sketch",
+        "order": 107,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#0B4067",
+          "#1C618D",
+          "#A6592E",
+          "#D3D6D8",
+          "#FF493C",
+          "#FFE451",
+          "#79F591"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "structural-load-sketch",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/structural-load-sketch",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/structural-load-sketch/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/107-structural-load-sketch.jpg"
+    },
+    {
+      "id": "doorless-explainer-044-sunnyv2-rise-fall",
+      "name": "Creator Rise & Fall Documentary",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A skater spends four years building an audience. In three minutes, 4.2 million subscribers leave.. Creator retrospectives; Audience analytics stories",
+      "sourceDetails": {
+        "slug": "sunnyv2-rise-fall",
+        "order": 44,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#000000",
+          "#FFFFFF",
+          "#CC0714",
+          "#F8BE58",
+          "#E9A28A"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "sunnyv2-rise-fall",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/sunnyv2-rise-fall",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/sunnyv2-rise-fall/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/044-sunnyv2-rise-fall.jpg"
+    },
+    {
+      "id": "doorless-explainer-128-swiss-kinetic",
+      "name": "Swiss Grid Typography",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Exposed modular grid rules, International Orange slabs, and counter-sliding grotesk bands.. Design system & typography manifestos; Architecture, brand identity & product principles",
+      "sourceDetails": {
+        "slug": "swiss-kinetic",
+        "order": 128,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#F4F1EA",
+          "#0D0D0D",
+          "#FF3B00",
+          "#2563EB",
+          "#78716C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "swiss-kinetic",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/swiss-kinetic",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/swiss-kinetic/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/128-swiss-kinetic.jpg"
+    },
+    {
+      "id": "doorless-explainer-026-system-arch-iso",
+      "name": "Isometric Cloud Diagram",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a profile request through an isometric server pool, Redis and PostgreSQL on a white diagram board.. System design & ByteByteGo-style explainers; Cloud infrastructure & SRE postmortems",
+      "sourceDetails": {
+        "slug": "system-arch-iso",
+        "order": 26,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#FFFFFF",
+          "#050505",
+          "#71E1BE",
+          "#80CBFF",
+          "#EED48B",
+          "#DC362E"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "system-arch-iso",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/system-arch-iso",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/system-arch-iso/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/026-system-arch-iso.jpg"
+    },
+    {
+      "id": "doorless-explainer-131-teded-editorial-cutout",
+      "name": "Storybook Paper-Cut Animation",
+      "category": "Explainer · Cinematic Essays & Visual Craft",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A breeze turns a dandelion's white filaments into a tiny traveler's parachute.. Natural history; Wordless science stories",
+      "sourceDetails": {
+        "slug": "teded-editorial-cutout",
+        "order": 131,
+        "station": "08-creative-brand",
+        "stationTitleEn": "Cinematic Essays & Visual Craft",
+        "palette": [
+          "#86AEA2",
+          "#5FB7A5",
+          "#A5AF9D",
+          "#5C6D45",
+          "#F4AC9C",
+          "#D76343",
+          "#B5DAE3",
+          "#DACD7E",
+          "#F3AF45",
+          "#272849",
+          "#321F19"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "minimal_pad",
+        "sourceStyleId": "teded-editorial-cutout",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/teded-editorial-cutout",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/teded-editorial-cutout/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/131-teded-editorial-cutout.jpg"
+    },
+    {
+      "id": "doorless-explainer-076-token-senate-diagram",
+      "name": "Senate Token Diagram",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Follow a single square across the senate floor and watch a tied vote release three ships.. Parliamentary votes; Faction realignments",
+      "sourceDetails": {
+        "slug": "token-senate-diagram",
+        "order": 76,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#94B2CD",
+          "#DAC169",
+          "#201D19",
+          "#EDE4CF",
+          "#366BA5",
+          "#C14D3E"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "token-senate-diagram",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/token-senate-diagram",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/token-senate-diagram/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/076-token-senate-diagram.jpg"
+    },
+    {
+      "id": "doorless-explainer-038-tool-stack-blueprint",
+      "name": "Solo Creator Tech Stack Layers",
+      "category": "Explainer · AI Workflows & Tech Reviews",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Explode a one-person production line into four glass plates and follow one idea through it.. Creator workflow tours; Production pipeline explainers",
+      "sourceDetails": {
+        "slug": "tool-stack-blueprint",
+        "order": 38,
+        "station": "03-ai-tech",
+        "stationTitleEn": "AI Workflows & Tech Reviews",
+        "palette": [
+          "#0B1832",
+          "#7DE7FF",
+          "#C8FF7A",
+          "#EFF7FC",
+          "#AC9FFF"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "tool-stack-blueprint",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/tool-stack-blueprint",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/tool-stack-blueprint/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/038-tool-stack-blueprint.jpg"
+    },
+    {
+      "id": "doorless-explainer-019-viral-retention-hook",
+      "name": "3-Second Pattern-Interrupt Hook",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A drop jumps back into the pipette, posing a question that holds the cut together.. Creator editing lessons; Short-form hook breakdowns",
+      "sourceDetails": {
+        "slug": "viral-retention-hook",
+        "order": 19,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#FBF9F5",
+          "#EAE5DC",
+          "#E11D48",
+          "#2563EB",
+          "#14161C"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "cyber_grid",
+        "sourceStyleId": "viral-retention-hook",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/viral-retention-hook",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/viral-retention-hook/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/019-viral-retention-hook.jpg"
+    },
+    {
+      "id": "doorless-explainer-041-vox-halftone",
+      "name": "Editorial Halftone & Relief Map",
+      "category": "Explainer · Investigations, Scams & True Crime",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Trace Vancouver’s shoreline from orbit, then see how a slender tower meets the street.. Urban planning and architecture; Geographic comparisons",
+      "sourceDetails": {
+        "slug": "vox-halftone",
+        "order": 41,
+        "station": "04-documentary",
+        "stationTitleEn": "Investigations, Scams & True Crime",
+        "palette": [
+          "#FFDB26",
+          "#FFFDF7",
+          "#131313",
+          "#E9DBBE",
+          "#8FB4B4",
+          "#183953",
+          "#231425"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "vox-halftone",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/vox-halftone",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/vox-halftone/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/041-vox-halftone.jpg"
+    },
+    {
+      "id": "doorless-explainer-056-wealth-compounding",
+      "name": "Editorial Finance & Compounding",
+      "category": "Explainer · Business, Money & Global Maps",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "A torn banknote opens onto a working brass vault. Follow one deposit from a split paycheck to four decades of growth.. Personal finance & wealth-building explainers; Dividend reinvestment, FIRE & asset allocation",
+      "sourceDetails": {
+        "slug": "wealth-compounding",
+        "order": 56,
+        "station": "05-finance-maps",
+        "stationTitleEn": "Business, Money & Global Maps",
+        "palette": [
+          "#395E3D",
+          "#051B14",
+          "#FFFDF7",
+          "#F6C15A",
+          "#86BBA0"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "docu_drone",
+        "sourceStyleId": "wealth-compounding",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/wealth-compounding",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/wealth-compounding/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/056-wealth-compounding.jpg"
+    },
+    {
+      "id": "doorless-explainer-089-wealth-scale-skyscraper",
+      "name": "3D City-Scale Size Comparison",
+      "category": "Explainer · How Things Work & 3D Cutaways",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Stand beside a million-dollar cube, then watch a thousand of them rise above the city.. Million-to-billion comparisons; Orders of magnitude",
+      "sourceDetails": {
+        "slug": "wealth-scale-skyscraper",
+        "order": 89,
+        "station": "06-science-3d",
+        "stationTitleEn": "How Things Work & 3D Cutaways",
+        "palette": [
+          "#040710",
+          "#1467D3",
+          "#FFEA19",
+          "#FF2010",
+          "#FAFCFF",
+          "#E8A62C"
+        ],
+        "duration": 24,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "editorial_pulse",
+        "sourceStyleId": "wealth-scale-skyscraper",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/wealth-scale-skyscraper",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/wealth-scale-skyscraper/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/089-wealth-scale-skyscraper.jpg"
+    },
+    {
+      "id": "doorless-explainer-013-year-wrapped-recap",
+      "name": "Annual Wrapped Reel",
+      "category": "Explainer · Viral Shorts & Countdowns",
+      "sourceGroup": "doorless-explainer",
+      "sourceRepo": "doorlessai/explainer-video",
+      "look": "Kinetic geometric ribbons, rolling milestone odometers, ranked highlights, and summary persona card.. Annual product, SaaS & creator Wrapped recaps; GitHub Unwrapped & community milestone showreels",
+      "sourceDetails": {
+        "slug": "year-wrapped-recap",
+        "order": 13,
+        "station": "02-viral-shorts",
+        "stationTitleEn": "Viral Shorts & Countdowns",
+        "palette": [
+          "#1E0038",
+          "#FF007F",
+          "#CCFF00",
+          "#00F5D4",
+          "#FF6D00"
+        ],
+        "duration": 20,
+        "supports": [
+          "16:9",
+          "9:16"
+        ],
+        "bgm": "kinetic_drums",
+        "sourceStyleId": "year-wrapped-recap",
+        "rendererSource": "ExplainerStage deterministic scene adapter"
+      },
+      "sourceCommit": "59c67820c7d50dedc981f2fb9fe688d1c129d707",
+      "sourceRepositoryPath": "vendor/style-packs/explainer-video/styles/year-wrapped-recap",
+      "sourceDocUrl": "https://github.com/doorlessai/explainer-video/blob/59c67820c7d50dedc981f2fb9fe688d1c129d707/styles/year-wrapped-recap/STYLE.md",
+      "sourcePreviewUrl": "https://raw.githubusercontent.com/doorlessai/explainer-video/59c67820c7d50dedc981f2fb9fe688d1c129d707/docs/thumbnails/covers/013-year-wrapped-recap.jpg"
+    },
+    {
+      "id": "stickman-director-a1",
+      "name": "Classic Black & White",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Classic black-and-white stickman animation: white lines on black for dynamic explainers",
+      "sourceDetails": {
+        "code": "A1",
+        "mode": "model-engine",
+        "sourceStyleId": "A1",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Classic black-and-white stickman animation: white lines on black for dynamic explainers"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@2697fac5e0466f44098148a52c9648697521b3d6/assets/readme/previews/dark-theme-demo.gif"
+    },
+    {
+      "id": "stickman-director-b1",
+      "name": "Minimal Line Art",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Minimal hand-drawn stickman video: expressive characters, key text, and subtle animation",
+      "sourceDetails": {
+        "code": "B1",
+        "mode": "code-engine",
+        "sourceStyleId": "B1",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Minimal hand-drawn stickman video: expressive characters, key text, and subtle animation"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@fa0a68d1ccf9fd057230abab2af832f768debe86/assets/readme/previews/b1-minimal-handdrawn.gif"
+    },
+    {
+      "id": "stickman-director-a2",
+      "name": "Modern Pop",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Modern pop stickman animation: red-beanie character with tech lighting",
+      "sourceDetails": {
+        "code": "A2",
+        "mode": "model-engine",
+        "sourceStyleId": "A2",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Modern pop stickman animation: red-beanie character with tech lighting"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@2697fac5e0466f44098148a52c9648697521b3d6/assets/readme/previews/style-2a-demo.gif"
+    },
+    {
+      "id": "stickman-director-b2",
+      "name": "Colorful Hand-Drawn",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Colorful hand-drawn stickman video: a quiet bedroom and a thought drifting along a river",
+      "sourceDetails": {
+        "code": "B2",
+        "mode": "code-engine",
+        "sourceStyleId": "B2",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Colorful hand-drawn stickman video: a quiet bedroom and a thought drifting along a river"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@eb24085d20aea0efe37c0862cfcd0516b57dadf7/assets/readme/previews/b2-colorful-sleep.gif"
+    },
+    {
+      "id": "stickman-director-a3",
+      "name": "Prehistoric Cave",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Prehistoric cave stickman animation: short cave stories with a twist",
+      "sourceDetails": {
+        "code": "A3",
+        "mode": "model-engine",
+        "sourceStyleId": "A3",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Prehistoric cave stickman animation: short cave stories with a twist"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@f1e7992ade7de1b31bf520cd264e375334009be9/assets/readme/previews/style-3-demo.gif"
+    },
+    {
+      "id": "stickman-director-b3",
+      "name": "Retro TV",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "retro TV-style fictional 3 AM television mystery with rounded white characters",
+      "sourceDetails": {
+        "code": "B3",
+        "mode": "code-engine",
+        "sourceStyleId": "B3",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "retro TV-style fictional 3 AM television mystery with rounded white characters"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@eb24085d20aea0efe37c0862cfcd0516b57dadf7/assets/readme/previews/b3-tv-night-signal.gif"
+    },
+    {
+      "id": "stickman-director-a4",
+      "name": "Cozy Storytelling",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Cozy stickman storytelling: colorful everyday scenes and relatable moments",
+      "sourceDetails": {
+        "code": "A4",
+        "mode": "model-engine",
+        "sourceStyleId": "A4",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Cozy stickman storytelling: colorful everyday scenes and relatable moments"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@2697fac5e0466f44098148a52c9648697521b3d6/assets/readme/previews/style-4-cozy-cafe.gif"
+    },
+    {
+      "id": "stickman-director-b4",
+      "name": "Survival Thriller",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B4 · Survival Thriller",
+      "sourceDetails": {
+        "code": "B4",
+        "mode": "code-engine",
+        "sourceStyleId": "B4",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B4 · Survival Thriller"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@eb24085d20aea0efe37c0862cfcd0516b57dadf7/assets/readme/previews/b4-dispatch.gif"
+    },
+    {
+      "id": "stickman-director-a5",
+      "name": "Historical Cartoon",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Historical stickman cartoon: a samurai story in Edo Japan",
+      "sourceDetails": {
+        "code": "A5",
+        "mode": "model-engine",
+        "sourceStyleId": "A5",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Historical stickman cartoon: a samurai story in Edo Japan"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@2697fac5e0466f44098148a52c9648697521b3d6/assets/readme/previews/style-5-japan-hero.gif"
+    },
+    {
+      "id": "stickman-director-b5",
+      "name": "Avatar Explainer",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B5 explainer about asking for help, with a distinctive presenter and expressive stickmen",
+      "sourceDetails": {
+        "code": "B5",
+        "mode": "code-engine",
+        "sourceStyleId": "B5",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B5 explainer about asking for help, with a distinctive presenter and expressive stickmen"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@e8e3ed7d67b15f2feac4daf021dc17a55af9e606/assets/readme/previews/b5-character-explainer.gif"
+    },
+    {
+      "id": "stickman-director-a6",
+      "name": "Amber Noir",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "Amber Noir stickman animation: an orange-hoodie character in a warm-lit city with deep shadows",
+      "sourceDetails": {
+        "code": "A6",
+        "mode": "model-engine",
+        "sourceStyleId": "A6",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "Amber Noir stickman animation: an orange-hoodie character in a warm-lit city with deep shadows"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@828b865b37cbff61464b9c00e04bce79f79b3b5c/assets/readme/previews/style-6-amber-noir-flow.gif"
+    },
+    {
+      "id": "stickman-director-b6",
+      "name": "Meme Story Animation",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B6 · Meme Story Animation",
+      "sourceDetails": {
+        "code": "B6",
+        "mode": "code-engine",
+        "sourceStyleId": "B6",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B6 · Meme Story Animation"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@788046298737ae6ca501e22bbf35c91730e17cd8/assets/readme/previews/b6-dynamic-meme-dandelion-16x9.gif"
+    },
+    {
+      "id": "stickman-director-a7",
+      "name": "Rubber Hose Animation",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "A7 · Rubber Hose Animation",
+      "sourceDetails": {
+        "code": "A7",
+        "mode": "model-engine",
+        "sourceStyleId": "A7",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "A7 · Rubber Hose Animation"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@4e621f1f91abe012715df94fc44897d5a61777b0/assets/readme/previews/style-7-rubber-hose.gif"
+    },
+    {
+      "id": "stickman-director-b7",
+      "name": "Pixel Theater",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B7 · Pixel Theater",
+      "sourceDetails": {
+        "code": "B7",
+        "mode": "code-engine",
+        "sourceStyleId": "B7",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B7 · Pixel Theater"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@d3eab432397d65e7cb72c83f2f35f11216cd5af8/assets/readme/previews/b7-pixel-theater.gif"
+    },
+    {
+      "id": "stickman-director-a8",
+      "name": "Studio Ghibli",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "A8 · Studio Ghibli",
+      "sourceDetails": {
+        "code": "A8",
+        "mode": "model-engine",
+        "sourceStyleId": "A8",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "A8 · Studio Ghibli"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@1aadddbe9ed1c2f3230738dfcb5468f0a91c0687/assets/readme/previews/style-8-graphic-novel.gif"
+    },
+    {
+      "id": "stickman-director-b8",
+      "name": "Greek Mythology",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B8 · Greek Mythology",
+      "sourceDetails": {
+        "code": "B8",
+        "mode": "code-engine",
+        "sourceStyleId": "B8",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B8 · Greek Mythology"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@03c70a26eee910b44eff4c7dc95939a536ce6cf8/assets/readme/previews/b8-midas-approved-r3-v1.gif"
+    },
+    {
+      "id": "stickman-director-a9",
+      "name": "Voxel Sandbox",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "A9 · Voxel Sandbox",
+      "sourceDetails": {
+        "code": "A9",
+        "mode": "model-engine",
+        "sourceStyleId": "A9",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "A9 · Voxel Sandbox"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@3a5c7e3f133629d24a6abe4f051adf3cef9aefe1/assets/readme/previews/style-9-voxel-sandbox.gif"
+    },
+    {
+      "id": "stickman-director-b9",
+      "name": "Whiteboard Animation",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B9 · Whiteboard Animation",
+      "sourceDetails": {
+        "code": "B9",
+        "mode": "code-engine",
+        "sourceStyleId": "B9",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B9 · Whiteboard Animation"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@a5fbdac38bbbd0d6158d0f324fac38a2f39097e4/assets/readme/previews/b9-bridge.gif"
+    },
+    {
+      "id": "stickman-director-a10",
+      "name": "Paper Stop Motion",
+      "category": "Stickman · Model Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "A10 · Paper Stop Motion",
+      "sourceDetails": {
+        "code": "A10",
+        "mode": "model-engine",
+        "sourceStyleId": "A10",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "A10 · Paper Stop Motion"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@870ea58d5abc38d1d60aed4610489dfd2dc03296/assets/readme/previews/a10-paper-stop-motion-letter.gif"
+    },
+    {
+      "id": "stickman-director-b10",
+      "name": "Slice of Life",
+      "category": "Stickman · Code Engine",
+      "sourceGroup": "stickman-director",
+      "sourceRepo": "doorlessai/stickman-video-director",
+      "look": "B10 · Slice of Life",
+      "sourceDetails": {
+        "code": "B10",
+        "mode": "code-engine",
+        "sourceStyleId": "B10",
+        "rendererSource": "Stickman Code Engine scene adapter",
+        "previewAlt": "B10 · Slice of Life"
+      },
+      "sourceCommit": "3503241e51c3eeb2566a22f6adb92796934ca7d8",
+      "sourceRepositoryPath": "vendor/style-packs/stickman-video-director/skills/directing-stickman-videos",
+      "sourceDocUrl": "https://github.com/doorlessai/stickman-video-director/blob/3503241e51c3eeb2566a22f6adb92796934ca7d8/skills/directing-stickman-videos/SKILL.md",
+      "sourcePreviewUrl": "https://cdn.jsdelivr.net/gh/doorlessai/stickman-video-director@7125a233c501d6e89b17bea1e7ac784b030d6326/assets/readme/previews/b10-warm-dinner-16x9.gif"
+    }
 ] as const;
 
 export const VIDEO_STYLE_GROUPS = [
@@ -11730,6 +16683,19 @@ export const VIDEO_STYLE_GROUPS = [
     "repo": "Hostlife22/art-motion",
     "count": 35
   }
+,
+  {
+      "id": "doorless-explainer",
+      "label": "Doorless Explainer 133 styles",
+      "repo": "doorlessai/explainer-video",
+      "count": 133
+    },
+    {
+      "id": "stickman-director",
+      "label": "Stickman Video Director 20 styles",
+      "repo": "doorlessai/stickman-video-director",
+      "count": 20
+    }
 ] as const;
 
 export function getVideoStyleGroup(style: (typeof VIDEO_STYLES)[number]) { return "sourceGroup" in style ? style.sourceGroup : "lemo-opuscar"; }

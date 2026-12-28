@@ -23,31 +23,42 @@ return { title, caption, visualDirection, narration, ...(soundCue ? { soundCue }
 
 export function styledSceneSvg(scene: Scene): string {
   const style = VIDEO_STYLES.find(s => s.id === scene.styleId)!;
+  const styleId = String(style.id);
+  const category = String(style.category);
   const directive = getStyleDirective(style.id);
-  const seed = [...style.id].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  const seed = [...styleId].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
   let [paper, ink, accent, secondary] = palettes[style.category] ?? palettes.Illustration;
   const sourceDetails = "sourceDetails" in style ? style.sourceDetails as Record<string, any> : undefined;
-  const sourcePalette = sourceDetails?.palette as Record<string, any> | undefined;
+  const sourcePalette = sourceDetails?.palette as Record<string, any> | string[] | undefined;
   const color = (value: unknown): string | undefined => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : undefined;
-  const sourcePaper = color(sourcePalette?.paper) ?? color(sourcePalette?.bg);
-  const sourceInk = color(sourcePalette?.ink) ?? color(sourcePalette?.fg);
-  const sourceAccent = color(sourcePalette?.accent);
-  const sourceMuted = color(sourcePalette?.muted) ?? (Array.isArray(sourcePalette?.extra) ? color(sourcePalette.extra[0]) : undefined);
+  const paletteArray = Array.isArray(sourcePalette) ? sourcePalette : [];
+  const sourcePaletteObject = sourcePalette && !Array.isArray(sourcePalette) ? sourcePalette as Record<string, unknown> : undefined;
+  const sourcePaper = color(Array.isArray(sourcePalette) ? paletteArray[0] : sourcePaletteObject?.paper) ?? color(Array.isArray(sourcePalette) ? paletteArray[1] : sourcePaletteObject?.bg);
+  const sourceInk = color(Array.isArray(sourcePalette) ? paletteArray.at(-1) : sourcePaletteObject?.ink) ?? color(Array.isArray(sourcePalette) ? paletteArray[4] : sourcePaletteObject?.fg);
+  const sourceAccent = color(Array.isArray(sourcePalette) ? paletteArray[2] : sourcePaletteObject?.accent);
+  const sourceMuted = color(Array.isArray(sourcePalette) ? paletteArray[1] : sourcePaletteObject?.muted) ?? (Array.isArray(sourcePaletteObject?.extra) ? color((sourcePaletteObject.extra as unknown[])[0]) : undefined);
   if (sourcePaper) paper = sourcePaper;
   if (sourceInk) ink = sourceInk;
   if (sourceAccent) accent = sourceAccent;
   if (sourceMuted) secondary = sourceMuted;
-  const hints = (style.id + ' ' + style.name + ' ' + style.look + ' ' + JSON.stringify(sourceDetails ?? '')).toLowerCase();
+  const sourceGroup = 'sourceGroup' in style ? String((style as any).sourceGroup ?? '') : '';
+  const sourceStyleId = String(sourceDetails?.sourceStyleId ?? '');
+  const hints = (styleId + ' ' + style.name + ' ' + style.look + ' ' + JSON.stringify(sourceDetails ?? '')).toLowerCase();
   const pencil = /pencil|cross-tone|botanical|field-guide|pressed-flower|handmade|gouache/.test(hints);
   const pixel = /pixel|voxel|arcade|low-poly|handheld/.test(hints);
   const blueprint = /blueprint|grid|terminal|dashboard|instrument|survey|radar|data|diagram|mechanism/.test(hints);
   const neon = /neon|laser|electric|signal|firefly|aurora|phosphor|luminous/.test(hints);
   const newsprint = /newsprint|archive|monochrome|silent-era|investigation|woodgrain|carved/.test(hints);
-  if (style.id === 'colored-pencil-atlas' || /natural-history|field-guide|botanical/.test(hints)) {
+  if (sourceGroup === 'stickman-director') {
+    if (/^a1$|^b1$|^b9$/.test(sourceStyleId.toLowerCase())) { paper = '#fefefc'; ink = '#1f2937'; accent = '#111827'; secondary = '#94a3b8'; }
+    else if (/^b3$|^b7$/.test(sourceStyleId.toLowerCase())) { paper = '#111827'; ink = '#f8fafc'; accent = '#22d3ee'; secondary = '#a78bfa'; }
+    else if (/^a6$|^b4$/.test(sourceStyleId.toLowerCase())) { paper = '#23170f'; ink = '#fff1d6'; accent = '#f59e0b'; secondary = '#b45309'; }
+    else { paper = '#f8fafc'; ink = '#172033'; accent = '#ef4444'; secondary = '#38bdf8'; }
+  } else if ((sourceGroup === 'lemo-opuscar' && sourceStyleId === 'colored-pencil') || /natural-history|field-guide|botanical/.test(hints)) {
     paper = '#f4edda'; ink = '#40392e'; accent = '#b26842'; secondary = '#72866d';
-  } else if (style.id === 'ink-and-wash' || /translucent pools|ink impression/.test(hints)) {
+  } else if (/translucent pools|ink impression/.test(hints)) {
     paper = '#f3eee4'; ink = '#30383c'; accent = '#517f85'; secondary = '#9ab7ad';
-  } else if (style.id === 'sunlit-gouache' || /sunlit|warm afternoon|soft pigment/.test(hints)) {
+  } else if (/sunlit|warm afternoon|soft pigment/.test(hints)) {
     paper = '#f5e3bd'; ink = '#543c32'; accent = '#d17145'; secondary = '#8fa27c';
   } else if (pixel) {
     paper = '#26243a'; ink = '#fff0c2'; accent = '#ff7b72'; secondary = '#4fc5b9';
@@ -70,34 +81,34 @@ export function styledSceneSvg(scene: Scene): string {
     || '<pattern id="surface" width="11" height="13" patternUnits="userSpaceOnUse"><path d="M0 2 L11 8 M-3 9 L5 13" stroke="' + ink + '" stroke-width=".8" opacity=".1"/></pattern>';
   const glow = neon ? '<filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' : '';
   const edge = pixel ? '<rect x="64" y="64" width="1152" height="592" fill="none" stroke="' + accent + '" stroke-width="10"/>' : '<path d="M64 64 H1216 M64 656 H1216" stroke="' + ink + '" stroke-width="2" opacity=".45"/>';
-  const pencilNotes = style.id === 'colored-pencil-atlas'
+  const pencilNotes = (sourceGroup === 'lemo-opuscar' && sourceStyleId === 'colored-pencil')
     ? '<path d="M360 202 L488 172 M360 460 L488 488" stroke="' + accent + '" stroke-width="2" fill="none"/><text x="390" y="160" font-family="DejaVu Sans" font-size="13" fill="' + ink + '">FIELD NOTE 01</text><text x="382" y="516" font-family="DejaVu Sans" font-size="13" fill="' + ink + '">SPECIMEN / DETAIL</text>'
     : '';
   const drawFilter = neon ? ' filter="url(#glow)"' : '';
   const direction = lines(scene.visualDirection, 48, 2).map(s => '<text x="598" y="580" font-family="DejaVu Sans" font-size="14" fill="' + secondary + '" opacity=".94">' + xml(s) + '</text>').join('');
-  const motif = style.category === 'Data & Places'
+  const motif = category === 'Data & Maps'
     ? '<path d="M620 405 C735 325 770 510 890 375 S1060 340 1160 245" fill="none" stroke="' + accent + '" stroke-width="5" stroke-dasharray="12 8"/><circle cx="620" cy="405" r="8" fill="' + accent + '"/><circle cx="890" cy="375" r="8" fill="' + secondary + '"/><circle cx="1160" cy="245" r="8" fill="' + accent + '"/>'
-    : style.category === 'Screens & Interfaces'
+    : category === 'Screens & Interfaces'
       ? '<rect x="570" y="195" width="620" height="360" rx="18" fill="none" stroke="' + accent + '" stroke-width="2"/><path d="M570 240 H1190 M608 218 H650 M668 218 H710" stroke="' + accent + '" stroke-width="5"/><circle cx="1150" cy="218" r="5" fill="' + secondary + '"/>'
-    : style.category === 'Science & Instruments'
+    : category === 'Instruments & Evidence'
       ? '<circle cx="1080" cy="340" r="112" fill="none" stroke="' + accent + '" stroke-width="2"/><circle cx="1080" cy="340" r="76" fill="none" stroke="' + secondary + '" stroke-width="1"/><path d="M1080 215 V465 M955 340 H1205 M1000 260 L1160 420 M1160 260 L1000 420" stroke="' + accent + '" stroke-width="1" opacity=".7"/>'
-    : style.category === 'Characters & Panels'
+    : category === 'Cartoons'
       ? '<path d="M570 195 H765 V365 H570 Z M777 195 H970 V365 H777 Z M982 195 H1190 V365 H982 Z" fill="none" stroke="' + accent + '" stroke-width="3"/><path d="M570 385 H1190" stroke="' + ink + '" stroke-width="2" opacity=".4"/>'
-    : style.category === 'Retro Play'
+    : category === 'Games'
       ? '<path d="M590 195 H1170 V525 H590 Z M590 250 H1170 M650 195 V525 M710 195 V525 M770 195 V525 M830 195 V525 M890 195 V525 M950 195 V525 M1010 195 V525 M1070 195 V525 M1130 195 V525" fill="none" stroke="' + accent + '" stroke-width="2" opacity=".42"/>'
-    : style.category === '3D Worlds'
+    : category === '3D & Miniature'
       ? '<path d="M585 445 L875 290 L1170 445 L875 590 Z M585 445 V505 L875 650 L1170 505 V445 M875 290 V350" fill="' + secondary + '" fill-opacity=".08" stroke="' + accent + '" stroke-width="2" opacity=".75"/>'
-    : style.category === 'Light & Signal'
+    : category === 'Light & Lines'
       ? '<path d="M585 365 C630 365 630 245 675 245 S720 480 765 480 S810 300 855 300 S900 425 945 425 S990 215 1035 215 S1080 500 1125 500 S1150 365 1190 365" fill="none" stroke="' + accent + '" stroke-width="4" opacity=".75"' + drawFilter + '/>'
-    : style.category === 'Shapes & Typography'
+    : category === 'Graphic & Type'
       ? '<path d="M585 220 H1190 M585 245 H1190 M585 520 H1190" stroke="' + accent + '" stroke-width="2" opacity=".35"/><circle cx="1070" cy="355" r="92" fill="' + secondary + '" opacity=".18"/><rect x="1080" y="270" width="96" height="96" fill="none" stroke="' + accent + '" stroke-width="4" transform="rotate(12 1128 318)"/>'
-    : style.category === 'Handmade Materials' || style.category === 'Print & Surface'
+    : category === 'Traditional Crafts' || category === 'Print & Printmaking'
       ? '<path d="M590 230 L1110 200 L1175 485 L640 525 Z" fill="' + secondary + '" opacity=".13" stroke="' + accent + '" stroke-width="3"/><path d="M610 245 L1125 215 M655 500 L1150 465" stroke="' + ink + '" stroke-width="2" opacity=".38"/>'
-    : style.category === 'Abstract Motion'
+    : category === 'Line Diagrams'
       ? '<circle cx="1000" cy="360" r="155" fill="none" stroke="' + accent + '" stroke-width="3"/><ellipse cx="1000" cy="360" rx="205" ry="78" fill="none" stroke="' + secondary + '" stroke-width="2" transform="rotate(-24 1000 360)"/><circle cx="1000" cy="360" r="22" fill="' + accent + '"/>'
-    : style.category === 'Product & Space'
+    : /product|interior|still-life|workspace/.test(hints)
       ? '<ellipse cx="1000" cy="490" rx="215" ry="38" fill="' + ink + '" opacity=".10"/><path d="M780 480 Q1000 535 1220 480" fill="none" stroke="' + accent + '" stroke-width="3"/><circle cx="1120" cy="250" r="100" fill="' + secondary + '" opacity=".1"/>'
-    : style.category === 'Documentary'
+    : category === 'Edit & Documentary'
       ? '<path d="M575 205 H635 M575 205 V265 M1185 205 H1125 M1185 205 V265 M575 525 H635 M575 525 V465 M1185 525 H1125 M1185 525 V465" fill="none" stroke="' + accent + '" stroke-width="4"/><text x="1035" y="555" font-size="13" font-family="DejaVu Sans" fill="' + secondary + '">SOURCE / CONTEXT</text>'
     : '<path d="M600 500 C750 460 880 500 1175 455 M600 518 C780 480 930 525 1175 480" fill="none" stroke="' + accent + '" stroke-width="2" opacity=".35"/>';
 

@@ -3,7 +3,7 @@ import type { AgentToolSchema } from '../../tool-schema';
 export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
   {
     name: 'submit_styled_video_render',
-    description: 'Render the supplied selected-style scene plan to a local MP4 and save it in My Media and Results. This does not read or change the project timeline. No GPU or paid video provider is used.',
+    description: 'Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. The existing project remains unchanged; narration and captions are baked into the rendered MP4. No GPU or paid video provider is used.',
     input_schema: {
       type: 'object',
       properties: {

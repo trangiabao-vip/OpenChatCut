@@ -15,11 +15,13 @@ const skipped = VIDEO_STYLES.filter((style) => getVideoStyleGroup(style) === ski
 const root = await mkdtemp(join(tmpdir(), 'openchatcut-style-catalog-render-'));
 process.env.OPENCHATCUT_DEV_PROFILE_ID = randomUUID();
 process.env.OPENCHATCUT_DATA_DIR = root;
+process.env.OPENCHATCUT_FFMPEG ??= '/usr/bin/ffmpeg';
+process.env.OPENCHATCUT_FFPROBE ??= '/usr/bin/ffprobe';
 const { renderStyledScenes } = await import('./local-video-generation.ts');
 const illustration = Object.keys(drawings)[0];
 assert.ok(illustration);
-assert.equal(VIDEO_STYLES.length, 226);
-assert.equal(styles.length + skipped.length, 226);
+assert.equal(VIDEO_STYLES.length, 379);
+assert.equal(styles.length + skipped.length, 379);
 assert.equal(skipped.length, VIDEO_STYLE_GROUPS.find((group) => group.id === skippedGroup)?.count);
 const uploadDir = join(root, 'media', 'uploads');
 const failures: Array<{ id: string; message: string }> = [];

@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
 import { renderStyledVideo } from './styled-video-scenes';
+import { activeTimeline } from '../../editor/types';
+import { deleteProject, loadProject } from '../../persist/projectStore';
 
 const style = VIDEO_STYLES.find((item) => item.id === 'art-motion-cave-rock-art');
 assert.ok(style);
 const args = {
   styleId: style.id,
   sourceGroup: 'art-motion',
-  durationSeconds: 1,
+  durationSeconds: 3,
   scenes: [{
     title: 'Test scene',
     caption: 'One second style smoke test',
@@ -16,6 +18,14 @@ const args = {
     language: 'en',
     illustration: 'heart',
     seconds: 1,
+  }, {
+    title: 'Second test scene',
+    caption: 'A second editable scene',
+    visualDirection: 'A clean closing card',
+    narration: 'See you soon',
+    language: 'en',
+    illustration: 'book',
+    seconds: 2,
   }],
 };
 const ctx = {
@@ -28,6 +38,10 @@ const ctx = {
   getProjectId: () => 'style-test',
 };
 const originalFetch = globalThis.fetch;
+const globalValues = globalThis as unknown as Record<string, unknown>;
+const originalWindow = globalValues.window;
+const savedPreferences = new Map<string, string>();
+Object.defineProperty(globalThis, 'window', { configurable: true, value: { localStorage: { setItem: (key: string, value: string) => savedPreferences.set(key, value) } } });
 const calls: Array<{ url: string; init?: RequestInit }> = [];
 try {
   globalThis.fetch = async (input, init) => {
@@ -38,8 +52,10 @@ try {
         ok: true,
         url: '/media/uploads/style-test.mp4',
         renderer: 'OpenChatCut CPU style fallback',
-        durationSeconds: 1,
+        durationSeconds: 3,
         sizeBytes: 12345,
+        width: 1280,
+        height: 720,
       });
     }
     return new Response(new Uint8Array([
@@ -57,6 +73,18 @@ try {
   assert.equal(result.styleId, style.id);
   assert.equal(result.sourceGroup, 'art-motion');
   assert.equal(result.renderer, 'OpenChatCut CPU style fallback');
+  assert.equal(result.sceneClipCount, 2);
+  assert.equal(typeof result.editorUrl, 'string');
+  const projectId = String(result.projectId);
+  assert.deepEqual(JSON.parse(savedPreferences.get(`bao.video-style.selection:${result.projectId}`) ?? 'null'), { styleCategory: 'art-motion', visualStyleId: style.id });
+  const saved = await loadProject(projectId);
+  assert.ok(saved, 'render tool creates a persisted project');
+  assert.equal(saved.assets.length, 1);
+  assert.deepEqual([saved.timelines[0]?.width, saved.timelines[0]?.height], [1280, 720]);
+  const timeline = activeTimeline(saved);
+  assert.deepEqual(timeline.items.map((item) => [item.startFrame, item.durationInFrames, item.srcInFrame]), [[0, 30, 0], [30, 60, 30]]);
+  assert.equal(timeline.items.every((item) => item.src === '/media/uploads/style-test.mp4'), true);
+  await deleteProject(projectId);
   assert.equal(calls.length, 2);
   assert.equal(new Headers(calls[0]?.init?.headers).get('content-type'), 'application/json');
   assert.equal(new Headers(calls[1]?.init?.headers).get('range'), 'bytes=0-15');
@@ -69,7 +97,9 @@ try {
   };
   const timeout = await renderStyledVideo(args, { ...ctx, onToolProgress: () => undefined }) as Record<string, unknown>;
   assert.match(String(timeout.error), /timed out/i);
-  console.log('styled video tool: bounded render and MP4 verification return a completed result; timeout returns a clear settled error');
+  console.log('styled video tool: verifies MP4, saves a read-back-verified scene timeline project, and settles bounded timeout errors');
 } finally {
   globalThis.fetch = originalFetch;
+  if (originalWindow === undefined) delete globalValues.window;
+  else globalValues.window = originalWindow;
 }

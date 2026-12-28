@@ -10,6 +10,19 @@ import './QuickActionModal.css';
 
 const STYLE_PREVIEW_BASE = '/embed/style-previews/';
 
+function StylePreviewMedia({ style, maxWidth }: { style: typeof VIDEO_STYLES[number]; maxWidth?: number }) {
+  const sourceGroup = 'sourceGroup' in style ? String(style.sourceGroup ?? '') : '';
+  const repoPreview = ['doorless-explainer', 'stickman-director'].includes(sourceGroup)
+    && 'sourcePreviewUrl' in style && typeof style.sourcePreviewUrl === 'string' ? style.sourcePreviewUrl : undefined;
+  const src = repoPreview ?? STYLE_PREVIEW_BASE + style.id + '.svg';
+  const mediaStyle = { display: 'block', width: '100%', ...(maxWidth ? { maxWidth } : {}), aspectRatio: '16 / 9', objectFit: 'contain' as const,
+    borderRadius: 8, border: '1px solid ' + theme.border, marginBottom: 8, background: theme.panelAlt };
+  const isVideo = /\.mp4(?:$|[?#])/i.test(src);
+  return isVideo
+    ? <video data-testid="qa-style-preview-media" src={src} aria-label={style.name + ' style preview'} controls muted playsInline preload="metadata" style={mediaStyle} />
+    : <img data-testid="qa-style-preview-media" src={src} alt={style.name + ' style preview'} loading="lazy" style={mediaStyle} />;
+}
+
 interface AssetRef {
   id: string;
   name: string;
@@ -582,7 +595,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
   // per-scene TTS narration + Bao Studio video generation → server MP4 assembly →
   // Media Pool + Timeline insertion via onGeneratedVideo.
   const handleSaveStyleMode = () => {
-    if (!selectedStyle) { setError(t('Vui lòng chọn 1 phong cách trong 99 Video Styles')); return; }
+    if (!selectedStyle) { setError(t('Vui lòng chọn 1 phong cách trong Video Styles')); return; }
     try {
       window.localStorage.setItem(`bao.video-style.selection:${projectId}`, JSON.stringify({ styleCategory: getVideoStyleGroup(selectedStyle), visualStyleId: selectedStyle.id }));
       window.dispatchEvent(new Event('bao-video-style-changed'));
@@ -659,7 +672,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: `1px solid ${theme.border}` }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{t('Video Styles · 5 nhóm · 226 phong cách')}</h3>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{'Video Styles · ' + VIDEO_STYLE_GROUPS.length + ' nhóm · ' + VIDEO_STYLES.length + ' phong cách'}</h3>
               <p style={{ margin: '5px 0 0', fontSize: 12, color: theme.textDim }}>{t('Chọn phong cách hình ảnh độc lập với kiểu video.')}</p>
             </div>
             <button onClick={onClose} aria-label={t('Đóng')} style={{ background: 'none', border: 'none', color: theme.textDim, cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: 4 }}>✕</button>
@@ -696,7 +709,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
                 {VIDEO_STYLES.filter((item) => getVideoStyleGroup(item) === styleCategory).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
             </label>
-            {selectedStyle && <div data-testid="qa-style-preview" style={{ marginTop: 12, fontSize: 12, color: theme.textDim }}><img data-testid="qa-style-preview-image" src={STYLE_PREVIEW_BASE + selectedStyle.id + '.svg'} alt={selectedStyle.name + ' style preview'} style={{ display: 'block', width: '100%', maxWidth: 500, aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, border: '1px solid ' + theme.border, marginBottom: 8, background: theme.panelAlt }} /><strong style={{ color: theme.text }}>{selectedStyle.name}</strong>{' · '}{selectedStyle.look}</div>}
+            {selectedStyle && <div data-testid="qa-style-preview" style={{ marginTop: 12, fontSize: 12, color: theme.textDim }}><StylePreviewMedia style={selectedStyle} maxWidth={500} /><strong style={{ color: theme.text }}>{selectedStyle.name}</strong>{' · '}{selectedStyle.look}</div>}
             {error && <p role="alert" style={{ color: theme.danger, fontSize: 12 }}>{error}</p>}
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
               <button data-testid="qa-style-apply" onClick={() => saveStyle(visualStyleId)} disabled={!visualStyleId} style={{ minHeight: 40, padding: '8px 16px', border: 'none', borderRadius: 6, background: visualStyleId ? theme.accent : theme.border, color: visualStyleId ? theme.onAccent : theme.textDim, cursor: visualStyleId ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 700 }}>{t('Dùng style này trong chat')}</button>
@@ -885,7 +898,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
                     </select>
                   </label>
                 </div>
-                {selectedStyle && <div className="qa-style-preview"><img data-testid="qa-style-preview-image" src={STYLE_PREVIEW_BASE + selectedStyle.id + '.svg'} alt={selectedStyle.name + ' style preview'} style={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, border: '1px solid ' + theme.border, marginBottom: 8, background: theme.panelAlt }} /><strong>{selectedStyle.name}</strong><p>{selectedStyle.look}</p></div>}
+                {selectedStyle && <div className="qa-style-preview"><StylePreviewMedia style={selectedStyle} /><strong>{selectedStyle.name}</strong><p>{selectedStyle.look}</p></div>}
                 <button className="qa-primary" data-testid="qa-style-create-tab" onClick={handleSaveStyleMode} disabled={!visualStyleId}>{t('Dùng style này trong chat')}</button>
                 {error && <p role="alert">{error}</p>}
               </section>
