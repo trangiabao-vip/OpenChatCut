@@ -6,15 +6,38 @@ import { createStyledVideoProject } from './styled-video-project';
 type Scene = { title: string; caption: string; visualDirection: string; narration: string; soundCue?: string; language?: string; illustration: string; seconds: number };
 type StyledScene = Scene & { styleId: string; sourceGroup?: string };
 
-function selectedStyle(styleId: string) {
-  return VIDEO_STYLES.find((style) => style.id === styleId) as (typeof VIDEO_STYLES)[number] & { sourceGroup?: string; sourceDetails?: unknown } | undefined;
+type CatalogStyle = (typeof VIDEO_STYLES)[number] & { sourceGroup?: string; sourceDetails?: unknown };
+
+function styleSlug(value: string): string {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function selectedStyle(styleId: string, sourceGroup?: string): CatalogStyle | undefined {
+  const requested = styleId.trim();
+  const exact = VIDEO_STYLES.find((style) => style.id === requested) as CatalogStyle | undefined;
+  if (exact) return exact;
+  const slug = styleSlug(requested);
+  if (!slug) return undefined;
+  const candidates = VIDEO_STYLES.filter((style) => {
+    const catalog = style as CatalogStyle;
+    if (sourceGroup && String(catalog.sourceGroup ?? '') !== sourceGroup) return false;
+    const sourceSlug = catalog.sourceDetails && typeof catalog.sourceDetails === 'object'
+      ? styleSlug(String((catalog.sourceDetails as Record<string, unknown>).slug ?? ''))
+      : '';
+    return styleSlug(catalog.name) === slug
+      || sourceSlug === slug
+      || catalog.id.endsWith('-' + slug);
+  }) as CatalogStyle[];
+  return candidates.length === 1 ? candidates[0] : undefined;
 }
 
 /** Validate an LLM-authored scene plan without touching the user's timeline. */
 export async function createStyledVideoScenes(args: Record<string, unknown>, _ctx: AgentContext): Promise<unknown> {
-  const styleId = String(args.styleId ?? '');
-  const style = selectedStyle(styleId);
+  const requestedStyleId = String(args.styleId ?? '');
+  const requestedSourceGroup = args.sourceGroup == null ? undefined : String(args.sourceGroup);
+  const style = selectedStyle(requestedStyleId, requestedSourceGroup);
   if (!style) return { error: 'Choose a valid styleId from the selected style.' };
+  const styleId = style.id;
   const sourceGroup = style.sourceGroup;
   if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? 'lemo-opuscar')) return { error: 'The selected source group does not match this style. Recreate the scene plan from the selected style.' };
   if (!Array.isArray(args.scenes) || args.scenes.length < 1 || args.scenes.length > 12) return { error: 'Provide 1 to 12 scenes.' };
@@ -56,9 +79,11 @@ scenes.push({ title, caption, visualDirection, narration, ...(soundCue ? { sound
 /** Render the supplied scene plan locally and save the verified MP4 as a media asset. */
 export async function renderStyledVideo(args: Record<string, unknown>, ctx: AgentContext): Promise<unknown> {
   const projectId = ctx.getProjectId?.();
-  const styleId = String(args.styleId ?? '');
-  const style = selectedStyle(styleId);
+  const requestedStyleId = String(args.styleId ?? '');
+  const requestedSourceGroup = args.sourceGroup == null ? undefined : String(args.sourceGroup);
+  const style = selectedStyle(requestedStyleId, requestedSourceGroup);
   if (!style) return { error: 'The selected style is invalid. Select a style again.' };
+  const styleId = style.id;
   const sourceGroup = style.sourceGroup;
   if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? 'lemo-opuscar')) return { error: 'The selected source group does not match this style. Recreate the scene plan before rendering.' };
   if (!Array.isArray(args.scenes) || args.scenes.length < 1 || args.scenes.length > 12) return { error: 'The scene plan is missing or invalid. Create the styled scenes first.' };
