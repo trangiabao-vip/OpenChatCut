@@ -104,7 +104,7 @@ try {
     if (url === 'http://127.0.0.1:5199/generate/video-local') {
       return Response.json({
         ok: true, url: '/media/uploads/companion.mp4', renderer: 'OpenChatCut',
-        durationSeconds: 1, sizeBytes: 123,
+        durationSeconds: 3, sizeBytes: 123,
       });
     }
     if (url === 'http://127.0.0.1:5199/media/uploads/companion.mp4') {
