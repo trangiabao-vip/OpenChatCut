@@ -269,6 +269,11 @@ cp .env.example .env.local
 npm run dev
 ```
 
+For a server-backed browser preview, use `npm run preview`. It starts the same Vite
+server plugins as development, including `/render-still`, export, project-store,
+and tenant-auth routes. `npm run preview:static` is intentionally static-only and
+cannot provide those editor API routes.
+
 Open:
 
 ```text
