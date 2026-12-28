@@ -1,4 +1,10 @@
 const overrides: Record<string, string> = {
+  '连接成功 · 鉴权通过': 'Connessione riuscita · autenticazione verificata',
+  '已读取 {n} 个模型': 'Caricati {n} modelli',
+  '接口未返回模型列表': 'L’API non ha restituito un elenco di modelli',
+  '{n}ms': '{n} ms',
+  '常规服务密钥保存在应用服务器 .env.local（已 gitignore）；VieNeu 客户 key 只留在此浏览器，生成语音时才发送。': 'Le chiavi dei servizi standard sono salvate nel file .env.local del server applicativo (ignorato da Git); la chiave VieNeu del cliente resta in questo browser e viene inviata solo durante la generazione vocale.',
+  '本浏览器': 'Questo browser',
   '选择 Fal.ai 作为默认厂商，然后选择模型。聊天中指定的模型优先于此默认值。': 'Seleziona Fal.ai come fornitore predefinito, quindi scegli un modello. Un modello richiesto esplicitamente in chat ha la precedenza su questa impostazione.',
 
   '当前版本号：{version}': 'Versione corrente: {version}',

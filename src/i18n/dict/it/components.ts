@@ -1,5 +1,12 @@
 // IT dictionary (field fragmentation, key = Chinese original text).
 export default {
+  '搜索 OpenRouter 模型或厂商…': 'Cerca modelli o fornitori OpenRouter…',
+  '搜索 OpenRouter 模型': 'Cerca modelli OpenRouter',
+  '免费': 'Gratis',
+  '可调用工具': 'Chiamata agli strumenti',
+  '正在读取目录…': 'Caricamento catalogo…',
+  '个 OpenRouter 模型': 'modelli OpenRouter',
+  '稍后重试': 'Riprova più tardi',
   '背景颜色': 'Colore dello sfondo',
   '透明度': 'Opacità',
   "字体样式": "Stile del carattere",

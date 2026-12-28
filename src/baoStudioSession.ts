@@ -1,3 +1,5 @@
+import { installBaoApiBridge } from './baoHttpBridge';
+
 type Listener = () => void;
 const TOKEN_KEY = 'bao_studio_token';
 let token = '';
@@ -10,7 +12,6 @@ try {
   }
 } catch { /* Private-mode storage may throw; the parent postMessage path still works. */ }
 const listeners = new Set<Listener>();
-let installed = false;
 
 export function getBaoStudioToken(): string { return token; }
 
@@ -52,29 +53,8 @@ async function establishCookie(value: string): Promise<void> {
   } catch { /* Session refresh is best-effort and must not interrupt app startup. */ }
 }
 
-function installFetchWrapper(): void {
-  if (typeof window === 'undefined' || typeof window.fetch !== 'function' || installed) return;
-  installed = true;
-  const originalFetch = window.fetch.bind(window);
-  const prefixes = ['/api/', '/generate/', '/llm', '/upload', '/export', '/agent-runs'];
-  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
-    try {
-      const request = input instanceof Request ? input : undefined;
-      const url = new URL(request ? request.url : String(input), window.location.href);
-      const path = url.pathname;
-      if (url.origin !== window.location.origin || !prefixes.some((prefix) => path.startsWith(prefix))) return originalFetch(input, init);
-      const method = (init?.method ?? request?.method ?? 'GET').toUpperCase();
-      const headers = new Headers(request?.headers);
-      new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
-      if (token) headers.set('Authorization', `Bearer ${token}`);
-      if (method !== 'GET' && method !== 'HEAD') headers.set('x-bao-tenant-request', '1');
-      return originalFetch(request ?? input, { ...init, headers });
-    } catch { return originalFetch(input, init); }
-  }) as typeof window.fetch;
-}
-
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function' && typeof window.setInterval === 'function') {
-  installFetchWrapper();
+  installBaoApiBridge(() => token, { apiPaths: ['/api/', '/generate/', '/llm', '/upload', '/export', '/agent-runs'] });
   if (token) void establishCookie(token);
   window.addEventListener('storage', (event: StorageEvent) => {
     if (event.key !== TOKEN_KEY || typeof event.newValue !== 'string') return;

@@ -137,6 +137,15 @@ const VISION_PAGE: SettingsVendorPage = {
   key: 'llm/vision', vendor: 'vision', title: '视觉理解', fields: [],
 };
 
+const STYLED_VIDEO_RENDER_PAGE: SettingsVendorPage = {
+  key: 'agent/styled-video-render',
+  vendor: 'localdisk',
+  title: '99 Style · Nơi chạy',
+  kind: 'client-render',
+  note: 'Chọn nơi chạy workflow Không AI (99 Style). Mặc định chạy trên máy chủ Bao để mọi người dùng đều có cùng kết quả.',
+  fields: [],
+};
+
 export const PROXY_PAGE: SettingsVendorPage = {
   key: 'agent/proxy', vendor: 'proxy', title: '网络代理', kind: 'settings',
   note: '国内网络访问海外模型（Gemini / OpenAI / Anthropic / Mistral 等）失败时，'
@@ -149,4 +158,5 @@ export const PROXY_PAGE: SettingsVendorPage = {
 export const AGENT_VENDOR_PAGES_WITH_VISION: readonly SettingsVendorPage[] = [
   ...AGENT_VENDOR_PAGES,
   VISION_PAGE,
+  STYLED_VIDEO_RENDER_PAGE,
 ];

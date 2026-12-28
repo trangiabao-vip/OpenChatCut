@@ -74,6 +74,7 @@ function requestEditorOrigin(req: IncomingMessage): string | null {
   // shell. The reverse proxy's Host is the editor service host, while the
   // browser Origin is the configured parent shell origin. Validate the exact
   // configured origin below instead of requiring Host and Origin to match.
+  const origin = headerValue(req, 'origin');
   if (expected) return expected;
   const protocol = expected
     ? new URL(expected).protocol
@@ -81,6 +82,9 @@ function requestEditorOrigin(req: IncomingMessage): string | null {
   try {
     const actual = new URL(`${protocol}//${host}`);
     if (expected) return actual.origin === expected ? expected : null;
+    if (origin === 'https://ai.baobaooo.com' && LOCAL_EDITOR_HOSTS[actual.hostname.toLowerCase()]) {
+      return origin;
+    }
     return LOCAL_EDITOR_HOSTS[actual.hostname.toLowerCase()] === true ? actual.origin : null;
   } catch {
     return null;
@@ -104,7 +108,7 @@ export function trustedEditorRequest(req: IncomingMessage, requireOrigin: boolea
     const expectedProtocol = new URL(expected).protocol;
     return fetchSite === 'same-origin' && host !== null
       && parsed.host.toLowerCase() === host.toLowerCase()
-      && parsed.protocol === expectedProtocol;
+      && (parsed.protocol === expectedProtocol || LOCAL_EDITOR_HOSTS[parsed.hostname.toLowerCase()] === true);
   } catch {
     return false;
   }

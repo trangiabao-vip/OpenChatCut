@@ -1,5 +1,5 @@
 // Provider configuration page, field rendering, and connection tests.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { theme, themeAlpha } from '../../theme';
 import { t, useT } from '../../i18n/locale';
 import { VendorIcon } from './vendorIcons';
@@ -23,6 +23,12 @@ import { LocalAsrPane } from './LocalAsrPane';
 import { LocalModelPackPane } from './LocalModelPackPane';
 import { SemanticModelPackPane } from './SemanticModelPackPane';
 import { SettingsNoteAction } from './SettingsNoteAction.tsx';
+import {
+  loadStyledVideoRenderTarget,
+  probeStyledVideoCompanion,
+  saveStyledVideoRenderTarget,
+  type StyledVideoRenderTarget,
+} from '../../agent/settings/styledVideoRenderTarget';
 import {
   fieldPlaceholder, isModelField, localSecretConfigured, modelValue, readLocalSecret, selectOptionLabel, selectOptions, vendorConfigured,
   type KeyStatusResponse, type SelectOption, type SettingsField, type SettingsVendorPage,
@@ -87,6 +93,7 @@ export function VendorPane({ page, hint, ctx }: {
   );
   if (page.connection === 'xai-oauth') return <XaiOauthVendorPane page={page} hint={hint} ctx={ctx} />;
   if (page.key === 'llm/vision') return <VisionModelPane />;
+  if (page.kind === 'client-render') return <StyledVideoRenderPane />;
   if (page.kind === 'local-models') return <LocalModelsPane page={page} fields={page.fields} ctx={ctx} />;
   const on = vendorConfigured(ctx.status, page, ctx.codex.status, ctx.copilot.status, ctx.claudeCode.status);
   return (
@@ -155,6 +162,85 @@ function CodexVendorPane({ page, hint, ctx }: {
             rawOverrides={capabilityOverridesValue(ctx)}
             onChange={(value) => ctx.onStage(CAPABILITY_OVERRIDE_FIELD, value)} />
         )}
+      </section>
+    </div>
+  );
+}
+
+
+function StyledVideoRenderPane() {
+  const [target, setTarget] = useState<StyledVideoRenderTarget>(loadStyledVideoRenderTarget);
+  const [companion, setCompanion] = useState<{ checking: boolean; available: boolean; renderer?: string }>({
+    checking: true, available: false,
+  });
+  useEffect(() => {
+    let alive = true;
+    void probeStyledVideoCompanion().then((status) => {
+      if (alive) setCompanion({ checking: false, available: status.available, renderer: status.renderer });
+    });
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => {
+    if (!companion.checking && !companion.available && target === 'customer-companion') {
+      setTarget('bao-server');
+      saveStyledVideoRenderTarget('bao-server');
+    }
+  }, [companion.available, companion.checking, target]);
+  const choose = (next: StyledVideoRenderTarget): void => {
+    if (next === 'customer-companion' && !companion.available) return;
+    setTarget(next);
+    saveStyledVideoRenderTarget(next);
+  };
+  const companionLabel = companion.checking
+    ? 'Đang kiểm tra Companion…'
+    : companion.available
+      ? 'Đã kết nối · ' + (companion.renderer ?? 'local renderer')
+      : 'Chưa kết nối';
+  return (
+    <div style={pane}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <VendorIcon vendor="localdisk" size={18} />
+          <b style={{ fontSize: 13 }}>99 Style · Nơi chạy</b>
+          <span style={{ fontSize: 11, color: companion.available ? ON : theme.textDim }}>{companionLabel}</span>
+        </div>
+        <div style={{ fontSize: 11.5, color: theme.textDim, marginTop: 3, paddingLeft: 26 }}>
+          Chọn nơi chạy workflow Không AI (99 Style). Thiết lập này chỉ lưu trên trình duyệt hiện tại.
+        </div>
+      </div>
+      <section style={fieldCardBox}>
+        <div style={pageNote}>VPS Bao tạo video mặc định. Khi Companion kết nối, scene sẽ render bằng CPU máy khách rồi MP4 được tải về Results.</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 11 }}>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, cursor: 'pointer' }}>
+            <input
+              type="radio"
+              name="styled-video-render-target"
+              checked={target === 'bao-server'}
+              onChange={() => choose('bao-server')}
+              style={{ marginTop: 2, accentColor: theme.accent }}
+            />
+            <span>
+              <b style={{ display: 'block', fontSize: 12 }}>VPS Bao</b>
+              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>Đang hoạt động và là lựa chọn an toàn mặc định.</span>
+            </span>
+          </label>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 9, opacity: companion.available ? 1 : 0.55, cursor: companion.available ? 'pointer' : 'not-allowed' }}>
+            <input
+              type="radio"
+              name="styled-video-render-target"
+              checked={target === 'customer-companion'}
+              disabled={!companion.available}
+              onChange={() => choose('customer-companion')}
+              style={{ marginTop: 2, accentColor: theme.accent }}
+            />
+            <span>
+              <b style={{ display: 'block', fontSize: 12 }}>Máy khách (Bao Studio Companion)</b>
+              <span style={{ ...fieldHint, display: 'block', marginTop: 2 }}>
+                {companion.available ? 'Scene sẽ render bằng CPU trên máy khách.' : 'Cài và mở Bao Studio Companion để bật lựa chọn này.'}
+              </span>
+            </span>
+          </label>
+        </div>
       </section>
     </div>
   );
@@ -231,7 +317,14 @@ export function TestConnectionRow({ page, ctx }: { page: SettingsVendorPage; ctx
     try {
       const { body, staged } = await requestProbe(page, ctx, t);
       const suffix = staged && body.ok ? t('（按当前输入测试，记得保存）') : '';
-      setResult({ page: page.key, ok: body.ok, message: t(body.message) + suffix });
+      let message = t(body.message);
+      if (body.ok && Array.isArray(body.models)) {
+        message += body.models.length
+          ? ` · ${t('已读取 {n} 个模型', { n: body.models.length })}`
+          : ` · ${t('接口未返回模型列表')}`;
+        if (body.latencyMs !== undefined) message += ` · ${t('{n}ms', { n: body.latencyMs })}`;
+      }
+      setResult({ page: page.key, ok: body.ok, message: message + suffix });
       const modelField = page.fields.find((field) => field.discoverableModel);
       if (body.ok && modelField && Array.isArray(body.models)) {
         ctx.onModelsDiscovered(modelField.name, body.models);

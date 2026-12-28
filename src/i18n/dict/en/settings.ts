@@ -1,6 +1,12 @@
 // EN dictionary (field fragmentation, key = Chinese original text). Data files are exempt from the upper limit of row count.
 // Override: components/settings/* + shortcuts/ShortcutsDialog + media/MediaCleanupDialog.
 export default {
+  '常规服务密钥保存在应用服务器 .env.local（已 gitignore）；VieNeu 客户 key 只留在此浏览器，生成语音时才发送。': 'Standard service keys are stored in the application server .env.local (gitignored); a customer VieNeu key stays in this browser and is sent only when generating speech.',
+  '本浏览器': 'This browser',
+  '连接成功 · 鉴权通过': 'Connection successful · authentication passed',
+  '已读取 {n} 个模型': 'Loaded {n} models',
+  '接口未返回模型列表': 'The API returned no model list',
+  '{n}ms': '{n} ms',
   '当前版本号：{version}': 'Current version: {version}',
   '检查更新': 'Check for updates',
   '检查中…': 'Checking…',
