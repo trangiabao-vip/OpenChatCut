@@ -3,6 +3,7 @@ import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile }
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { spawnMediaProcess } from '../media-process.ts';
 import { uploadDir } from '../media-dir.ts';
 import { ffmpegBin, ffprobeBin } from '../media-binaries.ts';
@@ -397,9 +398,31 @@ async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], 
  * a new scene plate for every customer scene, then applies the selected pack's
  * palette/style metadata through styledSceneSvg before caption/narration muxing.
  */
+async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scene[], duration: number) {
+  const root = join(PACKS, 'explainer-video');
+  const slug = String(style.sourceDetails?.sourceStyleId ?? style.sourceDetails?.slug ?? '');
+  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Explainer source slug is missing for ' + style.id);
+  await access(join(root, 'styles', slug, 'demo', 'index.html'));
+  const work = await mkdtemp(join(tmpdir(), 'occ-explainer-upstream-'));
+  let browser: any;
+  try {
+    const require = createRequire(import.meta.url);
+    const playwright = require(process.env.HERMES_PLAYWRIGHT_NODE_MODULES || '/opt/hermes-playwright/node_modules/playwright');
+    browser = await playwright.chromium.connectOverCDP(process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222');
+    const upstream = await import('file://' + join(root, 'core/render/render-video.mjs'));
+    const output = join(work, 'upstream.mp4');
+    await upstream.renderExplainer({ target: slug, aspect: '16:9', fps: 30, duration, outMp4: output, browserInstance: browser });
+    return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug };
+  } finally {
+    if (browser?.disconnect) browser.disconnect();
+    await rm(work, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
 async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number) {
   const details = style.sourceDetails ?? {};
   const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
+  if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration);
   if (sourceGroup === 'stickman-director' && sourceId.toUpperCase() === 'B1') {
     return renderStickmanB1CodeEngine(style, scenes, duration);
   }

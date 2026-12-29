@@ -31,17 +31,13 @@ export function unpackedPath(path: string): string {
  * production dependencies, so media import does not depend on the user's PATH.
  */
 export function ffmpegBin(): string {
-  return process.env.OPENCHATCUT_FFMPEG
-    ?? process.env.FFMPEG_PATH
-    ?? (ffmpegStatic ? unpackedPath(ffmpegStatic) : null)
-    ?? 'ffmpeg';
+  const candidates = [process.env.OPENCHATCUT_FFMPEG, process.env.FFMPEG_PATH, ffmpegStatic ? unpackedPath(ffmpegStatic) : null, 'ffmpeg'];
+  return candidates.find((candidate) => candidate && (candidate === 'ffmpeg' || existsSync(candidate))) ?? 'ffmpeg';
 }
 
 export function ffprobeBin(): string {
-  return process.env.OPENCHATCUT_FFPROBE
-    ?? process.env.FFPROBE_PATH
-    ?? (ffprobeInstaller.path ? unpackedPath(ffprobeInstaller.path) : null)
-    ?? 'ffprobe';
+  const candidates = [process.env.OPENCHATCUT_FFPROBE, process.env.FFPROBE_PATH, ffprobeInstaller.path ? unpackedPath(ffprobeInstaller.path) : null, 'ffprobe'];
+  return candidates.find((candidate) => candidate && (candidate === 'ffprobe' || existsSync(candidate))) ?? 'ffprobe';
 }
 
 /**
