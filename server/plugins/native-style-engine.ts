@@ -398,7 +398,7 @@ async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], 
  * a new scene plate for every customer scene, then applies the selected pack's
  * palette/style metadata through styledSceneSvg before caption/narration muxing.
  */
-async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scene[], duration: number) {
+async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9') {
   const root = join(PACKS, 'explainer-video');
   const slug = String(style.sourceDetails?.sourceStyleId ?? style.sourceDetails?.slug ?? '');
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Explainer source slug is missing for ' + style.id);
@@ -416,7 +416,7 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
     process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
     process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/tmp/explainer-runtime-venv/bin/python';
     try {
-      await upstream.buildCompleteFilm({ target: slug, aspect: '16:9', fps: 30, outMp4: output, withVoice: true, skipQa: false });
+      await upstream.buildCompleteFilm({ target: slug, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
     } finally {
       if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
       else process.env.PLAYWRIGHT_CDP_URL = previousCdp;
@@ -430,10 +430,10 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
   }
 }
 
-async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number) {
+async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9') {
   const details = style.sourceDetails ?? {};
   const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
-  if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration);
+  if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration, aspect);
   if (sourceGroup === 'stickman-director' && sourceId.toUpperCase() === 'B1') {
     return renderStickmanB1CodeEngine(style, scenes, duration);
   }
@@ -481,9 +481,11 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
 export async function renderContentDrivenStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {
   const style = selected(styleId);
   if ((style.sourceGroup ?? 'lemo-opuscar') !== sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
-  const scenes = input as Scene[];
+  const request = Array.isArray(input) ? { scenes: input as Scene[], aspect: '16:9' as const } : (input as { scenes: Scene[]; aspect?: '16:9' | '9:16' });
+  const scenes = request.scenes;
+  const aspect = request.aspect === '9:16' ? '9:16' : '16:9';
   return {
-    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration)),
+    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect)),
     renderer: 'ContentDrivenStyle',
     renderMode: 'content',
   };
