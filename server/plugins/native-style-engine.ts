@@ -474,13 +474,26 @@ async function authorExplainerScene(
     .filter(Boolean).join(' ');
   const shotRows = chapters.map((chapter) => [chapter.title, chapter.line]);
   const timedRows = chapters.map((chapter) => [chapter.start, chapter.end, chapter.title, chapter.line]);
-  const replaced = replaceArrayDeclaration(html, 'scenes', timedRows)
-    ?? replaceArrayDeclaration(html, 'shots', shotRows)
-    ?? replaceArrayDeclaration(html, 'acts', shotRows);
-  if (replaced) html = replaced;
-  else {
+  const chapterObjects = chapters.map((chapter) => ({
+    start: chapter.start, end: chapter.end, title: chapter.title,
+  }));
+  const captionObjects = chapters.map((chapter) => ({
+    start: chapter.start + 0.12, end: Math.max(chapter.start + 0.13, chapter.end - 0.12), text: chapter.line,
+  }));
+  const replacements: Array<[string, unknown[]]> = [
+    ['scenes', timedRows], ['shots', shotRows], ['acts', shotRows],
+    ['chapters', chapterObjects], ['captions', captionObjects],
+    ['SCENES', timedRows], ['SHOTS', shotRows], ['CAPTIONS', captionObjects],
+  ];
+  let replaced = false;
+  for (const [name, value] of replacements) {
+    const next = replaceArrayDeclaration(html, name, value);
+    if (next) { html = next; replaced = true; }
+  }
+  if (!replaced) {
     const stMarker = 'const st = new ExplainerStage';
-    const at = html.indexOf(stMarker);
+    const stageMarker = 'const stage = new ExplainerStage';
+    const at = Math.max(html.indexOf(stMarker), html.indexOf(stageMarker));
     if (at < 0) throw new Error('Explainer style ' + slug + ' has no editable scene declaration.');
     html = html.slice(0, at) + 'const shots = ' + JSON.stringify(shotRows) + ';\n' + html.slice(at);
   }
@@ -488,8 +501,8 @@ async function authorExplainerScene(
     /id:\s*["'][^"']+["'],\s*title:\s*document\.title,\s*duration:\s*[0-9.]+,\s*fps:/,
     'id: ' + JSON.stringify(slug + '-customer-scene') + ', title: document.title, duration: ' + filmDuration + ', fps:',
   );
-  html = html.replace(/st\.meta\.narration\s*=\s*scenes\.map\(\(s\)\s*=>\s*s\.line\)\.join\(\s*["'] ["']\s*\);/,
-    'st.meta.narration = ' + JSON.stringify(narration) + ';');
+  html = html.replace(/((?:st|stage)\.meta\.narration\s*=)[\s\S]*?;/,
+    '$1 ' + JSON.stringify(narration) + ';');
   html = html.replace(/st\.meta\.bgm\s*=\s*["'][^"']+["'];/,
     'st.meta.bgm = ' + JSON.stringify(styleJson.bgm || 'editorial_pulse') + ';');
   const recipeComment = '<!-- Bao customer scene authoring: ' + JSON.stringify({
