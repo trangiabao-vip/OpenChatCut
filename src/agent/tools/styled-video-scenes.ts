@@ -122,7 +122,19 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
     ctx.onToolProgress?.('Rendering this style on the VPS CPU…');
     // Bound the renderer request and response body so a broken local renderer
     // settles the Agent tool instead of leaving its run pending indefinitely.
-    const renderTimeoutMs = Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
+    const renderTimeoutMs = sourceGroup === 'doorless-explainer'
+      ? (() => {
+        // Explainer's WebGL fallback renders the upstream film timeline, not only
+        // the customer's trimmed duration. Measure in frames: the VPS SwiftShader
+        // benchmark is ~0.37 captured frames/sec across a full 24-second style.
+        const upstreamDurationSeconds = Math.max(24, durationSeconds);
+        const renderFps = 15;
+        const expectedFrames = upstreamDurationSeconds * renderFps;
+        const measuredFramesPerSecond = 0.37;
+        const safetyFactor = 2;
+        return Math.ceil((expectedFrames / measuredFramesPerSecond) * safetyFactor * 1000);
+      })()
+      : Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
     const renderController = new AbortController();
     const renderTimer = setTimeout(() => renderController.abort(
       new DOMException('Local renderer timed out', 'TimeoutError'),
