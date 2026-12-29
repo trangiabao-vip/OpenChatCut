@@ -398,7 +398,123 @@ async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], 
  * a new scene plate for every customer scene, then applies the selected pack's
  * palette/style metadata through styledSceneSvg before caption/narration muxing.
  */
-async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9') {
+type ExplainerRenderRequest = {
+  scenes: Scene[];
+  aspect: '16:9' | '9:16';
+  sourceHtml?: string;
+};
+
+async function authorExplainerScene(
+  root: string,
+  slug: string,
+  scenes: Scene[],
+  duration: number,
+  work: string,
+  sourceHtml?: string,
+): Promise<{ target: string; styleRecipe: { id: string; title: string; tech: string[]; instructions: string } }> {
+  const styleDir = join(root, 'styles', slug);
+  const demo = join(styleDir, 'demo', 'index.html');
+  const styleJson = JSON.parse(await readFile(join(styleDir, 'style.json'), 'utf8')) as {
+    id?: string; titleEn?: string; tech?: string[]; bgm?: string; duration?: number;
+  };
+  const styleInstructions = await readFile(join(styleDir, 'STYLE.md'), 'utf8');
+  const filmDuration = Number(styleJson.duration) > 0 ? Number(styleJson.duration) : duration;
+  let html = sourceHtml ?? await readFile(demo, 'utf8');
+  if (html.length > 400_000) throw new Error('Explainer scene code exceeds the 400 KB render limit.');
+  const sourceStart = html.indexOf('const scenes = [');
+  const sourceEnd = html.indexOf('const laps =', sourceStart);
+  if (sourceStart < 0 || sourceEnd < 0) throw new Error('Explainer style ' + slug + ' has no editable scene declaration.');
+
+  // The upstream demos use six indexed shots. Map the customer's storyboard into
+  // six timed chapters so the style camera/objects remain valid while the story,
+  // titles, captions and narration are replaced by the customer's content.
+  const sourceScenes = scenes.length ? scenes : [{
+    kind: 'title', title: styleJson.titleEn ?? slug, caption: '', visualDirection: '',
+    narration: '', assets: [], data: {}, illustration: 'abstract', seconds: duration,
+    styleId: styleJson.id ?? slug, sourceGroup: 'doorless-explainer', language: 'en',
+  } as Scene];
+  const chapters = Array.from({ length: 6 }, (_, index) => {
+    const scene = sourceScenes[Math.min(index, sourceScenes.length - 1)]!;
+    const title = String(scene.title || scene.caption || 'Chapter ' + (index + 1)).replace(/\s+/g, ' ').trim();
+    const line = String(scene.caption || scene.visualDirection || scene.narration || title).replace(/\s+/g, ' ').trim();
+    return {
+      start: Number((filmDuration * index / 6).toFixed(3)),
+      end: Number((filmDuration * (index + 1) / 6).toFixed(3)),
+      title: title.slice(0, 120),
+      line: line.slice(0, 240),
+    };
+  });
+  const narration = sourceScenes.map((scene) => String(scene.narration || scene.caption || scene.title || '').trim())
+    .filter(Boolean).join(' ');
+  const generated = 'const scenes = ' + JSON.stringify(chapters) + ';\n';
+  html = html.slice(0, sourceStart) + generated + html.slice(sourceEnd);
+  html = html.replace(
+    /id:\s*["'][^"']+["'],\s*title:\s*document\.title,\s*duration:\s*[0-9.]+,\s*fps:/,
+    'id: ' + JSON.stringify(slug + '-customer-scene') + ', title: document.title, duration: ' + filmDuration + ', fps:',
+  );
+  html = html.replace(/st\.meta\.narration\s*=\s*scenes\.map\(\(s\)\s*=>\s*s\.line\)\.join\(\s*["'] ["']\s*\);/,
+    'st.meta.narration = ' + JSON.stringify(narration) + ';');
+  html = html.replace(/st\.meta\.bgm\s*=\s*["'][^"']+["'];/,
+    'st.meta.bgm = ' + JSON.stringify(styleJson.bgm || 'editorial_pulse') + ';');
+  const recipeComment = '<!-- Bao customer scene authoring: ' + JSON.stringify({
+    style: styleJson.id ?? slug,
+    title: styleJson.titleEn ?? slug,
+    tech: styleJson.tech ?? [],
+    source: 'customer-scene-json',
+  }) + ' -->\n';
+  const target = join(work, 'customer-scene.html');
+  await writeFile(target, recipeComment + html, 'utf8');
+  return {
+    target,
+    styleRecipe: {
+      id: styleJson.id ?? slug,
+      title: styleJson.titleEn ?? slug,
+      tech: styleJson.tech ?? [],
+      instructions: styleInstructions.slice(0, 12_000),
+    },
+  };
+}
+
+async function ensureExplainerRuntimePatches(root: string): Promise<void> {
+  const patches: Array<{ file: string; before: string; after: string }> = [
+    {
+      file: 'core/render/browser.mjs',
+      before: 'export async function launchHeadlessBrowser() {\n',
+      after: 'export async function launchHeadlessBrowser() {\n  if (process.env.PLAYWRIGHT_CDP_URL) return chromium.connectOverCDP(process.env.PLAYWRIGHT_CDP_URL);\n',
+    },
+    {
+      file: 'core/render/readcheck.mjs',
+      before: 'const ownBrowser = !browserInstance;\n',
+      after: 'const ownBrowser = !browserInstance && !process.env.PLAYWRIGHT_CDP_URL;\n',
+    },
+    {
+      file: 'core/render/render-video.mjs',
+      before: 'const ownBrowser = !browserInstance;\n',
+      after: 'const ownBrowser = !browserInstance && !process.env.PLAYWRIGHT_CDP_URL;\n',
+    },
+  ];
+  for (const patch of patches) {
+    const file = join(root, patch.file);
+    const current = await readFile(file, 'utf8');
+    if (!current.includes(patch.after) && current.includes(patch.before)) {
+      await writeFile(file, current.replace(patch.before, patch.after), 'utf8');
+    }
+  }
+  const mixer = join(root, 'core/audio/mix_master.py');
+  const currentMixer = await readFile(mixer, 'utf8');
+  const fastMixer = currentMixer
+    .replace('level = np.convolve(mono_abs, kernel, mode="same")', 'level = signal.fftconvolve(mono_abs, kernel, mode="same")')
+    .replace('smooth = np.convolve(active, np.ones(rel_win) / rel_win, mode="same")', 'smooth = signal.fftconvolve(active, np.ones(rel_win) / rel_win, mode="same")');
+  if (fastMixer !== currentMixer) await writeFile(mixer, fastMixer, 'utf8');
+}
+
+async function renderDoorlessExplainerUpstream(
+  style: CatalogStyle,
+  scenes: Scene[],
+  duration: number,
+  aspect: '16:9' | '9:16' = '16:9',
+  sourceHtml?: string,
+) {
   const root = join(PACKS, 'explainer-video');
   const slug = String(style.sourceDetails?.sourceStyleId ?? style.sourceDetails?.slug ?? '');
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Explainer source slug is missing for ' + style.id);
@@ -409,31 +525,33 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
     const require = createRequire(import.meta.url);
     const playwright = require(process.env.HERMES_PLAYWRIGHT_NODE_MODULES || '/opt/hermes-playwright/node_modules/playwright');
     browser = await playwright.chromium.connectOverCDP(process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222');
+    await ensureExplainerRuntimePatches(root);
     const upstream = await import('file://' + join(root, 'core/build-film.mjs'));
+    const authored = await authorExplainerScene(root, slug, scenes, duration, work, sourceHtml);
     const output = join(work, 'upstream.mp4');
     const previousCdp = process.env.PLAYWRIGHT_CDP_URL;
     const previousPython = process.env.EXPLAINER_PYTHON;
     process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
     process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/opt/explainer-runtime-venv/bin/python';
     try {
-      await upstream.buildCompleteFilm({ target: slug, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
+      await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
     } finally {
       if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
       else process.env.PLAYWRIGHT_CDP_URL = previousCdp;
       if (previousPython === undefined) delete process.env.EXPLAINER_PYTHON;
       else process.env.EXPLAINER_PYTHON = previousPython;
     }
-    return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug };
+    return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug + '/CustomerSceneAuthor' };
   } finally {
     if (browser?.disconnect) browser.disconnect();
     await rm(work, { recursive: true, force: true }).catch(() => {});
   }
 }
 
-async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9') {
+async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9', sourceHtml?: string) {
   const details = style.sourceDetails ?? {};
   const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
-  if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration, aspect);
+  if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration, aspect, sourceHtml);
   if (sourceGroup === 'stickman-director' && sourceId.toUpperCase() === 'B1') {
     return renderStickmanB1CodeEngine(style, scenes, duration);
   }
@@ -481,11 +599,11 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
 export async function renderContentDrivenStyledScenes(styleId: string, sourceGroup: string, input: unknown, duration: number) {
   const style = selected(styleId);
   if ((style.sourceGroup ?? 'lemo-opuscar') !== sourceGroup) throw new Error('Nhóm engine không khớp phong cách đã chọn.');
-  const request = Array.isArray(input) ? { scenes: input as Scene[], aspect: '16:9' as const } : (input as { scenes: Scene[]; aspect?: '16:9' | '9:16' });
+  const request = Array.isArray(input) ? { scenes: input as Scene[], aspect: '16:9' as const } : (input as ExplainerRenderRequest);
   const scenes = request.scenes;
   const aspect = request.aspect === '9:16' ? '9:16' : '16:9';
   return {
-    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect)),
+    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect, request.sourceHtml)),
     renderer: 'ContentDrivenStyle',
     renderMode: 'content',
   };

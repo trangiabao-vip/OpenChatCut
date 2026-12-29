@@ -29,7 +29,7 @@ async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknow
   for await (const chunk of req) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     total += buf.length;
-    if (total > 64_384) throw new Error('request body too large');
+    if (total > 512_000) throw new Error('request body too large');
     chunks.push(buf);
   }
   if (chunks.length === 0) return {};
@@ -261,9 +261,15 @@ export function localVideoGenerationPlugin(): Plugin {
               send(res, 400, { error: 'renderMode must be content or source' }); return;
             }
             try {
+              const aspect = body.aspect === '9:16' ? '9:16' : '16:9';
+              const sourceHtml = typeof body.sourceHtml === 'string' ? body.sourceHtml : undefined;
+              if (sourceHtml && sourceHtml.length > 400_000) {
+                send(res, 400, { error: 'sourceHtml too large (max 400 KB)' }); return;
+              }
+              const renderInput = { scenes, aspect, sourceHtml };
               const result = renderMode === 'source'
                 ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
-                : await renderContentDrivenStyledScenes(styleId, requestedGroup, scenes, duration);
+                : await renderContentDrivenStyledScenes(styleId, requestedGroup, renderInput, duration);
               send(res, 200, { ok: true, renderMode, ...result }); return;
             } catch (nativeError) {
               // A successful response means the selected content or source renderer completed.
