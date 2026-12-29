@@ -409,12 +409,16 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
     const require = createRequire(import.meta.url);
     const playwright = require(process.env.HERMES_PLAYWRIGHT_NODE_MODULES || '/opt/hermes-playwright/node_modules/playwright');
     browser = await playwright.chromium.connectOverCDP(process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222');
-    const upstream = await import('file://' + join(root, 'core/render/render-video.mjs'));
-    const readcheck = await import('file://' + join(root, 'core/render/readcheck.mjs'));
-    const qa = await readcheck.runReadcheck({ target: slug, aspects: ['16:9'], samples: 3, browserInstance: browser });
-    if (!qa.passed) throw new Error('Explainer upstream readcheck failed for ' + slug + ': ' + JSON.stringify(qa.aspects['16:9']?.issues ?? []));
+    const upstream = await import('file://' + join(root, 'core/build-film.mjs'));
     const output = join(work, 'upstream.mp4');
-    await upstream.renderExplainer({ target: slug, aspect: '16:9', fps: 30, duration, outMp4: output, browserInstance: browser });
+    const previousCdp = process.env.PLAYWRIGHT_CDP_URL;
+    process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
+    try {
+      await upstream.buildCompleteFilm({ target: slug, aspect: '16:9', fps: 30, outMp4: output, withVoice: true, skipQa: false });
+    } finally {
+      if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
+      else process.env.PLAYWRIGHT_CDP_URL = previousCdp;
+    }
     return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug };
   } finally {
     if (browser?.disconnect) browser.disconnect();
