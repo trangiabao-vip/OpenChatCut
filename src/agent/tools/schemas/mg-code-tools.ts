@@ -11,6 +11,8 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
         renderMode: { type: 'string', enum: ['content','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source style group returned by create_styled_video_scenes; pass it unchanged.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact target duration. The scene durations must sum to this value.' },
+        aspect: { type: 'string', enum: ['16:9','9:16'], description: 'Output aspect ratio. Explainer renders this aspect through the selected upstream style.' },
+        sourceHtml: { type: 'string', maxLength: 400000, description: 'Optional complete customer-authored upstream Explainer HTML. The renderer still runs upstream build-film and readcheck.' },
         scenes: {
           type: 'array', minItems: 1, maxItems: 12,
           items: {

@@ -133,7 +133,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       response = await fetch('/generate/video-local', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, renderMode: String(args.renderMode ?? 'content') }),
+        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, aspect: args.aspect === '9:16' ? '9:16' : '16:9', sourceHtml: typeof args.sourceHtml === 'string' ? args.sourceHtml : undefined, renderMode: String(args.renderMode ?? 'content') }),
         signal: renderController.signal,
       });
       result = await response.json() as typeof result;

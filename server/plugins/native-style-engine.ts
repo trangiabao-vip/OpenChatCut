@@ -421,13 +421,39 @@ async function authorExplainerScene(
   const filmDuration = Number(styleJson.duration) > 0 ? Number(styleJson.duration) : duration;
   let html = sourceHtml ?? await readFile(demo, 'utf8');
   if (html.length > 400_000) throw new Error('Explainer scene code exceeds the 400 KB render limit.');
-  const sourceStart = html.indexOf('const scenes = [');
-  const sourceEnd = html.indexOf('const laps =', sourceStart);
-  if (sourceStart < 0 || sourceEnd < 0) throw new Error('Explainer style ' + slug + ' has no editable scene declaration.');
+  // Explainer styles use one of three equivalent shot declarations (scenes,
+  // shots, or acts). Replace the declaration itself, so the original Three.js /
+  // Canvas camera, objects, and animation code remains the selected style's code.
+  const replaceArrayDeclaration = (source: string, name: string, value: unknown[]): string | null => {
+    const marker = 'const ' + name + ' = [';
+    const begin = source.indexOf(marker);
+    if (begin < 0) return null;
+    const open = begin + marker.length - 1;
+    let depth = 0;
+    let quote = '';
+    let escaped = false;
+    let end = -1;
+    for (let i = open; i < source.length; i += 1) {
+      const ch = source[i]!;
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === String.fromCharCode(96)) { quote = ch; continue; }
+      if (ch === '[') depth += 1;
+      else if (ch === ']') {
+        depth -= 1;
+        if (depth === 0) { end = i + 1; break; }
+      }
+    }
+    if (end < 0) return null;
+    const semi = source.indexOf(';', end);
+    const stop = semi < 0 ? end : semi + 1;
+    return source.slice(0, begin) + 'const ' + name + ' = ' + JSON.stringify(value) + ';' + source.slice(stop);
+  };
 
-  // The upstream demos use six indexed shots. Map the customer's storyboard into
-  // six timed chapters so the style camera/objects remain valid while the story,
-  // titles, captions and narration are replaced by the customer's content.
   const sourceScenes = scenes.length ? scenes : [{
     kind: 'title', title: styleJson.titleEn ?? slug, caption: '', visualDirection: '',
     narration: '', assets: [], data: {}, illustration: 'abstract', seconds: duration,
@@ -446,8 +472,18 @@ async function authorExplainerScene(
   });
   const narration = sourceScenes.map((scene) => String(scene.narration || scene.caption || scene.title || '').trim())
     .filter(Boolean).join(' ');
-  const generated = 'const scenes = ' + JSON.stringify(chapters) + ';\n';
-  html = html.slice(0, sourceStart) + generated + html.slice(sourceEnd);
+  const shotRows = chapters.map((chapter) => [chapter.title, chapter.line]);
+  const timedRows = chapters.map((chapter) => [chapter.start, chapter.end, chapter.title, chapter.line]);
+  const replaced = replaceArrayDeclaration(html, 'scenes', timedRows)
+    ?? replaceArrayDeclaration(html, 'shots', shotRows)
+    ?? replaceArrayDeclaration(html, 'acts', shotRows);
+  if (replaced) html = replaced;
+  else {
+    const stMarker = 'const st = new ExplainerStage';
+    const at = html.indexOf(stMarker);
+    if (at < 0) throw new Error('Explainer style ' + slug + ' has no editable scene declaration.');
+    html = html.slice(0, at) + 'const shots = ' + JSON.stringify(shotRows) + ';\n' + html.slice(at);
+  }
   html = html.replace(
     /id:\s*["'][^"']+["'],\s*title:\s*document\.title,\s*duration:\s*[0-9.]+,\s*fps:/,
     'id: ' + JSON.stringify(slug + '-customer-scene') + ', title: document.title, duration: ' + filmDuration + ', fps:',
@@ -492,6 +528,21 @@ async function ensureExplainerRuntimePatches(root: string): Promise<void> {
       before: 'const ownBrowser = !browserInstance;\n',
       after: 'const ownBrowser = !browserInstance && !process.env.PLAYWRIGHT_CDP_URL;\n',
     },
+    {
+      file: 'core/build-film.mjs',
+      before: '  const browser = await launchHeadlessBrowser();\n',
+      after: '  const ownBrowser = !process.env.PLAYWRIGHT_CDP_URL;\n  const browser = await launchHeadlessBrowser();\n',
+    },
+    {
+      file: 'core/build-film.mjs',
+      before: '    await browser.close();\n',
+      after: '    if (ownBrowser) await browser.close();\n',
+    },
+    {
+      file: 'core/render/browser.mjs',
+      before: '  if (executablePath) {\n',
+      after: '  if (process.env.EXPLAINER_USE_SWIFTSHADER) launchOpts.args.push("--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist");\n  if (executablePath) {\n',
+    },
   ];
   for (const patch of patches) {
     const file = join(root, patch.file);
@@ -533,13 +584,28 @@ async function renderDoorlessExplainerUpstream(
     const previousPython = process.env.EXPLAINER_PYTHON;
     process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
     process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/opt/explainer-runtime-venv/bin/python';
+    const previousSwiftShader = process.env.EXPLAINER_USE_SWIFTSHADER;
     try {
-      await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
+      try {
+        await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        if (!/WebGL|webgl|READY|context|Timeout/i.test(reason)) throw error;
+        // Three.js styles need a WebGL context. The shared headless profile can
+        // render Canvas styles but has no WebGL device, so retry once in an
+        // isolated SwiftShader browser and close it through upstream build-film.
+        if (browser?.disconnect) browser.disconnect();
+        delete process.env.PLAYWRIGHT_CDP_URL;
+        process.env.EXPLAINER_USE_SWIFTSHADER = '1';
+        await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
+      }
     } finally {
       if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
       else process.env.PLAYWRIGHT_CDP_URL = previousCdp;
       if (previousPython === undefined) delete process.env.EXPLAINER_PYTHON;
       else process.env.EXPLAINER_PYTHON = previousPython;
+      if (previousSwiftShader === undefined) delete process.env.EXPLAINER_USE_SWIFTSHADER;
+      else process.env.EXPLAINER_USE_SWIFTSHADER = previousSwiftShader;
     }
     return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug + '/CustomerSceneAuthor' };
   } finally {
