@@ -597,7 +597,7 @@ async function renderDoorlessExplainerUpstream(
         if (browser?.disconnect) browser.disconnect();
         delete process.env.PLAYWRIGHT_CDP_URL;
         process.env.EXPLAINER_USE_SWIFTSHADER = '1';
-        await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
+        await upstream.buildCompleteFilm({ target: authored.target, aspect, fps: 15, outMp4: output, withVoice: true, skipQa: false });
       }
     } finally {
       if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
