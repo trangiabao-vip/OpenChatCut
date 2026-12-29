@@ -412,12 +412,16 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
     const upstream = await import('file://' + join(root, 'core/build-film.mjs'));
     const output = join(work, 'upstream.mp4');
     const previousCdp = process.env.PLAYWRIGHT_CDP_URL;
+    const previousPython = process.env.EXPLAINER_PYTHON;
     process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
+    process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/tmp/explainer-runtime-venv/bin/python';
     try {
       await upstream.buildCompleteFilm({ target: slug, aspect: '16:9', fps: 30, outMp4: output, withVoice: true, skipQa: false });
     } finally {
       if (previousCdp === undefined) delete process.env.PLAYWRIGHT_CDP_URL;
       else process.env.PLAYWRIGHT_CDP_URL = previousCdp;
+      if (previousPython === undefined) delete process.env.EXPLAINER_PYTHON;
+      else process.env.EXPLAINER_PYTHON = previousPython;
     }
     return { ...(await publishSourceSceneVideo(output, scenes, duration, work, 'explainer-upstream')), sourceRenderer: 'ExplainerVideo/Upstream/' + slug };
   } finally {
