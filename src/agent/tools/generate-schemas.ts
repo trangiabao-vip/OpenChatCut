@@ -149,7 +149,7 @@ export const GENERATE_TOOL_SCHEMAS: AgentToolSchema[] = [
   },
   {
     name: 'submit_film_scene',
-    description: 'Submit one Bao Studio AI film scene from chat. mode=frames uses Khung hinh start/end images; mode=ingredients uses Thanh phan reference images. The result is added to the media pool after track_progress succeeds.',
+    description: 'Submit one Bao Studio AI film scene from chat. mode=frames uses Khung hinh start/end images; mode=ingredients uses Thanh phan reference images. The job is registered for the Results tab; chat does not poll it.',
     input_schema: {
       type: 'object',
       properties: {
