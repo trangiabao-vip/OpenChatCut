@@ -414,7 +414,7 @@ async function renderDoorlessExplainerUpstream(style: CatalogStyle, scenes: Scen
     const previousCdp = process.env.PLAYWRIGHT_CDP_URL;
     const previousPython = process.env.EXPLAINER_PYTHON;
     process.env.PLAYWRIGHT_CDP_URL = process.env.HERMES_PLAYWRIGHT_CDP || 'http://127.0.0.1:9222';
-    process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/tmp/explainer-runtime-venv/bin/python';
+    process.env.EXPLAINER_PYTHON = process.env.EXPLAINER_PYTHON || '/opt/explainer-runtime-venv/bin/python';
     try {
       await upstream.buildCompleteFilm({ target: slug, aspect, fps: 30, outMp4: output, withVoice: true, skipQa: false });
     } finally {
