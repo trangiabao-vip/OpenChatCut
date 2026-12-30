@@ -2,11 +2,18 @@ import type { AgentToolSchema } from '../../tool-schema';
 
 export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
   {
+    name: 'read_video_revision',
+    description: 'Reopen a saved B10 revision by ID before editing. Returns editable scenes, source, timeline and video URL.',
+    input_schema: { type: 'object', properties: { revisionId: { type: 'string' } },
+      required: ['revisionId'], additionalProperties: false },
+  },
+  {
     name: 'submit_styled_video_render',
-    description: 'Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. The existing project remains unchanged; narration and captions are baked into the rendered MP4. No GPU or paid video provider is used.',
+    description: 'Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. Add the media to the current project without changing its timeline. Narration and captions are baked into the MP4. No GPU or paid video provider is used.',
     input_schema: {
       type: 'object',
       properties: {
+        parentRevisionId: { type: 'string', description: 'For B10 edits use the revisionId from read_video_revision. Send all scenes. Omit sourceProjectJson to reuse its program.' },
         styleId: { type: 'string', description: 'The exact selected style ID.' },
         renderMode: { type: 'string', enum: ['content','author','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source style group returned by create_styled_video_scenes; pass it unchanged.' },

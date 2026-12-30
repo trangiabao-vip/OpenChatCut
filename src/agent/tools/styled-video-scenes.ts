@@ -160,7 +160,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
     let response: Response | null = null;
-    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; sourceProjectUrl?: string; error?: string };
+    let result: { revisionId?: string; ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; sourceProjectUrl?: string; error?: string };
     const upstreamVideoUrl = typeof args.renderedVideoUrl === 'string' ? args.renderedVideoUrl.trim() : '';
     const upstreamHandoff = sourceGroup === 'stickman-director' && upstreamVideoUrl.length > 0;
     if (upstreamHandoff && (typeof args.sourceProjectUrl !== 'string'
@@ -193,7 +193,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       response = await fetch('/generate/video-local', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, aspect: args.aspect === '9:16' ? '9:16' : '16:9', sourceHtml: typeof args.sourceHtml === 'string' ? args.sourceHtml : undefined, sourceProjectJson: typeof args.sourceProjectJson === 'string' ? args.sourceProjectJson : undefined, renderMode: typeof args.sourceProjectJson === 'string' ? 'author' : String(args.renderMode ?? 'content') }),
+        body: JSON.stringify({ parentRevisionId: args.parentRevisionId, styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, aspect: args.aspect ?? (args.parentRevisionId ? undefined : '16:9'), sourceHtml: typeof args.sourceHtml === 'string' ? args.sourceHtml : undefined, sourceProjectJson: typeof args.sourceProjectJson === 'string' ? args.sourceProjectJson : undefined, renderMode: typeof args.sourceProjectJson === 'string' ? 'author' : String(args.renderMode ?? 'content') }),
         signal: renderController.signal,
       });
       result = await response.json() as typeof result;
@@ -233,7 +233,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       try {
         appendCreationLog(projectId, { jobId: crypto.randomUUID(), projectId, label: styleName + '.mp4', targetPath: result.url,
           phase: 'completed', startedAt, finishedAt, elapsedMs: finishedAt-startedAt,
-          detail: (sourceGroup ?? 'lemo-opuscar') + ' · ' + styleId + ' · 16:9 · ' + result.durationSeconds + 's', renderEngine: upstreamHandoff ? 'upstream-code' : 'local-code',
+          detail: (sourceGroup ?? 'lemo-opuscar') + ' · ' + styleId + ((result.height ?? 0) > (result.width ?? 0) ? ' · 9:16 · ' : ' · 16:9 · ') + result.durationSeconds + 's', renderEngine: upstreamHandoff ? 'upstream-code' : 'local-code',
           engineLabel: renderer + ' · ' + (sourceGroup ?? 'lemo-opuscar') + ' style rules', outputSize: result.sizeBytes ?? null,
           processedFrames: Math.round(result.durationSeconds * 30), totalFrames: Math.round(result.durationSeconds * 30),
           progressDetail: null, qaStatus: 'MP4 signature verified', error: null, costUsd: 0,
@@ -247,6 +247,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
         styleId,
         styleName,
         sourceGroup: sourceGroup ?? 'lemo-opuscar',
+        revisionId: result.revisionId,
         videoUrl: result.url,
         durationSeconds,
         width: Number.isInteger(result.width) && (result.width ?? 0) > 0 ? result.width! : 1280,
@@ -260,8 +261,18 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
     } catch (error) {
       projectError = error instanceof Error ? error.message : String(error);
     }
-    return { ok: true, status: 'completed', styleId, styleName, sourceGroup: sourceGroup ?? 'lemo-opuscar', renderer,
-      downloadUrl: result.url, durationSeconds: result.durationSeconds,
+    let addedToMedia = false;
+    let mediaError: string | undefined;
+    if (project && projectId && ctx.getProjectId?.() === projectId && ctx.commands?.addAsset) {
+      try {
+        ctx.commands.addAsset({ ...project.asset, id: crypto.randomUUID() });
+        addedToMedia = true;
+      } catch (error) {
+        mediaError = error instanceof Error ? error.message : String(error);
+      }
+    }
+    return { ok: true, status: 'completed', addedToMedia, mediaError, styleId, styleName, sourceGroup: sourceGroup ?? 'lemo-opuscar', renderer,
+      revisionId: result.revisionId, downloadUrl: result.url, durationSeconds: result.durationSeconds,
       sizeBytes: result.sizeBytes ?? null,
       ...(project ? { projectId: project.projectId, projectName: project.projectName, editorUrl: project.editorUrl, sceneClipCount: project.clipCount } : {}),
       ...(projectError ? { projectError } : {}),
@@ -269,7 +280,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
         ? { sourceProjectUrl: args.sourceProjectUrl }
         : result.sourceProjectUrl ? { sourceProjectUrl: result.sourceProjectUrl } : {}),
       note: project
-        ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original project was left unchanged.`
+        ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original timeline was left unchanged.`
         : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error') };
 
   } catch (error) {

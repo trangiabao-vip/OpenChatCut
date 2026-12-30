@@ -111,12 +111,13 @@ These are Model Engine styles, not Code Engine renderers. Follow the selected A 
 
 Call read_project and inspect mediaPool.assets[].stickmanSource. It stores the
 native project ZIP URL, selected style, source commit and original storyboard.
-Use run_code with files=[{path:'project.zip', url:projectUrl}] to reopen it.
+For projects without revisionId use run_code with files=[{path:'project.zip', url:projectUrl}] to reopen it.
 Apply the requested change in the native source, regenerate only the affected
 parts where supported, and return a new MP4 and ZIP. Use the same handoff tool
 to create the revised Bao project. Keep the previous project available.
 
 ### B10
+For edits call read_video_revision using the previous revisionId. Pass parentRevisionId, the original aspect and all scenes to submit_styled_video_render. Change only requested fields. Reuse the stored program unless the staging must change. Report the new revisionId.
 For new stories prefer submit_styled_video_render with sourceProjectJson like
 `{"style":"B10","program":"return scenes.map((s,i)=>({pose:i===0?'think':'point',setting:'study'}))"}`.
 Write a fresh JS function body for the brief. It receives scenes and returns one

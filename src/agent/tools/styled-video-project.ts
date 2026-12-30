@@ -15,9 +15,10 @@ export async function createStyledVideoProject(input: {
   width: number;
   height: number;
   scenes: StyledProjectScene[];
+  revisionId?: string;
   sourceProjectUrl?: string;
   renderer?: string;
-}): Promise<{ projectId: string; projectName: string; editorUrl: string; clipCount: number }> {
+}): Promise<{ projectId: string; projectName: string; editorUrl: string; clipCount: number; asset: MediaAsset }> {
   if (!input.videoUrl.startsWith('/media/uploads/')) throw new Error('Rendered video URL is not a local media upload.');
   if (!Number.isInteger(input.width) || input.width < 1 || !Number.isInteger(input.height) || input.height < 1) {
     throw new Error('Rendered video dimensions are invalid.');
@@ -46,6 +47,7 @@ export async function createStyledVideoProject(input: {
     ...(input.sourceProjectUrl ? {
       props: {
         stickmanSource: {
+          revisionId: input.revisionId,
           projectUrl: input.sourceProjectUrl,
           styleId: input.styleId,
           sourceGroup: input.sourceGroup,
@@ -112,5 +114,6 @@ export async function createStyledVideoProject(input: {
     projectName: meta.name,
     editorUrl: buildEditorUrl(meta.id),
     clipCount: items.length,
+    asset,
   };
 }

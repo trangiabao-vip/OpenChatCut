@@ -1,3 +1,5 @@
+import { currentTenant } from '../bao-tenant-context.ts';
+import { getRevision, saveRevision } from './video-revisions.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { execFile } from 'node:child_process';
@@ -229,13 +231,25 @@ export function localVideoGenerationPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use('/generate/video-local', async (req: IncomingMessage, res: ServerResponse) => {
         if (req.method === 'GET') {
+          const query = new URLSearchParams((req.url ?? '').split('?')[1]);
+          if (query.has('revisionId')) {
+            if (!currentTenant()) return send(res, 401, {error:'Sign in to open a revision'});
+            try {
+              const revision = await getRevision(query.get('revisionId'));
+              return revision ? send(res, 200, {revision}) : send(res, 404, {error:'Revision unavailable'});
+            } catch { return send(res, 500, {error:'Unable to read revision'}); }
+          }
           try {
             const dir = uploadDir();
-            const names = (await readdir(dir)).filter(n => /^styled-\d+-[a-z0-9]+\.mp4$/.test(n))
-              .sort((a,b) => Number(b.split('-')[1]) - Number(a.split('-')[1])).slice(0, 20);
-            const videos = await Promise.all(names.map(async name => {
+            const pattern = /^(styled|lemo-opuscar|art-motion|open-video|animation-style|motion-pack|stickman-b(?:10|[1-9])|explainer-upstream|content-(?:lemo-opuscar|art-motion|animation-styles|open-video-harness|motion-pack))-(\d+)-[a-z0-9]+\.mp4$/;
+            const entries = await readdir(dir, {withFileTypes:true});
+            const names = entries.flatMap(entry => {
+              const match = entry.isFile() && pattern.exec(entry.name);
+              return match ? [{name:entry.name, label:match[1], createdAt:Number(match[2])}] : [];
+            }).sort((a,b) => b.createdAt-a.createdAt).slice(0,20);
+            const videos = await Promise.all(names.map(async ({name,label,createdAt}) => {
               const info = await stat(join(dir, name));
-              return { path: '/media/uploads/' + name, createdAt: Number(name.split('-')[1]), sizeBytes: info.size };
+              return {path:'/media/uploads/' + name, label, createdAt, sizeBytes:info.size};
             }));
             send(res, 200, { ok: true, videos });
           } catch (error) {
@@ -261,9 +275,15 @@ export function localVideoGenerationPlugin(): Plugin {
               send(res, 400, { error: 'renderMode must be content, author or source' }); return;
             }
             try {
-              const aspect = body.aspect === '9:16' ? '9:16' : '16:9';
+              const versioned = !!currentTenant() && requestedGroup === 'stickman-director'
+                && styleId === 'stickman-director-b10' && renderMode !== 'source';
+              const parent = body.parentRevisionId === undefined || !versioned
+                ? undefined : await getRevision(body.parentRevisionId);
+              if (body.parentRevisionId !== undefined && (!parent || parent.styleId !== styleId || parent.sourceGroup !== requestedGroup))
+                return send(res, 404, {error:'Revision unavailable'});
+              const aspect = (body.aspect ?? parent?.aspect) === '9:16' ? '9:16' : '16:9';
               const sourceHtml = typeof body.sourceHtml === 'string' ? body.sourceHtml : undefined;
-              const sourceProjectJson = typeof body.sourceProjectJson === 'string' ? body.sourceProjectJson : undefined;
+              const sourceProjectJson = typeof body.sourceProjectJson === 'string' ? body.sourceProjectJson : parent?.sourceProjectJson;
               if ((sourceHtml?.length ?? 0) > 400_000 || (sourceProjectJson?.length ?? 0) > 400_000) {
                 send(res, 400, { error: 'sourceHtml/sourceProjectJson too large (max 400 KB each)' }); return;
               }
@@ -271,7 +291,10 @@ export function localVideoGenerationPlugin(): Plugin {
               const result = renderMode === 'source'
                 ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
                 : await renderContentDrivenStyledScenes(styleId, requestedGroup, renderInput, duration);
-              send(res, 200, { ok: true, renderMode, ...result }); return;
+              const revisionId = versioned ? await saveRevision({
+                styleId, sourceGroup: requestedGroup, scenes, aspect, sourceProjectJson,
+              }, result, parent?.revisionId) : undefined;
+              send(res, 200, { ok: true, renderMode, ...result, revisionId }); return;
             } catch (nativeError) {
               // A successful response means the selected content or source renderer completed.
               const reason = nativeError instanceof Error ? nativeError.message : String(nativeError);

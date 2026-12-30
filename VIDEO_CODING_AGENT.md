@@ -25,3 +25,31 @@ A customer can type a brief in Edit, optionally select a style, review a new fil
 ## Implementation map
 
 Start with src/agent/skills/doorless-stickman-director/SKILL.md, submit_styled_video_render in src/agent/tools, server/plugins/local-video-generation.ts and server/plugins/native-style-engine.ts. Existing E2B and Codex integrations are separate execution environments. Record progress and remaining gaps in docs/BAO_VIDEO_STYLE_HANDOFF.md.
+
+## Tiến độ triển khai theo PR #8
+
+| Hạng mục | Trạng thái | Điều kiện tiếp theo |
+|---|---|---|
+| Chat tự do, danh mục 379 style | Đã có nền tảng | Kiểm tra xuyên suốt từng nhóm |
+| Đọc skill, storyboard, Scene JSON | Một phần | Xác nhận chọn đúng nguồn và nội dung mới |
+| Viết và chạy mã | Thử nghiệm B10 | Tách khỏi tiến trình máy chủ, chặn vượt tài nguyên |
+| Renderer | Đã thử CPU B10 | Mở rộng Three.js, Canvas, Python theo từng repo |
+| Voice, caption | Một phần | Kiểm tra đồng bộ, bổ sung Foley và SFX |
+| Kiểm tra và tự sửa | Chưa đủ | Kiểm tra khung hình, âm thanh, chữ, giới hạn lượt sửa |
+| MP4, lưu mã | Đã thử B10 | Giữ bản trước, mở lại để sửa |
+| Phiên bản, timeline và sửa qua chat | Đang làm | Phân quyền, lưu từng lần sửa, xem lại hai bản |
+| My Media | Chưa đạt trên live | Xem được video trong tab Edit |
+| Kiểm chứng 7 nhóm | Chưa đạt | Ghi bằng chứng từng style, từng tỷ lệ và các trường hợp bị chặn |
+
+Thứ tự thực hiện gồm cách ly mã, lưu phiên bản, nối chat và phát lại, kiểm tra và sửa lỗi,
+mở rộng renderer, kiểm tra từng nhóm, rồi duyệt preview trước khi phát hành.
+Chỉ chạy CPU VPS. Không gọi dịch vụ trả phí hoặc deploy khi chưa có phê duyệt.
+
+### Kiểm chứng B10 trên VPS, ngày 30/12/2026
+
+- Đã tách QuickJS khỏi tiến trình máy chủ. Tiến trình con nhận JSON, không nhận biến môi trường của máy chủ. Giới hạn bộ nhớ QuickJS 8 MiB, thời gian thực thi mã 100 ms và giới hạn tiến trình con 4 giây. Đây chưa phải container riêng.
+- Đã lưu phiên bản theo tài khoản, mã nguồn, thời gian từng cảnh và liên kết bản trước. Hai lần sửa đồng thời tạo hai nhánh riêng. Công cụ read_video_revision mở lại bản gốc. ID phiên bản được lưu trong dữ liệu media của dự án.
+- Đã chạy submit_styled_video_render qua HTTP trên VPS, đọc phiên bản, đổi giờ hẹn 18 thành 19 và tạo hai dự án có hai clip mỗi dự án. Kiểm tra lại dữ liệu đã lưu, từ chối đọc/sửa khác tài khoản, kiểm tra danh sách Kết quả và lệnh thêm vào Media bằng môi trường kiểm thử. Chưa xác minh qua hội thoại với mô hình hoặc giao diện preview.
+- Đã kiểm tra video B10 ngang và dọc, kiểm tra tỷ lệ, thời lượng, chuyển động, khung trống và tín hiệu âm thanh từng cảnh. Tự điều chỉnh tốc độ đọc trong giới hạn, yêu cầu sửa lời khi quá dài. Chưa xác minh ngữ nghĩa giọng đọc hoặc mọi kiểu chồng chữ.
+- Đã tìm thấy hai lỗi trong luồng cũ. Danh sách chỉ nhận tên styled-* và thao tác tạo dự án riêng không thêm media vào dự án đang mở. Đã sửa trên nhánh PR. Playwright trên live vẫn ghi nhận Media của tôi trống.
+- Chưa triển khai production. PR #8 chưa có preview backend. Worker của shell chuyển yêu cầu tới máy chủ Edit production. Phải có đích backend preview cách ly và bản nhúng tương ứng trước khi kiểm tra trình duyệt. Không dùng preview #42 làm bằng chứng cho #8.

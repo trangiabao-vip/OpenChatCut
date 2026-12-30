@@ -28,7 +28,7 @@ for (const hour of [18, 19]) {
     illustration: 'calendar' as const, seconds: 2,
   }));
   const result = await renderContentDrivenStyledScenes(styleId, sourceGroup, {
-    aspect: '16:9', renderMode: 'content', scenes, sourceProjectJson,
+    aspect: '9:16', renderMode: 'author', scenes, sourceProjectJson,
   }, 4);
   assert.ok('sourceProjectUrl' in result && typeof result.sourceProjectUrl === 'string');
   const archive = join(uploadDir(), basename(result.sourceProjectUrl));
