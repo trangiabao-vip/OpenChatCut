@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { BAO_API_ORIGIN, installBaoApiBridge, rewriteBaoApiUrl } from './baoHttpBridge';
+import { BAO_API_ORIGIN, installBaoApiBridge, rewriteBaoApiUrl, rewriteBaoMediaUrl } from './baoHttpBridge';
 
 const origin = 'https://ai.baobaooo.com';
 const upload = rewriteBaoApiUrl('/upload?name=clip.mp4', origin);
@@ -22,6 +22,12 @@ assert.equal(
   null,
   'non-API shell paths must not be rewritten',
 );
+
+const media = rewriteBaoMediaUrl('/media/uploads/demo.mp4', origin, 'test-tenant-token');
+assert.ok(media);
+assert.equal(media.href, BAO_API_ORIGIN + '/api/bao-edit/media/uploads/demo.mp4?token=test-tenant-token');
+assert.equal(rewriteBaoMediaUrl('/assets/demo.mp4', origin, 'test-tenant-token'), null);
+assert.equal(rewriteBaoMediaUrl('/media/uploads/demo.mp4', origin, ''), null);
 
 class FakeXhr {
   opened: [string, string | URL, boolean, string | null | undefined, string | null | undefined] | null = null;
