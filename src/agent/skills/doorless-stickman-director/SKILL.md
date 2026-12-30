@@ -40,7 +40,7 @@ Use outputs only for small text. Do not assume files persist between calls.
 ## Workflow
 
 1. Read the exact selected sourceStyleId, user brief, selected ratio, duration, language, and supplied assets. Preserve prior approvals and choices.
-2. For B1-B3, B5, B7, B9 and B10, prefer submit_styled_video_render with the authored sourceProjectJson described below. For other routes, use run_code to clone the pinned commit and read the shared workflow plus the exact selected style reference. Follow the style-specific workflow command or instructions from the upstream Skill. Do not assume every style uses autopilot.mjs.
+2. For B1-B3, B5-B7, B9 and B10, prefer submit_styled_video_render with the authored sourceProjectJson described below. For other routes, use run_code to clone the pinned commit and read the shared workflow plus the exact selected style reference. Follow the style-specific workflow command or instructions from the upstream Skill. Do not assume every style uses autopilot.mjs.
 3. Write a new project for the customer's story. Use the selected style's native project format, artwork rules, staging, captions, audio, and QA. Never reuse a showcase film as the scene background or copy its story choreography.
 4. Respect the upstream approval gates. A generated asset, sample, or passing technical check is not user approval. Do not fill approval, actual-review, listening, image-source, or licensing records with invented evidence.
 5. Run the upstream validation and render commands for the selected style. Review the exact encoded result for the actual story, captions, audio, framing, and continuity. Keep the candidate status pending when any required review has not happened.
@@ -137,3 +137,23 @@ to compose distinct story-specific visual events. This local candidate uses
 an original geometric presenter. Obtain approval for a new presenter and
 review the encoded story before calling it accepted. Complex likenesses and
 full upstream sound/gesture review require the upstream workflow.
+
+### B6 Studio 62
+Use sourceProjectJson with style B6, tracks and shots. Each shot uses start,
+beat, set, camera and objects in the native Studio 62 schema. Read
+references/b6-studio.md and the upstream assets/b6/studio/studio.py Plan
+contract. Author new actors, props, camera and shot times for the customer's
+story. The server renders the native C++/WebGPU Studio 62 engine, with the
+VPS software Vulkan adapter where installed. The Python environment is
+configured by B6_PYTHON. Full native motion and sound review is still
+required before calling the result accepted.
+
+### B4 and B8 native artwork projects
+Use sourceProjectJson with style B4 or B8, nativeProject (the upstream
+project.json object), files (a map of relative project filenames to actual
+/media/uploads/ URLs), and mode preview or render. Supply the story-specific
+art, audio, source receipts and any genuine upstream review/checkpoint files
+required by the chosen mode. B4 runs autopilot; B8 runs b8_workflow. Preview
+is a candidate. Full render requires the upstream approval records and the
+actual authorized scope. Never invent approvals, image-model receipts or
+artwork provenance. Preserve the native files in the source ZIP.

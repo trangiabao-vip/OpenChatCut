@@ -154,7 +154,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       })()
       : Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
     const renderController = new AbortController();
-    const renderTimer = setTimeout(() => renderController.abort(
+    const renderTimer = sourceGroup === 'stickman-director' ? undefined : setTimeout(() => renderController.abort(
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
     let response: Response | null = null;

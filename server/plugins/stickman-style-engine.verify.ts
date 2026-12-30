@@ -12,6 +12,6 @@ const render = (style: string, sourceProjectJson: string) => renderContentDriven
 await assert.rejects(() => render('b3', JSON.stringify({ style: 'B2', shots: [{ start: 0, end: 3, layers: [{ type: 'text', text: 'x' }] }] })), /must match selected style B3/);
 await assert.rejects(() => render('b2', JSON.stringify({ style: 'B2', shots: [{ start: 0, end: 3, layers: [{ type: 'image', path: '@bao/missing' }] }] })), /declared @bao SVG assets/);
 await assert.rejects(() => render('b2', JSON.stringify({ style: 'B2', embeddedAssets: { scene: '<svg><script>alert(1)</script></svg>' }, shots: [{ start: 0, end: 3, layers: [{ type: 'image', path: '@bao/scene' }] }] })), /self-contained SVG source/);
-await assert.rejects(() => render('b4', JSON.stringify({ style: 'B4', shots: [] })), /B4 requires generated story artwork/);
-await assert.rejects(() => render('b5', JSON.stringify({ style: 'B5', shots: [] })), /separate upstream project workflow/);
+await assert.rejects(() => render('b4', JSON.stringify({ style: 'B4', shots: [] })), /B4 requires a nativeProject and files containing the actual story artwork/);
+await assert.rejects(() => render('b5', JSON.stringify({ style: 'B5', shots: [] })), /B5 requires authored visual events/);
 console.log('Stickman upstream route guards passed');
