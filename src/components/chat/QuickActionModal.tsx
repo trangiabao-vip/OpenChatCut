@@ -301,7 +301,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
           name: file.name,
           kind: 'image',
           src: result.path,
-          thumbnail: result.path,
+          thumbnail: result.thumbnail,
         };
         handleAssetSelect(index, newAsset);
       }
@@ -621,7 +621,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
         const asset: AssetRef = {
           id: `ing-${Date.now()}`, name: file.name,
           kind: kind === 'video' ? 'video' : kind === 'voice' ? 'audio' : 'image',
-          src: result.path, thumbnail: result.path,
+          src: result.path, thumbnail: result.thumbnail,
         };
         setIngredientsPersisted((prev) => [...prev, { id: asset.id, kind, label: `${labels[kind]}: ${file.name}`, asset }]);
       }
