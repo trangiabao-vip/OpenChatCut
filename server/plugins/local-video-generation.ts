@@ -257,8 +257,8 @@ export function localVideoGenerationPlugin(): Plugin {
             if (!styleId) { send(res, 400, { error: 'Missing style id for native renderer.' }); return; }
             const duration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
             const renderMode = String(body.renderMode ?? 'content');
-            if (renderMode !== 'content' && renderMode !== 'source') {
-              send(res, 400, { error: 'renderMode must be content or source' }); return;
+            if (renderMode !== 'content' && renderMode !== 'source' && renderMode !== 'author') {
+              send(res, 400, { error: 'renderMode must be content, author or source' }); return;
             }
             try {
               const aspect = body.aspect === '9:16' ? '9:16' : '16:9';

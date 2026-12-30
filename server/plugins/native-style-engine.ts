@@ -687,9 +687,10 @@ export async function renderContentDrivenStyledScenes(styleId: string, sourceGro
   const request = Array.isArray(input) ? { scenes: input as Scene[], aspect: '16:9' as const } : (input as ExplainerRenderRequest);
   const scenes = request.scenes;
   const aspect = request.aspect === '9:16' ? '9:16' : '16:9';
+  const rendered = await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect, request.sourceHtml, request.sourceProjectJson);
   return {
-    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect, request.sourceHtml, request.sourceProjectJson)),
-    renderer: 'ContentDrivenStyle',
+    ...rendered,
+    renderer: rendered.sourceRenderer,
     renderMode: request.renderMode === 'author' ? 'author' : 'content',
   };
 }
