@@ -4,8 +4,10 @@
 // running skill-shipped scripts (ffmpeg / node / python) — the portable stand-in for the
 // native Agent Skills code-execution container, which our relay can't reach. The sandbox
 // cannot touch the editor; results come back and the agent applies them via local tools.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { execFile } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { join, posix } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { Sandbox } from '@e2b/code-interpreter';
@@ -13,9 +15,11 @@ import { Sandbox } from '@e2b/code-interpreter';
 import { isSafeUploadName, resolveUploadFile, uploadDir } from '../media-dir.ts';
 import { PRODUCT_ASSETS_DIR, resolveProductAsset } from '../product-assets.ts';
 import { safePublicFetch } from '../safe-public-fetch.ts';
+import { ffprobeBin } from '../media-binaries.ts';
 
 
 const MAX_FETCH = 200_000_000; // cap bytes pulled into the sandbox
+const MAX_MEDIA_OUTPUT = 200_000_000;
 let alphaSeq = 0; // filename disambiguator for transcoded outputs
 
 // Resolve a file's bytes to write into the sandbox: inline `content`, a local
@@ -69,11 +73,122 @@ interface E2bRequest {
   command: string;
   files?: E2bFile[];
   outputs?: string[];
+  mediaOutputs?: string[];
+  artifactOutputs?: string[];
   timeoutMs?: number;
 }
 
 const MAX_BODY = 25_000_000; // allow small media files written into the sandbox
-const MAX_TIMEOUT = 300_000;
+// E2B allows one hour on Hobby and longer on Pro; use the portable one-hour ceiling.
+const MAX_TIMEOUT = 60 * 60_000;
+
+function safeOutputPath(value: string): string {
+  const path = value.trim();
+  const segments = path.split('/');
+  if (!path || path.startsWith('/') || path.includes('\\') || path.length > 240
+    || segments.some((part) => !part || part === '.' || part === '..' || !/^[A-Za-z0-9_.-]+$/.test(part))) {
+    throw new Error('invalid output path: ' + value);
+  }
+  return path;
+}
+
+function safeMediaOutputPath(value: string): string {
+  const path = safeOutputPath(value);
+  if (posix.extname(path).toLowerCase() !== '.mp4') throw new Error('media output must use an MP4 filename');
+  return path;
+}
+
+function safeProjectOutputPath(value: string): string {
+  const path = safeOutputPath(value);
+  if (posix.extname(path).toLowerCase() !== '.zip') throw new Error('project archive must use a ZIP filename');
+  return path;
+}
+
+async function probeMp4(path: string): Promise<{ durationSeconds: number; width: number; height: number; videoCodec: string; audio: boolean }> {
+  return new Promise((resolve, reject) => execFile(ffprobeBin(), [
+    '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,codec_name,width,height', '-of', 'json', path,
+  ], { timeout: 30_000, maxBuffer: 1_000_000 }, (error, stdout) => {
+    try {
+      const parsed = JSON.parse(String(stdout)) as {
+        format?: { duration?: string };
+        streams?: Array<{ codec_type?: string; codec_name?: string; width?: number; height?: number }>;
+      };
+      const video = parsed.streams?.find((stream) => stream.codec_type === 'video');
+      const durationSeconds = Number(parsed.format?.duration);
+      if (error || !video || !Number.isFinite(durationSeconds) || durationSeconds <= 0
+        || durationSeconds > 3_600 || !Number.isInteger(video.width) || !Number.isInteger(video.height)) {
+        reject(error ?? new Error('Rendered media must contain a valid video stream and duration.'));
+        return;
+      }
+      resolve({
+        durationSeconds,
+        width: Number(video.width),
+        height: Number(video.height),
+        videoCodec: String(video.codec_name ?? 'unknown'),
+        audio: Boolean(parsed.streams?.some((stream) => stream.codec_type === 'audio')),
+      });
+    } catch (cause) {
+      reject(cause);
+    }
+  }));
+}
+
+async function validateProjectZip(path: string): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    execFile('unzip', ['-tqq', path], { timeout: 30_000, maxBuffer: 1_000_000 }, (error) => {
+      if (error) reject(new Error('Project output is not a valid ZIP archive.'));
+      else resolve();
+    });
+  });
+}
+
+export async function publishE2bProjectOutput(
+  sourcePath: string,
+  bytes: Uint8Array | ArrayBuffer,
+  directory = uploadDir(),
+): Promise<{ url: string; sizeBytes: number; kind: 'project-archive' }> {
+  const safePath = safeProjectOutputPath(sourcePath);
+  const data = Buffer.from(bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes);
+  if (!safePath.toLowerCase().endsWith('.zip') || data.byteLength < 4 || data.byteLength > MAX_MEDIA_OUTPUT
+    || data[0] !== 0x50 || data[1] !== 0x4b || ![0x03, 0x05, 0x07].includes(data[2]!)) {
+    throw new Error('Project output must be a ZIP archive under 200 MB.');
+  }
+  await mkdir(directory, { recursive: true });
+  const name = 'agent-project-' + randomUUID() + '.zip';
+  const target = join(directory, name);
+  await writeFile(target, data, { flag: 'wx' });
+  try {
+    await validateProjectZip(target);
+  } catch (error) {
+    await rm(target, { force: true }).catch(() => {});
+    throw error;
+  }
+  return { url: '/media/uploads/' + name, sizeBytes: data.byteLength, kind: 'project-archive' };
+}
+
+export async function publishE2bMp4Output(
+  sourcePath: string,
+  bytes: Uint8Array | ArrayBuffer,
+  directory = uploadDir(),
+): Promise<{ url: string; sizeBytes: number; durationSeconds: number; width: number; height: number; videoCodec: string; audio: boolean }> {
+  const safePath = safeMediaOutputPath(sourcePath);
+  const data = Buffer.from(bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes);
+  if (data.byteLength < 16 || data.byteLength > MAX_MEDIA_OUTPUT || data.toString('ascii', 4, 8) !== 'ftyp') {
+    throw new Error('Rendered media output must be an MP4 file under 200 MB.');
+  }
+  const dir = directory;
+  await mkdir(dir, { recursive: true });
+  const name = 'agent-render-' + randomUUID() + '.mp4';
+  const target = join(dir, name);
+  await writeFile(target, data, { flag: 'wx' });
+  try {
+    const media = await probeMp4(target);
+    return { url: '/media/uploads/' + name, sizeBytes: data.byteLength, ...media };
+  } catch (error) {
+    await rm(target, { force: true }).catch(() => {});
+    throw new Error('Could not import ' + safePath + ': ' + (error instanceof Error ? error.message : String(error)));
+  }
+}
 
 async function readJson(req: IncomingMessage): Promise<E2bRequest> {
   const chunks: Buffer[] = [];
@@ -122,15 +237,24 @@ export function e2bPlugin(options: E2bOptions): Plugin {
           const input = await readJson(req);
           const command = String(input.command ?? '').trim();
           if (!command) throw new Error('command is required');
+          const timeoutMs = Number.isFinite(input.timeoutMs)
+            ? Math.max(1_000, Math.min(MAX_TIMEOUT, Math.floor(input.timeoutMs!)))
+            : 120_000;
+          const mediaOutputs = input.mediaOutputs ?? [];
+          const artifactOutputs = input.artifactOutputs ?? [];
+          if (!Array.isArray(mediaOutputs) || mediaOutputs.length > 1) throw new Error('request at most one MP4 media output per run');
+          if (!Array.isArray(artifactOutputs) || artifactOutputs.length > 1) throw new Error('request at most one project archive per run');
+          const safeOutputs = mediaOutputs.map((path) => safeMediaOutputPath(String(path)));
+          const safeArtifacts = artifactOutputs.map((path) => safeProjectOutputPath(String(path)));
 
-          sandbox = await createSandbox(options, input.timeoutMs ?? 120_000);
+          sandbox = await createSandbox(options, timeoutMs);
           for (const file of input.files ?? []) {
             await sandbox.files.write(file.path, await resolveE2bFileBytes(file));
           }
 
           let result: { stdout: string; stderr: string; exitCode: number };
           try {
-            const r = await sandbox.commands.run(command);
+            const r = await sandbox.commands.run(command, { timeoutMs });
             result = { stdout: r.stdout, stderr: r.stderr, exitCode: r.exitCode ?? 0 };
           } catch (error) {
             result = asCommandResult(error);
@@ -141,7 +265,19 @@ export function e2bPlugin(options: E2bOptions): Plugin {
             try { outputs[path] = await sandbox.files.read(path); } catch { outputs[path] = ''; }
           }
 
-          sendJson(res, 200, { ...result, outputs });
+          const importedMedia: Array<Record<string, unknown>> = [];
+          const importedArtifacts: Array<Record<string, unknown>> = [];
+          if (result.exitCode === 0) {
+            for (const path of safeOutputs) {
+              const bytes = await sandbox.files.read(path, { format: 'bytes' });
+              importedMedia.push({ sourcePath: path, ...(await publishE2bMp4Output(path, bytes)) });
+            }
+            for (const path of safeArtifacts) {
+              const bytes = await sandbox.files.read(path, { format: 'bytes' });
+              importedArtifacts.push({ sourcePath: path, ...(await publishE2bProjectOutput(path, bytes)) });
+            }
+          }
+          sendJson(res, 200, { ...result, outputs, mediaOutputs: importedMedia, artifactOutputs: importedArtifacts });
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
           server.config.logger.error(`[e2b] ${message}`);

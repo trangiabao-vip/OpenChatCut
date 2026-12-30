@@ -234,7 +234,17 @@ export interface RoutedToolSelection {
 export function routedToolSelection(request: string, readOnly: boolean): RoutedToolSelection {
   const normalized = request.toLowerCase();
   if (!readOnly && isSelectedStyleRenderRequest(normalized)) {
-    return { names: new Set(SELECTED_STYLE_RENDER_TOOLS), matchedGroupCount: 1, overflow: false };
+    const styleMarker = normalized.slice(normalized.indexOf(SELECTED_STYLE_MARKER));
+    const stickman = /^\[bao_video_style_selection:\s*stickman-director-/.test(styleMarker);
+    const modelStyle = /^\[bao_video_style_selection:\s*stickman-director-a(?:10|[1-9])\]/.test(styleMarker);
+    return {
+      names: new Set(modelStyle
+        ? [...SELECTED_STYLE_RENDER_TOOLS, 'load_skill', 'submit_video', 'track_progress']
+        : stickman ? [...SELECTED_STYLE_RENDER_TOOLS, 'load_skill', 'run_code']
+        : SELECTED_STYLE_RENDER_TOOLS),
+      matchedGroupCount: 1,
+      overflow: false,
+    };
   }
   if (!readOnly && isFreeformVideoRenderRequest(normalized)) {
     return { names: new Set(FREEFORM_VIDEO_RENDER_TOOLS), matchedGroupCount: 1, overflow: false };

@@ -46,7 +46,14 @@ try {
     normalizeStoredCustomSkill: (value: unknown) => CustomSkill | undefined;
   };
 
-  assert.equal(pluginFiles.PLUGIN_SKILLS.length, 30);
+  assert.equal(pluginFiles.PLUGIN_SKILLS.length, 31);
+  assert.ok(pluginFiles.PLUGIN_SKILLS.some((skill) => skill.slug === 'doorless-stickman-director'), 'Stickman workflow is available to chat');
+  const stickmanSkill = pluginFiles.PLUGIN_SKILLS.find((skill) => skill.slug === 'doorless-stickman-director');
+  for (let index = 1; index <= 10; index += 1) {
+    assert.ok(stickmanSkill?.files.some((file) => file.startsWith('references/b' + index + '-')),
+      'Stickman B' + index + ' reference is bundled');
+  }
+
   assert.deepEqual(catalog.CREATIVE_SKILLS.map((skill) => skill.slug), expectedCreativeSlugs);
   for (const skill of pluginFiles.PLUGIN_SKILLS) {
     for (const match of skill.body.matchAll(/\]\((?:\.\/)?([^)\s#?]+\.md)(?:[?#][^)]*)?\)/g)) {

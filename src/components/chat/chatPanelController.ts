@@ -283,7 +283,10 @@ Before tool calls, silently compare three narrative treatments and choose the cl
     const upstreamExplainerContext = visualStyle?.sourceGroup === 'doorless-explainer'
       ? '\n\n[BAO_EXPLAINER_UPSTREAM_AUTHORING]\nThe selected Explainer style is rendered from its pinned upstream demo. The server first reads that style style.json and STYLE.md, authors a customer-specific scene HTML from the storyboard, then runs the upstream Three.js/Canvas build-film and readcheck pipeline. Keep each scene title, caption, narration, visualDirection and seconds concrete so the authoring step can replace the story while preserving the selected style camera, palette, objects and motion grammar.'
       : '';
-    const workflowContext = visualStyleContext + upstreamExplainerContext + creativeVideoContext + pipelineContext;
+    const upstreamStickmanContext = visualStyle?.sourceGroup === 'stickman-director'
+      ? '\n\n[BAO_STICKMAN_UPSTREAM_AUTHORING]\nLoad the doorless-stickman-director skill and follow the exact selected style workflow from the pinned source commit. Run upstream project code only in the E2B run_code sandbox. Use the selected B1-B10 native workflow, and return the rendered MP4 with mediaOutputs plus an editable project ZIP with artifactOutputs. Do not copy a showcase film or route one style through another style renderer. Respect image/reference and user-review gates in the upstream skill. A1-A10 are Model Engine styles and require an explicitly chosen, configured external model route; do not silently incur charges.'
+      : '';
+    const workflowContext = visualStyleContext + upstreamExplainerContext + upstreamStickmanContext + creativeVideoContext + pipelineContext;
     const ideaText = composer.input.trim();
     if (pipelineContext && ideaText) {
       window.localStorage.setItem('bao.openmontage.idea', JSON.stringify({ text: ideaText, pipeline: workflow.pipeline, style: workflow.style, createdAt: Date.now() }));

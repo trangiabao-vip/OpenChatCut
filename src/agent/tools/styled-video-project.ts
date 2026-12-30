@@ -3,7 +3,7 @@ import type { MediaAsset } from '../../editor/mediaTypes';
 import { createProject, docFromTimeline, loadProject } from '../../persist/projectStore';
 import { buildEditorUrl } from './project-tools';
 
-type StyledProjectScene = { title: string; seconds: number };
+type StyledProjectScene = { title: string; seconds: number; caption?: string; narration?: string; visualDirection?: string; language?: string };
 
 /** Persist a rendered MP4 as an editable project with one timeline clip per planned scene. */
 export async function createStyledVideoProject(input: {
@@ -15,6 +15,8 @@ export async function createStyledVideoProject(input: {
   width: number;
   height: number;
   scenes: StyledProjectScene[];
+  sourceProjectUrl?: string;
+  renderer?: string;
 }): Promise<{ projectId: string; projectName: string; editorUrl: string; clipCount: number }> {
   if (!input.videoUrl.startsWith('/media/uploads/')) throw new Error('Rendered video URL is not a local media upload.');
   if (!Number.isInteger(input.width) || input.width < 1 || !Number.isInteger(input.height) || input.height < 1) {
@@ -41,6 +43,20 @@ export async function createStyledVideoProject(input: {
     durationInFrames,
     width: input.width,
     height: input.height,
+    ...(input.sourceProjectUrl ? {
+      props: {
+        stickmanSource: {
+          projectUrl: input.sourceProjectUrl,
+          styleId: input.styleId,
+          sourceGroup: input.sourceGroup,
+          renderer: input.renderer,
+          sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+          scenes: input.scenes.map(({ title, seconds, caption, narration, visualDirection, language }) => ({
+            title, seconds, caption, narration, visualDirection, language,
+          })),
+        },
+      },
+    } : {}),
   };
   let startFrame = 0;
   const items: TimelineItem[] = input.scenes.map((scene, index) => {
@@ -72,7 +88,7 @@ export async function createStyledVideoProject(input: {
   }, 'Generated video');
   const projectName = `${input.styleName} · ${input.scenes[0]!.title}`;
   const meta = await createProject(projectName, doc, {
-    description: `Generated from customer storyboard · ${input.sourceGroup}/${input.styleId} · ${input.durationSeconds}s. Scene clips reference the rendered MP4; captions and narration are baked into the video.`,
+    description: 'Generated from customer storyboard / ' + input.sourceGroup + '/' + input.styleId + ' / ' + input.durationSeconds + 's / ' + (input.renderer ?? 'Bao Studio renderer') + '. Scene clips reference the rendered MP4; captions and narration are baked into the video.' + (input.sourceProjectUrl ? ' Editable upstream project: ' + input.sourceProjectUrl : ''),
   });
   const persisted = await loadProject(meta.id);
   const timeline = persisted?.timelines.find((candidate) => candidate.id === persisted.activeTimelineId);

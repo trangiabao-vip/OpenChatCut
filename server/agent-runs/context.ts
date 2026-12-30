@@ -17,7 +17,7 @@ export const SERVER_RUN_AI_TIMEOUT = {
   stepMs: 90_000,
   firstChunkMs: 20_000,
   chunkMs: 30_000,
-  toolMs: SERVER_TOOL_RESULT_TIMEOUT_MS,
+  toolMs: 60 * 60_000,
 } as const;
 const SERVER_SUMMARY_TIMEOUT = { stepMs: 120_000 } as const;
 

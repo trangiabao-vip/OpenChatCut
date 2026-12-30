@@ -257,16 +257,17 @@ export function localVideoGenerationPlugin(): Plugin {
             if (!styleId) { send(res, 400, { error: 'Missing style id for native renderer.' }); return; }
             const duration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
             const renderMode = String(body.renderMode ?? 'content');
-            if (renderMode !== 'content' && renderMode !== 'source') {
-              send(res, 400, { error: 'renderMode must be content or source' }); return;
+            if (renderMode !== 'content' && renderMode !== 'source' && renderMode !== 'author') {
+              send(res, 400, { error: 'renderMode must be content, author or source' }); return;
             }
             try {
               const aspect = body.aspect === '9:16' ? '9:16' : '16:9';
               const sourceHtml = typeof body.sourceHtml === 'string' ? body.sourceHtml : undefined;
-              if (sourceHtml && sourceHtml.length > 400_000) {
-                send(res, 400, { error: 'sourceHtml too large (max 400 KB)' }); return;
+              const sourceProjectJson = typeof body.sourceProjectJson === 'string' ? body.sourceProjectJson : undefined;
+              if ((sourceHtml?.length ?? 0) > 400_000 || (sourceProjectJson?.length ?? 0) > 400_000) {
+                send(res, 400, { error: 'sourceHtml/sourceProjectJson too large (max 400 KB each)' }); return;
               }
-              const renderInput = { scenes, aspect, sourceHtml };
+              const renderInput = { scenes, aspect, sourceHtml, sourceProjectJson, renderMode: String(body.renderMode ?? 'content') === 'author' ? 'author' as const : 'content' as const };
               const result = renderMode === 'source'
                 ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
                 : await renderContentDrivenStyledScenes(styleId, requestedGroup, renderInput, duration);

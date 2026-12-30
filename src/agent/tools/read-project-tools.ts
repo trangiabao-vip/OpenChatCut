@@ -251,6 +251,9 @@ export async function execReadProjectTool(
         height: a.height ?? null,
         folderId: a.folderId ?? null,
         favorite: a.favorite ?? false,
+        ...(a.props?.stickmanSource && typeof a.props.stickmanSource === 'object'
+          ? { stickmanSource: a.props.stickmanSource }
+          : {}),
         ...(a.props?.openchatcutDerivedFrom && typeof a.props.openchatcutDerivedFrom === 'object'
           ? { derivedFrom: a.props.openchatcutDerivedFrom }
           : {}),
