@@ -41,18 +41,35 @@ def _card(w,h,rows,face):
             ink.text((x,y),text,font=font,anchor="ls",fill=color,stroke_width=max(1,round(2.8*design)),stroke_fill="#27231f")
     return Image.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(6*design)),card)
 
+@lru_cache(maxsize=128)
+def _layout(w,h,rows):
+    face=caption_face(FONT,''.join(s for line in rows for s,k in line))
+    try:
+        return _card(w,h,rows,face),len(rows)
+    except ValueError as err:
+        if len(rows)!=1 or len(rows[0])!=1 or 'safe width' not in str(err):
+            raise
+        text,kind=rows[0][0]
+        words=text.split()
+        if len(words)<2:
+            raise
+        font=ImageFont.truetype(face[0],max(1,round(78*(w if h>w else h*.93)/1080)),index=face[1])
+        pairs=[(' '.join(words[:i]),' '.join(words[i:])) for i in range(1,len(words))]
+        a,b=min(pairs,key=lambda pair:max(map(font.getlength,pair)))
+        return _card(w,h,(((a,kind),),((b,kind),)),face),2
+
 def draw_caption(image,t,start,end,rows):
     """Rows of [(text including spaces, 'base' | 'warm' | 'cool'), ...]."""
     if not start<=t<end:
         return
     w,h=image.size
-    card=_card(w,h,tuple(tuple((s,k) for s,k in line) for line in rows),caption_face(FONT,''.join(s for line in rows for s,k in line)))
+    card,count=_layout(w,h,tuple(tuple(line) for line in rows))
     age=(t-start)/min(.24,end-start)
     scale=1 if age>=1 else 1.055-.155*(1-age/.4)**2 if age<.4 else 1+.055*((1-age)/.6)**2
     size=tuple(round(n*scale) for n in card.size)
     if card.size!=size:
         card=card.resize(size,Image.Resampling.LANCZOS)
-    x,y=round((w-card.width)/2),round(h*(.135 if h>w else (.09 if len(rows)==1 else .145))-card.height/2)
+    x,y=round((w-card.width)/2),round(h*(.135 if h>w else (.09 if count==1 else .145))-card.height/2)
     if y<0 or x<0:
         raise ValueError("B10 title exceeds native canvas")
     image.paste(card,(x,y),card)

@@ -221,7 +221,7 @@ def assert_font_coverage(font_path, text, *, font_index=0):
 def caption_face(primary,text):
     import os
     override=os.getenv("B_CAPTION_FONT")
-    choices=[override] if override else ["/System/Library/Fonts/STHeiti Medium.ttc","C:/Windows/Fonts/msyh.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc","/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+    choices=[override] if override else ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf","/System/Library/Fonts/STHeiti Medium.ttc","C:/Windows/Fonts/msyh.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc","/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
     for f in [primary]+choices:
         path=Path(f).resolve()
         if f!=primary and not path.is_file(): continue

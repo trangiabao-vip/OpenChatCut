@@ -27,6 +27,10 @@ export function installBaoMedia(base, token) {
     if (!src?.startsWith('/media/uploads/')) return;
     const url = new URL(src, location.href);
     if (!url.pathname.startsWith('/media/uploads/')) return;
+    // React starts playback on hover before the authenticated bytes arrive.
+    // Assigning a new src cancels that pending play request.
+    const preview = el instanceof HTMLVideoElement && el.muted && el.loop
+      && el.closest('.cc-asset-thumb');
     const state = {src, controller: new AbortController()};
     active.set(el, state);
     try {
@@ -40,6 +44,9 @@ export function installBaoMedia(base, token) {
       state.blob = URL.createObjectURL(blob);
       state.display = state.blob + url.hash;
       el.src = state.display;
+      if (preview && el.isConnected) void el.play().catch(error => {
+        if (error.name !== 'AbortError') console.warn('Media preview failed', error.name);
+      });
       if (el.tagName === 'SOURCE') el.parentElement?.load?.();
     } catch (error) {
       if (!state.controller.signal.aborted) {
