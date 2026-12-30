@@ -152,9 +152,11 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
         const safetyFactor = 2;
         return Math.ceil((expectedFrames / measuredFramesPerSecond) * safetyFactor * 1000);
       })()
-      : Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
+      : sourceGroup === 'stickman-director'
+        ? Math.min(55 * 60_000, Math.max(120_000, durationSeconds * 20_000))
+        : Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
     const renderController = new AbortController();
-    const renderTimer = sourceGroup === 'stickman-director' ? undefined : setTimeout(() => renderController.abort(
+    const renderTimer = setTimeout(() => renderController.abort(
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
     let response: Response | null = null;
