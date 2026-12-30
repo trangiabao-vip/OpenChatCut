@@ -282,10 +282,38 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
 
 
 
-async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], duration: number) {
+async function renderStickmanCodeEngine(style: CatalogStyle, scenes: Scene[], duration: number, aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
   const root = join(PACKS, 'stickman-video-director');
   const engine = join(root, 'skills/directing-stickman-videos/scripts/autopilot.mjs');
-  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b1-'));
+  const details = style.sourceDetails ?? {};
+  const sourceId = String(details.sourceStyleId ?? 'B1').toUpperCase();
+  if (!['B1', 'B2', 'B3'].includes(sourceId)) throw new Error('Selected Stickman style does not use the shared upstream B1-B4 manifest renderer.');
+  if (String(sourceProject.style ?? '').toUpperCase() !== sourceId) throw new Error('Native project style must match selected style ' + sourceId + '.');
+  if (!Array.isArray(sourceProject.shots) || sourceProject.shots.length < 1 || sourceProject.shots.length > 24) throw new Error('Native project must contain 1 to 24 authored shots.');
+  const embeddedAssets = sourceProject.embeddedAssets && typeof sourceProject.embeddedAssets === 'object' && !Array.isArray(sourceProject.embeddedAssets)
+    ? sourceProject.embeddedAssets as Record<string, unknown> : {};
+  const assetIds = Object.keys(embeddedAssets);
+  if (assetIds.length > 16) throw new Error('A native project may include up to 16 embedded SVG assets.');
+  for (const [id, raw] of Object.entries(embeddedAssets)) {
+    if (!/^[a-z0-9_-]{1,48}$/i.test(id) || typeof raw !== 'string' || raw.length > 120_000
+      || !/^<svg(?:\s|>)/i.test(raw) || /<script|<style|<image|<foreignObject|<!DOCTYPE|<!ENTITY|@import|\bhref\s*=|xlink:href|javascript:|url\s*\(\s*["']?(?:https?:|file:|data:|\/\/)/i.test(raw)) {
+      throw new Error('Embedded scene assets must be small, self-contained SVG source with no scripts or external references.');
+    }
+  }
+  const checkPaths = (value: unknown): void => {
+    if (Array.isArray(value)) { value.forEach(checkPaths); return; }
+    if (!value || typeof value !== 'object') return;
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+      if (key === 'path' && typeof child === 'string') {
+        const validB1 = sourceId === 'B1' && child.startsWith('@b1/') && !child.includes('..');
+        const assetRef = /^@bao\/([a-z0-9_-]{1,48})$/i.exec(child);
+        if (!validB1 && (!assetRef || !Object.hasOwn(embeddedAssets, assetRef[1]!))) throw new Error('Native project paths must use selected-style bundled assets or declared @bao SVG assets.');
+      }
+      checkPaths(child);
+    }
+  };
+  checkPaths(sourceProject);
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-' + sourceId.toLowerCase() + '-'));
   try {
     const voiceFiles: Array<{ path: string; start: number }> = [];
     const captions: Array<{ start: number; end: number; text: string }> = [];
@@ -293,16 +321,6 @@ async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], 
       vi: 'vi-vn-x-south', en: 'en-us', zh: 'zh', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de',
     };
     let cursor = 0;
-    const ascii = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^\x00-\x7F]/g, '').trim();
-    const shortTitle = (value: string) => ascii(value).toUpperCase().slice(0, 38) || 'STICKMAN STORY';
-    const shortDirection = (value: string) => ascii(value).toUpperCase().slice(0, 42) || 'CLEAR STORY';
-    const propFor = (scene: Scene, index: number) => {
-      if (scene.kind === 'chat') return 'idea-note-crayon.png';
-      if (scene.kind === 'choices' || scene.kind === 'timeline' || scene.kind === 'steps') return 'calendar-crayon.png';
-      if (scene.kind === 'diagram') return 'idea-bulb-crayon.png';
-      if (scene.kind === 'character_action') return 'camera-handdrawn.png';
-      return index % 2 ? 'idea-note-crayon.png' : 'idea-bulb-crayon.png';
-    };
     for (const [index, scene] of scenes.entries()) {
       const voice = join(work, 'voice-' + index + '.wav');
       const lang = voices[scene.language ?? 'vi'] ?? voices.vi;
@@ -330,56 +348,38 @@ async function renderStickmanB1CodeEngine(style: CatalogStyle, scenes: Scene[], 
       '-i', 'anoisesrc=color=white:amplitude=0.003:duration=' + duration,
       '-ar', '48000', '-ac', '2', ambience], work);
 
-    const shots: Array<Record<string, unknown>> = [];
-    cursor = 0;
-    for (const [index, scene] of scenes.entries()) {
-      const start = cursor;
-      const end = Math.min(duration, cursor + scene.seconds);
-      const poseX = index % 2 ? 70 : 690;
-      const propX = index % 2 ? 720 : 120;
-      const poseY = 35;
-      const propY = 285;
-      const propW = scene.kind === 'chat' ? 220 : 190;
-      const motionReason = 'Story action for ' + shortTitle(scene.title);
-      const poseId = 'shot' + index + '-pose';
-      const propId = 'shot' + index + '-prop';
-      const localEnd = Math.max(0.2, end - start);
-      const layers: Array<Record<string, unknown>> = [
-        { type: 'text', text: shortTitle(scene.title), x: 95, y: 110, size: 56, bold: true },
-        { type: 'text', text: shortDirection(scene.visualDirection), x: 95, y: 180, size: 40, bold: true, color: '#EC4338' },
-        { type: 'pose', id: poseId, pose: index % 3, x: poseX, y: poseY, w: 445,
-          motion: { role: 'actor', reason: motionReason },
-          keys: [{ t: 0, x: poseX, y: poseY, w: 445 }, { t: localEnd, x: poseX + (index % 2 ? 10 : -10), y: poseY, w: 445 }] },
-        { type: 'image', id: propId, path: '@b1/' + propFor(scene, index), x: propX, y: propY, w: propW,
-          motion: { role: 'prop', reason: motionReason + '; prop reveal' },
-          keys: [{ t: 0, x: propX, y: propY, w: propW, angle: index % 2 ? -0.05 : 0.04 },
-            { t: localEnd, x: propX + (index % 2 ? -24 : 24), y: propY - 10, w: propW, angle: 0 }] },
-      ];
-      if (scene.kind === 'chat' || scene.kind === 'choices') {
-        layers.push({ type: 'arrow', x: index % 2 ? 610 : 420, y: 410, w: 180,
-          keys: [{ t: 0.15, progress: 0 }, { t: Math.min(localEnd - 0.1, 0.7), progress: 1 }] });
-      }
-      shots.push({ start, end, layers });
-      cursor = end;
-    }
+    const width = 1280;
+    const height = aspect === '9:16' ? 2276 : 720;
     const project = {
-      version: 1, style: 'B1', width: 1280, height: 720, fps: 30,
+      ...sourceProject, version: 1, style: sourceId, width, height, fps: 30, captionFont: undefined,
       voice: { path: 'narration.m4a', lead: 0, tail: 0, contains_sfx: false },
-      captions, shots, sfx: [],
+      captions, sfx: [],
       ambience: [{ path: 'ambience.wav', start: 0, end: duration, gain: 0.04 }],
-      captionFont: join(root, 'skills/directing-stickman-videos/assets/fonts/NotoSans.ttf'),
-      caption_override: {
-        kind: 'language_fallback', language: 'vi',
-        reason: 'B1 bundled caption font lacks Vietnamese diacritics; use the bundled Noto Sans fallback.',
-      },
+      captionProfile: 'sample-v2',
+    };
+    const projectAssets = join(work, 'assets');
+    if (Object.keys(embeddedAssets).length) await mkdir(projectAssets, { recursive: true });
+    const materializedAssets: Record<string, string> = {};
+    for (const [id, svg] of Object.entries(embeddedAssets)) {
+      const source = join(projectAssets, id + '.svg');
+      const png = join(projectAssets, id + '.png');
+      await writeFile(source, svg as string, 'utf8');
+      await run(ffmpegBin(), ['-nostdin', '-v', 'error', '-y', '-i', source, '-frames:v', '1', png], work);
+      materializedAssets[id] = png;
+    }
+    const attachAssets = (value: unknown): unknown => {
+      if (Array.isArray(value)) return value.map(attachAssets);
+      if (!value || typeof value !== 'object') return value;
+      const next = { ...(value as Record<string, unknown>) };
+      if (typeof next.path === 'string' && next.path.startsWith('@bao/')) next.path = materializedAssets[next.path.slice(5)];
+      for (const [key, child] of Object.entries(next)) next[key] = attachAssets(child);
+      return next;
     };
     const projectFile = join(work, 'project.json');
-    await writeFile(projectFile, JSON.stringify(project, null, 2), 'utf8');
+    await writeFile(projectFile, JSON.stringify(attachAssets(project), null, 2), 'utf8');
     await run(process.execPath, [engine, 'preview', projectFile, '--seconds', String(duration), '--replace'], root, {}, 12 * 60_000);
     const output = join(work, 'output', 'preview.mp4');
-    const rendered = await publish(output, 'stickman-b1');
-    const details = style.sourceDetails ?? {};
-    const sourceId = String(details.sourceStyleId ?? 'B1');
+    const rendered = await publish(output, 'stickman-' + sourceId.toLowerCase());
     return {
       ...rendered,
       sourceRenderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
@@ -402,6 +402,8 @@ type ExplainerRenderRequest = {
   scenes: Scene[];
   aspect: '16:9' | '9:16';
   sourceHtml?: string;
+  sourceProjectJson?: string;
+  renderMode?: 'content' | 'author';
 };
 
 async function authorExplainerScene(
@@ -627,12 +629,16 @@ async function renderDoorlessExplainerUpstream(
   }
 }
 
-async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9', sourceHtml?: string) {
+async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: string, scenes: Scene[], duration: number, aspect: '16:9' | '9:16' = '16:9', sourceHtml?: string, sourceProjectJson?: string) {
   const details = style.sourceDetails ?? {};
   const sourceId = String(details.sourceStyleId ?? details.slug ?? style.id);
   if (sourceGroup === 'doorless-explainer') return renderDoorlessExplainerUpstream(style, scenes, duration, aspect, sourceHtml);
-  if (sourceGroup === 'stickman-director' && sourceId.toUpperCase() === 'B1') {
-    return renderStickmanB1CodeEngine(style, scenes, duration);
+  if (sourceGroup === 'stickman-director') {
+    const codeId = sourceId.toUpperCase();
+    if (codeId.startsWith('A')) throw new Error('Model Engine styles require an external video model; this route is local Code Engine only.');
+    if (!['B1', 'B2', 'B3'].includes(codeId)) throw new Error(codeId === 'B4' ? 'B4 requires generated story artwork checked against the upstream visual lock, and that artwork route is not connected here.' : 'Selected Stickman style has a separate upstream project workflow not wired into this renderer. No generic SVG fallback is allowed.');
+    if (!sourceProjectJson) throw new Error('Stickman requires a complete customer-authored native project JSON.');
+    return renderStickmanCodeEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
   }
   const work = await mkdtemp(join(tmpdir(), 'occ-' + sourceGroup + '-adapter-'));
   try {
@@ -682,9 +688,9 @@ export async function renderContentDrivenStyledScenes(styleId: string, sourceGro
   const scenes = request.scenes;
   const aspect = request.aspect === '9:16' ? '9:16' : '16:9';
   return {
-    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect, request.sourceHtml)),
+    ...(await renderContentDrivenAdapter(style, sourceGroup, scenes, duration, aspect, request.sourceHtml, request.sourceProjectJson)),
     renderer: 'ContentDrivenStyle',
-    renderMode: 'content',
+    renderMode: request.renderMode === 'author' ? 'author' : 'content',
   };
 }
 
@@ -698,6 +704,6 @@ export async function renderNativeStyledScenes(styleId: string, sourceGroup: str
   if (sourceGroup==='animation-styles') return { ...await renderAnimationStyles(style,scenes,duration), renderer:'Animation Styles' };
   if (sourceGroup==='motion-pack') return { ...await renderMotionPack(style,scenes,duration), renderer:'Motion Pack' };
   if (sourceGroup==='doorless-explainer') return { ...await renderContentDrivenAdapter(style,sourceGroup,scenes,duration), renderer:'Doorless Explainer scene adapter' };
-  if (sourceGroup==='stickman-director') return { ...await renderContentDrivenAdapter(style,sourceGroup,scenes,duration), renderer:'Stickman Video Director scene adapter' };
+  if (sourceGroup==='stickman-director') throw new Error('Use author mode with a native Stickman project JSON.');
   throw new Error('No source renderer is registered for this style group.');
 }

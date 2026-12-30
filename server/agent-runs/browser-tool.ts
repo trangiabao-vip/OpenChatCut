@@ -78,7 +78,9 @@ export async function executeBrowserTool(
       ? 2 * 60_000
       : schema.name === 'submit_styled_video_render'
         ? 10 * 60_000
-        : undefined;
+        : schema.name === 'run_code'
+          ? 60 * 60_000
+          : undefined;
     const delivery = registerToolRequest(run, toolCallId, schema.name, argsDigest, timeoutMs);
     try {
       pushRunEvent(run, 'tool-request', { toolCallId, name: schema.name, args, argsDigest });

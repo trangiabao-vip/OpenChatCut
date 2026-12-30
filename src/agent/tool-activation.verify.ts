@@ -5,7 +5,7 @@ import { activationProviderOptions, ToolActivation } from './tool-activation';
 import { normalizeLlmMessages, prepareMessagesForProvider } from './messages';
 import { TOOL_SCHEMAS } from './tools';
 import { execCoreTool } from './tools/core-tools';
-import { isFreeformVideoRenderRequest, isSelectedStyleRenderRequest } from './tool-routing';
+import { isFreeformVideoRenderRequest, isSelectedStyleRenderRequest, routedToolSelection } from './tool-routing';
 
 const schema = (name: string): AgentToolSchema => ({
   name,
@@ -92,6 +92,11 @@ assert.equal(isSelectedStyleRenderRequest('Tạo video hoàn chỉnh 20 giây [B
 assert.equal(isSelectedStyleRenderRequest('Hỏi ý tưởng trước [BAO_VIDEO_STYLE_SELECTION: colored-pencil-atlas]'), false);
 assert.equal(styledVideo.names().includes('submit_voice'), false, 'negated TTS policy does not route audio tools');
 assert.equal(styledVideo.names().includes('submit_video'), false, 'selected-style render excludes paid video generation');
+
+const stickmanTools = routedToolSelection('Tạo video 20 giây [BAO_VIDEO_STYLE_SELECTION: stickman-director-b5]', false).names;
+assert.ok(stickmanTools.has('load_skill'));
+assert.ok(stickmanTools.has('run_code'));
+assert.ok(stickmanTools.has('submit_styled_video_render'));
 
 const freeformVideo = new ToolActivation(catalog, [{
   role: 'user',

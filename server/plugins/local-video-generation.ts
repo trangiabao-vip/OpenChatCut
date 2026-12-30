@@ -263,10 +263,11 @@ export function localVideoGenerationPlugin(): Plugin {
             try {
               const aspect = body.aspect === '9:16' ? '9:16' : '16:9';
               const sourceHtml = typeof body.sourceHtml === 'string' ? body.sourceHtml : undefined;
-              if (sourceHtml && sourceHtml.length > 400_000) {
-                send(res, 400, { error: 'sourceHtml too large (max 400 KB)' }); return;
+              const sourceProjectJson = typeof body.sourceProjectJson === 'string' ? body.sourceProjectJson : undefined;
+              if ((sourceHtml?.length ?? 0) > 400_000 || (sourceProjectJson?.length ?? 0) > 400_000) {
+                send(res, 400, { error: 'sourceHtml/sourceProjectJson too large (max 400 KB each)' }); return;
               }
-              const renderInput = { scenes, aspect, sourceHtml };
+              const renderInput = { scenes, aspect, sourceHtml, sourceProjectJson, renderMode: String(body.renderMode ?? 'content') === 'author' ? 'author' as const : 'content' as const };
               const result = renderMode === 'source'
                 ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
                 : await renderContentDrivenStyledScenes(styleId, requestedGroup, renderInput, duration);

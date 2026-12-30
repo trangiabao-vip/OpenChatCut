@@ -111,6 +111,41 @@ try {
     'both renderer and MP4 verification requests are bounded');
   assert.equal(progress.length, 2);
 
+  const stickman = VIDEO_STYLES.find((item) => item.id === 'stickman-director-b1');
+  assert.ok(stickman);
+  const upstreamCalls: string[] = [];
+  globalThis.fetch = async (input) => {
+    upstreamCalls.push(String(input));
+    if (String(input) === '/api/probe-media') {
+      return Response.json({ probe: { format: { duration: '3' }, streams: [
+        { codec_type: 'video', codec_name: 'h264', width: 1280, height: 720 },
+        { codec_type: 'audio', codec_name: 'aac' },
+      ] } });
+    }
+    return new Response(new Uint8Array([
+      0, 0, 0, 16, 0x66, 0x74, 0x79, 0x70,
+      0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0,
+    ]), { status: 206, headers: { 'content-type': 'video/mp4' } });
+  };
+  const upstreamResult = await renderStyledVideo({
+    styleId: stickman.id,
+    sourceGroup: 'stickman-director',
+    durationSeconds: 3,
+    renderedVideoUrl: '/media/uploads/agent-render-123e4567-e89b-12d3-a456-426614174000.mp4',
+    renderedVideoRenderer: 'StickmanVideoDirector/B1/CodeEngine',
+    renderedVideoWidth: 1280,
+    renderedVideoHeight: 720,
+    sourceProjectUrl: '/media/uploads/agent-project-123e4567-e89b-12d3-a456-426614174000.zip',
+    scenes: args.scenes,
+  }, ctx) as Record<string, unknown>;
+  assert.equal(upstreamResult.ok, true);
+  assert.equal(upstreamResult.renderer, 'StickmanVideoDirector/B1/CodeEngine');
+  assert.equal(upstreamResult.sceneClipCount, 2);
+  assert.equal(upstreamResult.sourceProjectUrl, '/media/uploads/agent-project-123e4567-e89b-12d3-a456-426614174000.zip');
+  assert.deepEqual(upstreamCalls, ['/api/probe-media', '/media/uploads/agent-render-123e4567-e89b-12d3-a456-426614174000.mp4'],
+    'native MP4 handoff verifies the upstream output without invoking the generic renderer');
+  await deleteProject(String(upstreamResult.projectId));
+
   globalThis.fetch = async () => {
     throw new DOMException('Local renderer timed out', 'TimeoutError');
   };

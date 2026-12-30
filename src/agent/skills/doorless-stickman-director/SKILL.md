@@ -1,0 +1,74 @@
+---
+name: doorless-stickman-director
+description: Create customer-content videos with the pinned Stickman Video Director repository and its exact style-specific workflows. Use for any selected A1-A10 or B1-B10 Stickman style.
+---
+
+# Stickman Video Director integration
+
+This skill routes the selected style to its upstream workflow. It does not apply one shared SVG or one shared renderer to all styles.
+
+## Pinned source and execution
+
+Use the exact public repository commit recorded by the application source pack:
+
+- Repository: https://github.com/doorlessai/stickman-video-director
+- Commit: 3503241e51c3eeb2566a22f6adb92796934ca7d8
+- Execute upstream scripts in the isolated run_code E2B sandbox. Never execute generated project code in the application server process.
+- Bootstrap a shallow partial clone at that commit. Sparse-checkout only the selected style's references, scripts, workflow examples, and assets. Do not fetch the complete showcase archive when a selected style needs only a subset.
+- Run commands with an explicit timeoutMs. The application supports up to 60 minutes per E2B run. The active E2B plan may impose a lower limit.
+- For successful MP4 output, pass its sandbox path in mediaOutputs. The server imports it into /media/uploads, checks the MP4 container, and probes duration and frame dimensions.
+- Pass one editable project archive in artifactOutputs. Include authored project code, scene data, assets, timing, audio provenance, and the pinned source commit. Never return a large video as text in outputs.
+
+## Workflow
+
+1. Read the exact selected sourceStyleId, user brief, selected ratio, duration, language, and supplied assets. Preserve prior approvals and choices.
+2. Use run_code to clone the pinned commit and read the shared workflow plus the exact selected style reference. Follow the style-specific workflow command or instructions from the upstream Skill. Do not assume every style uses autopilot.mjs.
+3. Write a new project for the customer's story. Use the selected style's native project format, artwork rules, staging, captions, audio, and QA. Never reuse a showcase film as the scene background or copy its story choreography.
+4. Respect the upstream approval gates. A generated asset, sample, or passing technical check is not user approval. Do not fill approval, actual-review, listening, image-source, or licensing records with invented evidence.
+5. Run the upstream validation and render commands for the selected style. Review the exact encoded result for the actual story, captions, audio, framing, and continuity. Keep the candidate status pending when any required review has not happened.
+6. After run_code succeeds, call create_styled_video_scenes with the selected style and storyboard, then submit_styled_video_render with that same style, duration and scenes plus renderedVideoUrl from mediaOutputs[0].url, renderedVideoRenderer, and sourceProjectUrl from artifactOutputs[0].url. This creates a separate Bao project with scene clips referencing the verified MP4 and stores the source ZIP link in its description. Return the editor and ZIP links. For a later content or voice edit, reopen the ZIP with run_code files=[{path: 'project.zip', url: sourceProjectUrl}], extract it, change the native source and rerender. Timeline clips reference a flattened MP4; text and voice inside it require rebuilding the source.
+
+## Style routes
+
+### B1-B3
+
+Use the shared B1-B3 native manifest renderer. Author a new project.json per request with the exact B style, its own scenes, poses, props, and motion. Follow the native portrait contract separately for 9:16. B1 assets and poses must not leak into B2 or B3. The Bao direct renderer can render B1-B3 JSON, but use the upstream workflow when the requested result requires its full build, review, and delivery pipeline.
+
+### B4
+
+Use the B4 survival-storytelling workflow and its style-locked artwork route. Author new story artwork and scenes. Complete the separate picture and typography review tracks. If no suitable image-generation tool or user-approved static artwork is available, stop before animation and state the missing input.
+
+### B5
+
+Use character-explainer.mjs, not the B1-B4 manifest renderer. Start from a neutral new-story project, then author scene/stage.cjs, project events, production manifest, timing, captions, sound, and the current story's assets. Inspect code before --trusted-code. Obtain the required static character/style approval before animation. Encode only the actual authored project and keep visual acceptance pending until the candidate has been reviewed.
+
+### B6
+
+Use the B6 Studio 62 or documented legacy B6 workflow selected by the upstream Skill. Keep its project, ratio, art assets, motion review, caption contract, and sound plan in that style's native format. Do not alias B6 to the B1-B4 manifest renderer.
+
+### B7
+
+Use the B7 pixel-primitives renderer and its own palette, pixel scale, motion, and review contracts. Build each new subject from B7 primitives. Do not reuse another style's SVG adapter.
+
+### B8
+
+Use the B8 drawing-asset workflow and its own layered animation renderer. New character poses require the specified reference-conditioned artwork. Use an available authorized image tool and preserve the artwork source and approval record. If that tool or approved artwork is unavailable, do not substitute code-drawn characters.
+
+### B9
+
+Use the B9 Sketch Kit and project-local stroke schedule. Keep the B9 native source, drawing order, animation, caption, and review checks. Do not route it through B1-B4.
+
+### B10
+
+Use the B10 project-local Python renderer, selected palette/ratio reference, semantic caption timeline, and B10 action/performance review. The shared autopilot.mjs init renderer has no B10 dispatch.
+
+### A1-A10
+
+These are Model Engine styles, not Code Engine renderers. Follow the selected A style's prompt, reference, continuity, and acceptance contracts. Use an external video model only when the user explicitly chooses that route and a configured provider is available. Do not silently incur provider charges or substitute a B renderer.
+
+## Repair and delivery
+
+- When the native validator fails, use its exact finding to repair the selected project and rerun the affected checks.
+- When rendering fails, inspect the command status and source project. Do not report success from a queued command or an output filename.
+- Return the MP4 URL, duration, dimensions, selected style ID, renderer, source commit, and project ZIP URL.
+- If an upstream route needs a model, image, user approval, account login, or package absent from E2B, report that exact dependency. Continue any work that does not depend on it.

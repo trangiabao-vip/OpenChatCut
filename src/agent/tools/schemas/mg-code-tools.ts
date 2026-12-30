@@ -8,11 +8,17 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
       type: 'object',
       properties: {
         styleId: { type: 'string', description: 'The exact selected style ID.' },
-        renderMode: { type: 'string', enum: ['content','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
+        renderMode: { type: 'string', enum: ['content','author','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source style group returned by create_styled_video_scenes; pass it unchanged.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact target duration. The scene durations must sum to this value.' },
         aspect: { type: 'string', enum: ['16:9','9:16'], description: 'Output aspect ratio. Explainer renders this aspect through the selected upstream style.' },
-        sourceHtml: { type: 'string', maxLength: 400000, description: 'Optional complete customer-authored upstream Explainer HTML. The renderer still runs upstream build-film and readcheck.' },
+        sourceHtml: { type: 'string', maxLength: 400000, description: 'Complete customer-authored upstream Explainer HTML. The renderer still runs upstream build-film and readcheck.' },
+        sourceProjectJson: { type: 'string', maxLength: 400000, description: 'Stickman Code Engine B1-B3 only: complete new upstream project.json serialized as JSON with style matching the exact selected style. The project may include a small embeddedAssets map of self-contained SVG scene art. The server supplies voice/captions and runs the pinned upstream CLI.' },
+        renderedVideoUrl: { type: 'string', description: 'Already-rendered, server-verified MP4 URL returned by run_code mediaOutputs. Stickman-only handoff: pass this to register the upstream-rendered film and create the editable Bao project/timeline without rendering a generic adapter.' },
+        renderedVideoRenderer: { type: 'string', maxLength: 160, description: 'Exact upstream renderer label reported by run_code for this selected style.' },
+        renderedVideoWidth: { type: 'integer', minimum: 1, maximum: 7680 },
+        renderedVideoHeight: { type: 'integer', minimum: 1, maximum: 7680 },
+        sourceProjectUrl: { type: 'string', description: 'Editable project ZIP URL returned by run_code artifactOutputs. Saved with the generated project so a future chat can reopen the upstream source.' },
         scenes: {
           type: 'array', minItems: 1, maxItems: 12,
           items: {
@@ -45,7 +51,7 @@ export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
       type: 'object',
       properties: {
         styleId: { type: 'string', description: 'The exact selected style ID from BAO_VIDEO_STYLE_SELECTION.' },
-        renderMode: { type: 'string', enum: ['content','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
+        renderMode: { type: 'string', enum: ['content','author','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source group for the selected style, when it is returned by the scene planner.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact requested total video duration in seconds.' },
         scenes: {

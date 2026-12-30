@@ -4495,6 +4495,7 @@
             "type": "string",
             "enum": [
               "content",
+              "author",
               "source"
             ],
             "description": "content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics."
@@ -4508,6 +4509,47 @@
             "minimum": 1,
             "maximum": 180,
             "description": "Exact target duration. The scene durations must sum to this value."
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16"
+            ],
+            "description": "Output aspect ratio. Explainer renders this aspect through the selected upstream style."
+          },
+          "sourceHtml": {
+            "type": "string",
+            "maxLength": 400000,
+            "description": "Complete customer-authored upstream Explainer HTML. The renderer still runs upstream build-film and readcheck."
+          },
+          "sourceProjectJson": {
+            "type": "string",
+            "maxLength": 400000,
+            "description": "Stickman Code Engine B1-B3 only: complete new upstream project.json serialized as JSON with style matching the exact selected style. The project may include a small embeddedAssets map of self-contained SVG scene art. The server supplies voice/captions and runs the pinned upstream CLI."
+          },
+          "renderedVideoUrl": {
+            "type": "string",
+            "description": "Already-rendered, server-verified MP4 URL returned by run_code mediaOutputs. Stickman-only handoff: pass this to register the upstream-rendered film and create the editable Bao project/timeline without rendering a generic adapter."
+          },
+          "renderedVideoRenderer": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Exact upstream renderer label reported by run_code for this selected style."
+          },
+          "renderedVideoWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7680
+          },
+          "renderedVideoHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7680
+          },
+          "sourceProjectUrl": {
+            "type": "string",
+            "description": "Editable project ZIP URL returned by run_code artifactOutputs. Saved with the generated project so a future chat can reopen the upstream source."
           },
           "scenes": {
             "type": "array",
@@ -4651,6 +4693,7 @@
             "type": "string",
             "enum": [
               "content",
+              "author",
               "source"
             ],
             "description": "content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics."
@@ -4843,7 +4886,7 @@
     },
     {
       "name": "load_skill",
-      "description": "Load one bundled or selected custom skill under the active model round input budget. Omit selectors for SKILL.md; if it is paged, follow nextOffset until null before support files. Exactly one selector per call: either files=[...] to load whole omitted files, or file with offset and limit to page a single file. Never send file and files in the same call. Bundled skills: ai-cinematic-short-film, asset-import, batch-montage-variants, beat-sync-montage, create-motion-graphics, ecommerce-product-montage, explainer-video, export, image-gen, known-errors, livestream-to-clips, long-video-to-shorts, motion-graphic-placement, multi-clips-to-reels, music, music-intelligence, news-rough-cut, openchatcut-plugin-basics, product-ad-video-script, product-help, shader-gen, skill-creator, storyboard-shot-breakdown, talking-head-guide, transcription, verification, video-gen, video-thumbnail-generator, voice, widget-forms.",
+      "description": "Load one bundled or selected custom skill under the active model round input budget. Omit selectors for SKILL.md; if it is paged, follow nextOffset until null before support files. Exactly one selector per call: either files=[...] to load whole omitted files, or file with offset and limit to page a single file. Never send file and files in the same call. Bundled skills: ai-cinematic-short-film, asset-import, batch-montage-variants, beat-sync-montage, create-motion-graphics, doorless-stickman-director, ecommerce-product-montage, explainer-video, export, image-gen, known-errors, livestream-to-clips, long-video-to-shorts, motion-graphic-placement, multi-clips-to-reels, music, music-intelligence, news-rough-cut, openchatcut-plugin-basics, product-ad-video-script, product-help, shader-gen, skill-creator, storyboard-shot-breakdown, talking-head-guide, transcription, verification, video-gen, video-thumbnail-generator, voice, widget-forms.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4928,7 +4971,7 @@
     },
     {
       "name": "run_code",
-      "description": "Run a shell command in an isolated Linux sandbox (e2b) — use for skill-shipped scripts, ffmpeg/ffprobe media probing/transcoding, or node/python. Optionally write input files first (files[]) and read output files back (outputs[]). The sandbox cannot touch the editor timeline; apply any result with the editor tools. Call this when a loaded skill instructs you to run a script or command. Do not use for flex crop, keep-only-region jobs, or measuring clip edges (use edit_item transform.crop). The user does not need to forbid this tool in the prompt. If sandbox is not in configured capabilities, do not call this tool.",
+      "description": "Run a shell command in an isolated Linux sandbox (e2b) — use for skill-shipped scripts, ffmpeg/ffprobe media probing/transcoding, or node/python. Optionally write input files (files[]), read text outputs (outputs[]), import a verified MP4 (mediaOutputs[]), and persist a project ZIP (artifactOutputs[]). The sandbox cannot touch the editor timeline; apply any result with the editor tools. Call this when a loaded skill instructs you to run a script or command. Do not use for flex crop, keep-only-region jobs, or measuring clip edges (use edit_item transform.crop). The user does not need to forbid this tool in the prompt. If sandbox is not in configured capabilities, do not call this tool.",
       "input_schema": {
         "type": "object",
         "additionalProperties": false,
@@ -4961,10 +5004,32 @@
           },
           "outputs": {
             "type": "array",
-            "description": "Paths of files to read back after running.",
+            "description": "Small text paths to read back after running.",
             "items": {
               "type": "string"
             }
+          },
+          "mediaOutputs": {
+            "type": "array",
+            "maxItems": 1,
+            "description": "One MP4 path to import into Bao Studio Media after a successful command. The server verifies the MP4 container and probes duration and dimensions, then returns a /media/uploads URL. Use this instead of reading video bytes into chat.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "artifactOutputs": {
+            "type": "array",
+            "maxItems": 1,
+            "description": "One ZIP project archive path to persist in Bao Studio uploads after a successful command. Keep generated scene code, timing files, assets and the exact upstream commit inside so a later edit can reopen the project in a new sandbox.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeoutMs": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 3600000,
+            "description": "Maximum sandbox and command runtime in milliseconds. E2B plans cap one run at one hour or less. Increase it for repo install and CPU rendering when needed."
           }
         },
         "required": [
@@ -6348,7 +6413,7 @@
     },
     {
       "name": "load_skill",
-      "description": "Load one bundled or selected custom skill under the active model round input budget. Omit selectors for SKILL.md; if it is paged, follow nextOffset until null before support files. Exactly one selector per call: either files=[...] to load whole omitted files, or file with offset and limit to page a single file. Never send file and files in the same call. Bundled skills: ai-cinematic-short-film, asset-import, batch-montage-variants, beat-sync-montage, create-motion-graphics, ecommerce-product-montage, explainer-video, export, image-gen, known-errors, livestream-to-clips, long-video-to-shorts, motion-graphic-placement, multi-clips-to-reels, music, music-intelligence, news-rough-cut, openchatcut-plugin-basics, product-ad-video-script, product-help, shader-gen, skill-creator, storyboard-shot-breakdown, talking-head-guide, transcription, verification, video-gen, video-thumbnail-generator, voice, widget-forms.",
+      "description": "Load one bundled or selected custom skill under the active model round input budget. Omit selectors for SKILL.md; if it is paged, follow nextOffset until null before support files. Exactly one selector per call: either files=[...] to load whole omitted files, or file with offset and limit to page a single file. Never send file and files in the same call. Bundled skills: ai-cinematic-short-film, asset-import, batch-montage-variants, beat-sync-montage, create-motion-graphics, doorless-stickman-director, ecommerce-product-montage, explainer-video, export, image-gen, known-errors, livestream-to-clips, long-video-to-shorts, motion-graphic-placement, multi-clips-to-reels, music, music-intelligence, news-rough-cut, openchatcut-plugin-basics, product-ad-video-script, product-help, shader-gen, skill-creator, storyboard-shot-breakdown, talking-head-guide, transcription, verification, video-gen, video-thumbnail-generator, voice, widget-forms.",
       "input_schema": {
         "type": "object",
         "properties": {
