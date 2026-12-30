@@ -698,7 +698,7 @@ async function authorExplainerScene(
   };
 
   const sourceScenes = scenes.length ? scenes : [{
-    kind: 'title', title: styleJson.titleEn ?? slug, caption: '', visualDirection: '',
+    kind: 'custom', title: styleJson.titleEn ?? slug, caption: '', visualDirection: '',
     narration: '', assets: [], data: {}, illustration: 'abstract', seconds: duration,
     styleId: styleJson.id ?? slug, sourceGroup: 'doorless-explainer', language: 'en',
   } as Scene];

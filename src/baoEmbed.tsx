@@ -1,3 +1,4 @@
+import { installBaoMedia } from './baoMedia.mjs';
 import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import editorCss from './index.css?inline';
@@ -11,8 +12,8 @@ const API_ORIGIN = 'https://taovideoai-api.bao-trangia012.workers.dev';
 const API_BASE = API_ORIGIN + '/api/bao-edit';
 const API_PATHS = ['/api/', '/llm', '/e2b', '/generate', '/render', '/export', '/upload', '/media', '/assemblyai', '/agent-runs', '/jobs', '/skills'];
 let cssNode: HTMLStyleElement | null = null;
-let mediaObserver: MutationObserver | null = null;
-const mounted = new Map<HTMLElement, { root: Root; restoreFetch: () => void; restoreMedia: () => void; previousEmbeddedMode?: boolean }>();
+let mediaObserver: ReturnType<typeof installBaoMedia> | null = null;
+const mounted = new Map<HTMLElement, { root: Root; restoreFetch: () => void; previousEmbeddedMode?: boolean }>();
 
 function installApiBridge(token: string): () => void {
   const originalFetch = window.fetch.bind(window);
@@ -39,67 +40,6 @@ function installApiBridge(token: string): () => void {
   return () => { window.fetch = originalFetch; };
 }
 
-function installMediaBridge(token: string): () => void {
-  if (mediaObserver) return () => {};
-  const restorePatches: Array<() => void> = [];
-  const rewriteValue = (value: string): string => {
-    if (!value.startsWith('/media/')) return value;
-    const mediaUrl = new URL(API_BASE + value, window.location.href);
-    if (token) mediaUrl.searchParams.set('token', token);
-    return mediaUrl.toString();
-  };
-  const rewrite = (element: Element) => {
-    if (!(element instanceof HTMLMediaElement) && !(element instanceof HTMLImageElement) && !(element instanceof HTMLSourceElement)) return;
-    const value = element.getAttribute('src');
-    if (!value || !value.startsWith('/media/')) return;
-    const mediaOwner = element instanceof HTMLSourceElement ? element.parentElement : element;
-    if (mediaOwner instanceof HTMLMediaElement || mediaOwner instanceof HTMLImageElement) {
-      mediaOwner.crossOrigin = 'anonymous';
-    }
-    element.setAttribute('src', rewriteValue(value));
-  };
-
-  const patchSrcProperty = (constructor: typeof HTMLMediaElement | typeof HTMLImageElement | typeof HTMLSourceElement): void => {
-    const descriptor = Object.getOwnPropertyDescriptor(constructor.prototype, 'src');
-    if (!descriptor?.set) return;
-    Object.defineProperty(constructor.prototype, 'src', {
-      ...descriptor,
-      set(this: unknown, value: string) {
-        descriptor.set!.call(this, rewriteValue(value));
-      },
-    });
-    restorePatches.push(() => Object.defineProperty(constructor.prototype, 'src', descriptor));
-  };
-  patchSrcProperty(window.HTMLMediaElement);
-  patchSrcProperty(window.HTMLImageElement);
-  patchSrcProperty(window.HTMLSourceElement);
-
-  const originalSetAttribute = Element.prototype.setAttribute;
-  Element.prototype.setAttribute = function(name: string, value: string): void {
-    originalSetAttribute.call(this, name, name.toLowerCase() === 'src' ? rewriteValue(value) : value);
-  };
-  restorePatches.push(() => { Element.prototype.setAttribute = originalSetAttribute; });
-
-  mediaObserver = new MutationObserver((records) => {
-    for (const record of records) {
-      if (record.type === 'attributes' && record.target instanceof Element) rewrite(record.target);
-      for (const node of record.addedNodes) {
-        if (!(node instanceof Element)) continue;
-        rewrite(node);
-        node.querySelectorAll('img,video,audio,source').forEach(rewrite);
-      }
-    }
-  });
-  mediaObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
-  document.querySelectorAll('img,video,audio,source').forEach(rewrite);
-
-  return () => {
-    mediaObserver?.disconnect();
-    mediaObserver = null;
-    for (const restore of restorePatches.reverse()) restore();
-  };
-}
-
 function installCss(): void {
   if (cssNode) return;
   const style = document.createElement('style');
@@ -112,7 +52,7 @@ function installCss(): void {
 export async function mount(container: HTMLElement, token: string): Promise<() => void> {
   if (mounted.has(container)) return () => unmount(container);
   installCss();
-  const restoreMedia = installMediaBridge(token);
+  mediaObserver ??= installBaoMedia(API_BASE, token);
   const embedWindow = window as Window & { __OPENCHATCUT_EMBEDDED__?: boolean };
   const previousEmbeddedMode = embedWindow.__OPENCHATCUT_EMBEDDED__;
   embedWindow.__OPENCHATCUT_EMBEDDED__ = true;
@@ -139,7 +79,7 @@ export async function mount(container: HTMLElement, token: string): Promise<() =
   void hydratePlugins().catch(() => undefined);
   const root = createRoot(container);
   root.render(<StrictMode><App /></StrictMode>);
-  mounted.set(container, { root, restoreFetch, restoreMedia, previousEmbeddedMode });
+  mounted.set(container, { root, restoreFetch, previousEmbeddedMode });
   if (typeof requestIdleCallback === 'function') requestIdleCallback(prefetchLocaleDicts);
   return () => unmount(container);
 }
@@ -151,6 +91,5 @@ export function unmount(container: HTMLElement): void {
   entry.restoreFetch();
   mounted.delete(container);
   if (!mounted.size) (window as Window & { __OPENCHATCUT_EMBEDDED__?: boolean }).__OPENCHATCUT_EMBEDDED__ = entry.previousEmbeddedMode;
-  entry.restoreMedia();
-  if (!mounted.size && cssNode) { cssNode.remove(); cssNode = null; }
+  if (!mounted.size && cssNode) { cssNode.remove(); cssNode = null; mediaObserver?.disconnect(); mediaObserver = null; }
 }
