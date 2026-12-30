@@ -332,6 +332,43 @@ async function renderStickmanSketchEngine(style: CatalogStyle, scenes: Scene[], 
   } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
 }
 
+async function renderStickmanCharacterEngine(style: CatalogStyle, scenes: Scene[], duration: number,
+  aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
+  if (sourceProject.style !== 'B5' || !Array.isArray(sourceProject.shots)
+    || !sourceProject.shots.length || sourceProject.shots.length > 24) throw new Error('B5 requires authored visual events.');
+  let end = 0;
+  for (const shot of sourceProject.shots as Array<Record<string, any>>) {
+    if (!shot || Number(shot.start) !== end || !Number.isFinite(Number(shot.end)) || Number(shot.end) <= end
+      || !Array.isArray(shot.events) || !shot.events.length || shot.events.length > 24
+      || (shot.caption !== undefined && (typeof shot.caption !== 'string' || shot.caption.length > 55))) {
+      throw new Error('B5 requires contiguous shots with authored events and short captions.');
+    }
+    for (const event of shot.events) {
+      if (!['figure','phone','cup','book','eyes','dog','arrow','box','label'].includes(event.type)
+        || !Array.isArray(event.keys) || !event.keys.length || event.keys.length > 24
+        || event.keys.some((key: unknown, i: number) => !Array.isArray(key) || key.length < 4 || key.length > 6
+          || key.some(v => !Number.isFinite(v)) || key[3] <= 0 || (i > 0 && key[0] <= event.keys[i-1][0])) ) {
+        throw new Error('B5 events require supported artwork and ordered numeric keyframes.');
+      }
+      if (event.type === 'figure' && event.figurePose && !['stand','seat','read'].includes(event.figurePose)) throw new Error('Unsupported B5 figure pose.');
+      if (event.type === 'dog' && event.dogPose && !['ready','air','land','rest'].includes(event.dogPose)) throw new Error('Unsupported B5 dog pose.');
+    }
+    end = Number(shot.end);
+  }
+  if (Math.abs(end-duration)>0.001) throw new Error('B5 shots must cover the requested duration.');
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b5-'));
+  try {
+    const spec = join(work,'render.json'), raw = join(work,'character.mp4');
+    await writeFile(spec,JSON.stringify({...sourceProject,aspect,durationSeconds:duration}));
+    await run('node',[join(ROOT,'server/renderers/stickman/render_b5.cjs'),spec,raw,ffmpegBin()],work);
+    const narrated=await addSceneNarration(raw,scenes,duration,work,'stickman-b5');
+    const rendered=await publish(narrated,'stickman-b5');
+    const sourceProjectUrl=await archiveStickmanSource(work,style.id,'B5',aspect,duration,sourceProject,scenes);
+    return {...rendered,sourceProjectUrl,sourceRenderer:'StickmanVideoDirector/B5/CharacterArtKit',
+      sceneModel:'shared-scene-json-v1',styleAdapter:'stickman-director/B5'};
+  } finally {await rm(work,{recursive:true,force:true}).catch(()=>{});}
+}
+
 async function renderStickmanStoryEngine(style: CatalogStyle, scenes: Scene[], duration: number,
   aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
   if (sourceProject.style !== 'B10' || !Array.isArray(sourceProject.shots)
@@ -757,6 +794,10 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
   if (sourceGroup === 'stickman-director') {
     const codeId = sourceId.toUpperCase();
     if (codeId.startsWith('A')) throw new Error('Model Engine styles require an external video model; this route is local Code Engine only.');
+    if (codeId === 'B5') {
+      if (!sourceProjectJson) throw new Error('B5 requires an authored character project JSON.');
+      return renderStickmanCharacterEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
+    }
     if (codeId === 'B10') {
       if (!sourceProjectJson) throw new Error('B10 requires an authored storytelling project JSON.');
       return renderStickmanStoryEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);

@@ -40,7 +40,7 @@ Use outputs only for small text. Do not assume files persist between calls.
 ## Workflow
 
 1. Read the exact selected sourceStyleId, user brief, selected ratio, duration, language, and supplied assets. Preserve prior approvals and choices.
-2. Use run_code to clone the pinned commit and read the shared workflow plus the exact selected style reference. Follow the style-specific workflow command or instructions from the upstream Skill. Do not assume every style uses autopilot.mjs.
+2. For B1-B3, B5, B7, B9 and B10, prefer submit_styled_video_render with the authored sourceProjectJson described below. For other routes, use run_code to clone the pinned commit and read the shared workflow plus the exact selected style reference. Follow the style-specific workflow command or instructions from the upstream Skill. Do not assume every style uses autopilot.mjs.
 3. Write a new project for the customer's story. Use the selected style's native project format, artwork rules, staging, captions, audio, and QA. Never reuse a showcase film as the scene background or copy its story choreography.
 4. Respect the upstream approval gates. A generated asset, sample, or passing technical check is not user approval. Do not fill approval, actual-review, listening, image-source, or licensing records with invented evidence.
 5. Run the upstream validation and render commands for the selected style. Review the exact encoded result for the actual story, captions, audio, framing, and continuity. Keep the candidate status pending when any required review has not happened.
@@ -125,3 +125,15 @@ and a short caption. Author the setting, poses and captions for the customer's
 story. The adapter uses upstream gait and caption primitives, with a limited
 set of locally authored backgrounds and poses. The upstream full performance
 and audio review remains necessary for final artistic acceptance.
+
+### B5 native art-kit candidate
+Use sourceProjectJson with style B5 and contiguous shots of start/end,
+caption, and events. Events have type figure/phone/cup/book/eyes/dog/arrow/box/label
+and keys [[localSeconds,x,y,scale,rotation?,opacity?],...]. Coordinates use
+1280x720 landscape or 720x1280 portrait; reserve the right area for the
+presenter. Optional figurePose stand/seat/read, dogPose ready/air/land/rest,
+look, expression, text (label), lit and filled. Use the upstream B5 art kit
+to compose distinct story-specific visual events. This local candidate uses
+an original geometric presenter. Obtain approval for a new presenter and
+review the encoded story before calling it accepted. Complex likenesses and
+full upstream sound/gesture review require the upstream workflow.
