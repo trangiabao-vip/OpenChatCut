@@ -75,6 +75,22 @@ scenes.push({ kind, title, caption, visualDirection, narration,
     sourceStyleId: style.sourceDetails && typeof style.sourceDetails === 'object' ? String((style.sourceDetails as Record<string, unknown>).id ?? styleId) : styleId,
     scenes,
     durationSeconds,
+    ...(sourceGroup === 'stickman-director' && /^stickman-director-a(?:10|[1-9])$/.test(styleId) ? {
+      modelHandoff: {
+        styleId,
+        sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+        status: 'storyboard-ready',
+        aspect: args.aspect === '9:16' ? '9:16' : '16:9',
+        shots: scenes.map((scene, index) => ({
+          shot: index + 1,
+          seconds: scene.seconds,
+          scene: scene.visualDirection,
+          narration: scene.narration,
+          caption: scene.caption,
+        })),
+        next: 'Load the selected A style reference, expand each shot into a standalone prompt with its required visual anchors and reference roles, then use submit_video only with the chosen configured model and authorized production. Track each job and assemble the reviewed clips.',
+      },
+    } : {}),
     next: sourceGroup === 'stickman-director'
       ? 'Load the doorless-stickman-director skill and use the exact selected upstream workflow at the pinned commit. Run customer-authored code only in the E2B run_code sandbox. For B1-B10, preserve the style-native project and QA route, return MP4 through mediaOutputs and an editable project ZIP through artifactOutputs, then import the MP4 to the active project timeline. Never use a showcase video as a background or fall back to a generic SVG. Respect B4/B8 image-source requirements and user approval gates. A1-A10 are external Model Engine styles and require an explicit model choice and configured provider.'
       : 'Call submit_styled_video_render with this exact styleId, sourceGroup, and scenes array.',

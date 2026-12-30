@@ -26,7 +26,7 @@ The bundled upstream text is available without a network request. The files
 retain their original relative links, which refer to the pinned upstream
 repository. Read references/b-style-installed-workflow.md and the one matching
 the selected B style, then load any further relevant upstream files by their
-paths. For A styles, consult the upstream A route before planning.
+paths. For A styles, load references/mode-execution-boundaries.md and the selected A reference. A1 uses a1-prompt-structure.md, A2 uses a1-a5-direction.md, A3 uses prehistoric-dark-comedy.md, A4 uses cozy-storytelling.md, A5 uses historical-cartoon.md, A6 uses amber-noir.md, A7 uses a7-prompt-contract.md, A8 uses a8-production-guide.md, A9 uses a9-voxel-sandbox.md, and A10 uses a10-paper-stop-motion.md.
 
 ## Sandbox persistence
 
@@ -82,7 +82,7 @@ Use the B10 project-local Python renderer, selected palette/ratio reference, sem
 
 ### A1-A10
 
-These are Model Engine styles, not Code Engine renderers. Follow the selected A style's prompt, reference, continuity, and acceptance contracts. Use an external video model only when the user explicitly chooses that route and a configured provider is available. Do not silently incur provider charges or substitute a B renderer.
+These are Model Engine styles, not Code Engine renderers. Follow the selected A style's prompt, reference, continuity, and acceptance contracts. First prepare the storyboard and independent shot prompts with the selected style's frozen anchors, reference roles, aspect, duration, sound and continuity. Reuse any existing choices. When the user has approved production and selected a configured provider, use ToolSearch to activate submit_video and track_progress, submit each shot with supported settings and reference inputs, and inspect the actual results. Check the selected provider's model schema before submitting. Preserve source clips and assemble the approved ranges in the editor. Report missing reference assets or provider capability precisely. Do not silently incur provider charges or substitute a B renderer.
 
 ## Repair and delivery
 

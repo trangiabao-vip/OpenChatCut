@@ -97,6 +97,11 @@ const stickmanTools = routedToolSelection('Tạo video 20 giây [BAO_VIDEO_STYLE
 assert.ok(stickmanTools.has('load_skill'));
 assert.ok(stickmanTools.has('run_code'));
 assert.ok(stickmanTools.has('submit_styled_video_render'));
+const modelStyleTools = routedToolSelection('Tạo video 20 giây [BAO_VIDEO_STYLE_SELECTION: stickman-director-a10]', false).names;
+assert.ok(modelStyleTools.has('load_skill'));
+assert.ok(modelStyleTools.has('submit_video'));
+assert.ok(modelStyleTools.has('track_progress'));
+
 
 const freeformVideo = new ToolActivation(catalog, [{
   role: 'user',
