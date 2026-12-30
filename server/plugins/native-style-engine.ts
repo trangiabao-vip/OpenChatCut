@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -380,8 +381,26 @@ async function renderStickmanCodeEngine(style: CatalogStyle, scenes: Scene[], du
     await run(process.execPath, [engine, 'preview', projectFile, '--seconds', String(duration), '--replace'], root, {}, 12 * 60_000);
     const output = join(work, 'output', 'preview.mp4');
     const rendered = await publish(output, 'stickman-' + sourceId.toLowerCase());
+    // Preserve the authored inputs before the temporary render directory is removed.
+    const archive = join(work, 'source.zip');
+    await writeFile(join(work, 'source-project.json'), JSON.stringify(sourceProject, null, 2));
+    await writeFile(join(work, 'storyboard.json'), JSON.stringify(scenes, null, 2));
+    await writeFile(join(work, 'manifest.json'), JSON.stringify({
+      styleId: style.id, sourceId, aspect, durationSeconds: duration,
+      sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+      renderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
+      instructions: 'Edit source-project.json and storyboard.json, then submit sourceProjectJson with the same style and scene durations. Embedded SVG assets are retained in source-project.json.',
+    }, null, 2));
+    await run('python3', ['-c',
+      "import sys,zipfile,pathlib; root=pathlib.Path(sys.argv[1]); z=zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED); [z.write(root/n,n) for n in ('source-project.json','storyboard.json','manifest.json')]; z.close()",
+      work, archive], work);
+    const upload = uploadDir();
+    await mkdir(upload, { recursive: true });
+    const archiveName = 'agent-project-' + randomUUID() + '.zip';
+    await writeFile(join(upload, archiveName), await readFile(archive), { flag: 'wx' });
     return {
       ...rendered,
+      sourceProjectUrl: '/media/uploads/' + archiveName,
       sourceRenderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
       sceneModel: 'shared-scene-json-v1',
       styleAdapter: 'stickman-director/' + sourceId,

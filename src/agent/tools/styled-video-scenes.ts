@@ -142,7 +142,7 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
     let response: Response | null = null;
-    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; error?: string };
+    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; sourceProjectUrl?: string; error?: string };
     const upstreamVideoUrl = typeof args.renderedVideoUrl === 'string' ? args.renderedVideoUrl.trim() : '';
     const upstreamHandoff = sourceGroup === 'stickman-director' && upstreamVideoUrl.length > 0;
     if (upstreamHandoff && (typeof args.sourceProjectUrl !== 'string'
@@ -234,8 +234,10 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
         width: Number.isInteger(result.width) && (result.width ?? 0) > 0 ? result.width! : 1280,
         height: Number.isInteger(result.height) && (result.height ?? 0) > 0 ? result.height! : 720,
         scenes,
-        ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string' ? { sourceProjectUrl: args.sourceProjectUrl } : {}),
-        ...(upstreamHandoff ? { renderer } : {}),
+        ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string'
+          ? { sourceProjectUrl: args.sourceProjectUrl }
+          : result.sourceProjectUrl ? { sourceProjectUrl: result.sourceProjectUrl } : {}),
+        ...(sourceGroup === 'stickman-director' ? { renderer } : {}),
       });
     } catch (error) {
       projectError = error instanceof Error ? error.message : String(error);
@@ -245,7 +247,9 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       sizeBytes: result.sizeBytes ?? null,
       ...(project ? { projectId: project.projectId, projectName: project.projectName, editorUrl: project.editorUrl, sceneClipCount: project.clipCount } : {}),
       ...(projectError ? { projectError } : {}),
-      ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string' ? { sourceProjectUrl: args.sourceProjectUrl } : {}),
+      ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string'
+        ? { sourceProjectUrl: args.sourceProjectUrl }
+        : result.sourceProjectUrl ? { sourceProjectUrl: result.sourceProjectUrl } : {}),
       note: project
         ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original project was left unchanged.`
         : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error') };
