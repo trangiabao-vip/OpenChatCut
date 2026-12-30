@@ -1,3 +1,4 @@
+import { refSchema, refModes } from './ref2va.ts';
 import { proxyDispatcher } from '../outbound-proxy.ts';
 import type { RegisterGenerationProviderTask } from './generation-jobs.ts';
 import type { ValidVideoRequest } from './video-validation.ts';
@@ -54,7 +55,7 @@ export async function generateBaoWan2gpVideo(
     });
     if (!schemaResponse.ok) throw new Error('WanGP model schema unavailable: ' + await errorMessage(schemaResponse));
     const schemaPayload = await schemaResponse.json() as Record<string, any>;
-    const schema = (schemaPayload.schema ?? schemaPayload) as Record<string, any>;
+    const schema = refSchema(modelType, schemaPayload.schema ?? schemaPayload);
     const metadata = schema.metadata ?? {};
     const imageRoles = metadata.media_inputs?.image ?? {};
     const fps = Number(schema.fps ?? metadata.fps) || 24;
@@ -113,6 +114,7 @@ export async function generateBaoWan2gpVideo(
         ...(imageRefs && !isMiniMaxH3 ? { image_refs: imageRefs, ...(ingredientMode ? { video_prompt_type: ingredientMode } : {}) } : {}),
         ...(videoRefs.length ? { video_guide: videoRefs[0], ...(videoRefs[1] ? { video_guide2: videoRefs[1] } : {}), ...(videoRefs[2] ? { video_guide3: videoRefs[2] } : {}) } : {}),
         ...(audioRefs.length ? { audio_guide: audioRefs[0], ...(audioRefs[1] ? { audio_guide2: audioRefs[1] } : {}), ...(audioRefs[2] ? { audio_guide3: audioRefs[2] } : {}) } : {}),
+        ...refModes(modelType, input),
         ...(firstFrame ? { image_start: firstFrame, image_prompt_type: lastFrame ? 'SE' : 'S' } : {}),
         ...(lastFrame ? { image_end: lastFrame } : {}),
       },
