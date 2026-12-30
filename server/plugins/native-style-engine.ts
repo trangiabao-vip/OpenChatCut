@@ -283,6 +283,124 @@ async function renderMotionPack(style: CatalogStyle, scenes: Scene[], duration: 
 
 
 
+async function archiveStickmanSource(work: string, styleId: string, sourceId: string, aspect: '16:9' | '9:16',
+  duration: number, sourceProject: Record<string, unknown>, scenes: Scene[]): Promise<string> {
+    // Preserve the authored inputs before the temporary render directory is removed.
+    const archive = join(work, 'source.zip');
+    await writeFile(join(work, 'source-project.json'), JSON.stringify(sourceProject, null, 2));
+    await writeFile(join(work, 'storyboard.json'), JSON.stringify(scenes, null, 2));
+    await writeFile(join(work, 'manifest.json'), JSON.stringify({
+      styleId, sourceId, aspect, durationSeconds: duration,
+      sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+      renderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
+      instructions: 'Edit source-project.json and storyboard.json, then submit sourceProjectJson with the same style and scene durations. Embedded SVG assets are retained in source-project.json.',
+    }, null, 2));
+    await run('python3', ['-c',
+      "import sys,zipfile,pathlib; root=pathlib.Path(sys.argv[1]); z=zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED); [z.write(root/n,n) for n in ('source-project.json','storyboard.json','manifest.json')]; z.close()",
+      work, archive], work);
+    const upload = uploadDir();
+    await mkdir(upload, { recursive: true });
+    const archiveName = 'agent-project-' + randomUUID() + '.zip';
+    await writeFile(join(upload, archiveName), await readFile(archive), { flag: 'wx' });
+  return '/media/uploads/' + archiveName;
+}
+
+async function renderStickmanSketchEngine(style: CatalogStyle, scenes: Scene[], duration: number,
+  aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
+  if (sourceProject.style !== 'B9' || !Array.isArray(sourceProject.shots)
+    || sourceProject.shots.length < 1 || sourceProject.shots.length > 24) {
+    throw new Error('B9 requires an authored sketch project.');
+  }
+  let end = 0;
+  for (const shot of sourceProject.shots as Array<Record<string, unknown>>) {
+    if (Number(shot.start) !== end || !Number.isFinite(Number(shot.end)) || Number(shot.end) <= end
+      || !Array.isArray(shot.paths) || !shot.paths.length) throw new Error('B9 requires contiguous shots with pen paths.');
+    end = Number(shot.end);
+  }
+  if (Math.abs(end - duration) > 0.001) throw new Error('B9 shots must cover the requested duration.');
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b9-'));
+  try {
+    const spec = join(work, 'render.json');
+    await writeFile(spec, JSON.stringify({ ...sourceProject, aspect, durationSeconds: duration }));
+    const raw = join(work, 'sketch.mp4');
+    await run('python3', [join(ROOT, 'server/renderers/stickman/render_b9.py'), spec, raw, ffmpegBin()], work);
+    const narrated = await addSceneNarration(raw, scenes, duration, work, 'stickman-b9');
+    const rendered = await publish(narrated, 'stickman-b9');
+    const sourceProjectUrl = await archiveStickmanSource(work, style.id, 'B9', aspect, duration, sourceProject, scenes);
+    return { ...rendered, sourceProjectUrl, sourceRenderer: 'StickmanVideoDirector/B9/SketchKit',
+      sceneModel: 'shared-scene-json-v1', styleAdapter: 'stickman-director/B9' };
+  } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
+async function renderStickmanStoryEngine(style: CatalogStyle, scenes: Scene[], duration: number,
+  aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
+  if (sourceProject.style !== 'B10' || !Array.isArray(sourceProject.shots)
+    || sourceProject.shots.length < 1 || sourceProject.shots.length > 24) {
+    throw new Error('B10 requires an authored scene storytelling project.');
+  }
+  let end = 0;
+  for (const raw of sourceProject.shots) {
+    const shot = raw as Record<string, unknown>;
+    if (!shot || Number(shot.start) !== end || !Number.isFinite(Number(shot.end)) || Number(shot.end) <= end
+      || !['idle','point','think','reach','open','sad','walk'].includes(String(shot.pose ?? 'idle'))
+      || !['idle','point','think','reach','open','sad'].includes(String(shot.fromPose ?? 'idle'))
+      || !['room','street','study'].includes(String(shot.setting ?? 'room'))
+      || !['warm','cool','day'].includes(String(shot.palette ?? 'warm'))
+      || ![-1,1].includes(Number(shot.facing ?? 1))
+      || !Number.isFinite(Number(shot.actorX ?? .35)) || Number(shot.actorX ?? .35) < 0 || Number(shot.actorX ?? .35) > 1
+      || (shot.caption !== undefined && (typeof shot.caption !== 'string' || shot.caption.length > 70))) {
+      throw new Error('B10 shots must be contiguous and use supported poses, settings and palettes.');
+    }
+    end = Number(shot.end);
+  }
+  if (Math.abs(end - duration) > 0.001) throw new Error('B10 shots must cover the requested duration.');
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b10-'));
+  try {
+    const spec = join(work, 'render.json');
+    await writeFile(spec, JSON.stringify({ ...sourceProject, aspect, durationSeconds: duration }));
+    const raw = join(work, 'story.mp4');
+    await run('python3', [join(ROOT, 'server/renderers/stickman/render_b10.py'), spec, raw, ffmpegBin()], work);
+    const narrated = await addSceneNarration(raw, scenes, duration, work, 'stickman-b10');
+    const rendered = await publish(narrated, 'stickman-b10');
+    const sourceProjectUrl = await archiveStickmanSource(work, style.id, 'B10', aspect, duration, sourceProject, scenes);
+    return { ...rendered, sourceProjectUrl, sourceRenderer: 'StickmanVideoDirector/B10/SceneStorytelling',
+      sceneModel: 'shared-scene-json-v1', styleAdapter: 'stickman-director/B10' };
+  } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
+async function renderStickmanPixelEngine(style: CatalogStyle, scenes: Scene[], duration: number,
+  aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
+  if (sourceProject.style !== 'B7' || !Array.isArray(sourceProject.shots)
+    || sourceProject.shots.length < 4 || sourceProject.shots.length > 24) {
+    throw new Error('B7 requires an authored project with 4 to 24 pixel shots.');
+  }
+  let end = 0;
+  for (const raw of sourceProject.shots) {
+    const shot = raw as Record<string, unknown>;
+    if (!shot || Number(shot.start) !== end || !Number.isFinite(Number(shot.end)) || Number(shot.end) <= end
+      || !['idle','reach','shield','brace','map','sad','point'].includes(String(shot.pose ?? 'point'))
+      || !['calendar','phone','book','door'].includes(String(shot.prop ?? 'calendar'))
+      || !['night','warm','day'].includes(String(shot.palette ?? 'night'))
+      || ![-1,1].includes(Number(shot.look ?? 1))) {
+      throw new Error('B7 shots must be contiguous and use supported pixel poses, props and palettes.');
+    }
+    end = Number(shot.end);
+  }
+  if (Math.abs(end - duration) > 0.001) throw new Error('B7 shots must cover the requested duration.');
+  const work = await mkdtemp(join(tmpdir(), 'occ-stickman-b7-'));
+  try {
+    const spec = join(work, 'render.json');
+    await writeFile(spec, JSON.stringify({ ...sourceProject, aspect, durationSeconds: duration }));
+    const raw = join(work, 'pixel.mp4');
+    await run('python3', [join(ROOT, 'server/renderers/stickman/render_b7.py'), spec, raw, ffmpegBin()], work);
+    const narrated = await addSceneNarration(raw, scenes, duration, work, 'stickman-b7');
+    const rendered = await publish(narrated, 'stickman-b7');
+    const sourceProjectUrl = await archiveStickmanSource(work, style.id, 'B7', aspect, duration, sourceProject, scenes);
+    return { ...rendered, sourceProjectUrl, sourceRenderer: 'StickmanVideoDirector/B7/PixelPrimitives',
+      sceneModel: 'shared-scene-json-v1', styleAdapter: 'stickman-director/B7' };
+  } finally { await rm(work, { recursive: true, force: true }).catch(() => {}); }
+}
+
 async function renderStickmanCodeEngine(style: CatalogStyle, scenes: Scene[], duration: number, aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
   const root = join(PACKS, 'stickman-video-director');
   const engine = join(root, 'skills/directing-stickman-videos/scripts/autopilot.mjs');
@@ -381,26 +499,10 @@ async function renderStickmanCodeEngine(style: CatalogStyle, scenes: Scene[], du
     await run(process.execPath, [engine, 'preview', projectFile, '--seconds', String(duration), '--replace'], root, {}, 12 * 60_000);
     const output = join(work, 'output', 'preview.mp4');
     const rendered = await publish(output, 'stickman-' + sourceId.toLowerCase());
-    // Preserve the authored inputs before the temporary render directory is removed.
-    const archive = join(work, 'source.zip');
-    await writeFile(join(work, 'source-project.json'), JSON.stringify(sourceProject, null, 2));
-    await writeFile(join(work, 'storyboard.json'), JSON.stringify(scenes, null, 2));
-    await writeFile(join(work, 'manifest.json'), JSON.stringify({
-      styleId: style.id, sourceId, aspect, durationSeconds: duration,
-      sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
-      renderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
-      instructions: 'Edit source-project.json and storyboard.json, then submit sourceProjectJson with the same style and scene durations. Embedded SVG assets are retained in source-project.json.',
-    }, null, 2));
-    await run('python3', ['-c',
-      "import sys,zipfile,pathlib; root=pathlib.Path(sys.argv[1]); z=zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED); [z.write(root/n,n) for n in ('source-project.json','storyboard.json','manifest.json')]; z.close()",
-      work, archive], work);
-    const upload = uploadDir();
-    await mkdir(upload, { recursive: true });
-    const archiveName = 'agent-project-' + randomUUID() + '.zip';
-    await writeFile(join(upload, archiveName), await readFile(archive), { flag: 'wx' });
+    const sourceProjectUrl = await archiveStickmanSource(work, style.id, sourceId, aspect, duration, sourceProject, scenes);
     return {
       ...rendered,
-      sourceProjectUrl: '/media/uploads/' + archiveName,
+      sourceProjectUrl,
       sourceRenderer: 'StickmanVideoDirector/' + sourceId + '/CodeEngine',
       sceneModel: 'shared-scene-json-v1',
       styleAdapter: 'stickman-director/' + sourceId,
@@ -655,6 +757,18 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
   if (sourceGroup === 'stickman-director') {
     const codeId = sourceId.toUpperCase();
     if (codeId.startsWith('A')) throw new Error('Model Engine styles require an external video model; this route is local Code Engine only.');
+    if (codeId === 'B10') {
+      if (!sourceProjectJson) throw new Error('B10 requires an authored storytelling project JSON.');
+      return renderStickmanStoryEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
+    }
+    if (codeId === 'B9') {
+      if (!sourceProjectJson) throw new Error('B9 requires an authored sketch project JSON.');
+      return renderStickmanSketchEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
+    }
+    if (codeId === 'B7') {
+      if (!sourceProjectJson) throw new Error('B7 requires an authored pixel project JSON.');
+      return renderStickmanPixelEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
+    }
     if (!['B1', 'B2', 'B3'].includes(codeId)) throw new Error(codeId === 'B4' ? 'B4 requires generated story artwork checked against the upstream visual lock, and that artwork route is not connected here.' : 'Selected Stickman style has a separate upstream project workflow not wired into this renderer. No generic SVG fallback is allowed.');
     if (!sourceProjectJson) throw new Error('Stickman requires a complete customer-authored native project JSON.');
     return renderStickmanCodeEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);

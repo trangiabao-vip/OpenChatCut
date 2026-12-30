@@ -1,0 +1,8 @@
+B7 pixel primitives from https://github.com/doorlessai/stickman-video-director
+Commit 3503241e51c3eeb2566a22f6adb92796934ca7d
+Original path skills/directing-stickman-videos/scripts/b7_pixel_primitives.py
+MIT license, see LICENSE.txt.
+Dependency scripts/b8_captions.py from the same commit provides font checks.
+B9 scripts b9_sketch_kit.py, b9_check_stroke_schedule.py and assets/b9/pen-alphabet.json from the same commit. The alphabet lookup was adjusted for the local layout.
+B10 gait and IK from examples/b10-window/motion.cjs at the same MIT commit; extracted reusable motion functions.
+B10 captions from scripts/b10_captions.py, Poppins font under OFL-Poppins.txt.

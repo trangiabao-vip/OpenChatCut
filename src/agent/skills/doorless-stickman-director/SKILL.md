@@ -66,7 +66,16 @@ Use the B6 Studio 62 or documented legacy B6 workflow selected by the upstream S
 
 ### B7
 
-Use the B7 pixel-primitives renderer and its own palette, pixel scale, motion, and review contracts. Build each new subject from B7 primitives. Do not reuse another style's SVG adapter.
+Use submit_styled_video_render with sourceProjectJson containing style B7 and
+at least four contiguous shots. Each shot has start, end, pose, look, palette,
+prop, accessory, optional hip and propPosition in logical pixels, and a short
+caption. Supported poses are idle, reach, shield, brace, map, sad, point.
+Palettes are night, warm, day. Props are calendar, phone, book, door.
+Accessories are cap or satchel. Landscape is 320×180 and portrait is 180×320.
+Compose distinct shots from the customer's story. The renderer uses the
+upstream pixel primitives and saves the authored source archive. Review the
+actual result for composition, motion and text. The current renderer supports
+a limited set of props and poses.
 
 ### B8
 
@@ -74,7 +83,14 @@ Use the B8 drawing-asset workflow and its own layered animation renderer. New ch
 
 ### B9
 
-Use the B9 Sketch Kit and project-local stroke schedule. Keep the B9 native source, drawing order, animation, caption, and review checks. Do not route it through B1-B4.
+Use submit_styled_video_render with sourceProjectJson containing style B9 and
+contiguous shots. Each shot has start, end, caption and paths. Each path has
+an id and points as [x,y] pairs in a 1280×720 landscape or 1080×1920 portrait
+board. Optional color is an RGB array and width is in board pixels. Author
+paths that draw the customer's objects in causal order. The native sketch kit
+draws one path at a time and displays the pen cursor. Captions use the native
+handwriting alphabet. Supply reviewed glyph strokes in glyphs for unsupported
+characters. Check the actual output and source archive.
 
 ### B10
 
@@ -99,3 +115,13 @@ Use run_code with files=[{path:'project.zip', url:projectUrl}] to reopen it.
 Apply the requested change in the native source, regenerate only the affected
 parts where supported, and return a new MP4 and ZIP. Use the same handoff tool
 to create the revised Bao project. Keep the previous project available.
+
+### B10
+Use submit_styled_video_render with sourceProjectJson containing style B10 and
+contiguous shots covering the requested duration. Each shot has start, end,
+pose (idle/point/think/reach/open/sad/walk), optional fromPose (excluding walk),
+setting (room/street/study), palette (warm/cool/day), facing (-1/1), actorX (0..1)
+and a short caption. Author the setting, poses and captions for the customer's
+story. The adapter uses upstream gait and caption primitives, with a limited
+set of locally authored backgrounds and poses. The upstream full performance
+and audio review remains necessary for final artistic acceptance.
