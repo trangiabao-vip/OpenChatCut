@@ -452,6 +452,25 @@ async function renderStickmanCharacterEngine(style: CatalogStyle, scenes: Scene[
   } finally {await rm(work,{recursive:true,force:true}).catch(()=>{});}
 }
 
+export function storyFromScenes(scenes: Scene[]) {
+  let end = 0;
+  const shots = scenes.map(scene => {
+    const start = end;
+    end += scene.seconds;
+    const direction = (scene.visualDirection + ' ' + scene.title).toLowerCase();
+    const setting = /street|outdoor|park|đường|công viên/.test(direction) ? 'street'
+      : /study|book|desk|sách|bàn học/.test(direction) ? 'study' : 'room';
+    const pose = /walk|đi bộ/.test(direction) ? 'walk'
+      : /think|suy nghĩ|nhớ/.test(direction) ? 'think'
+      : /point|calendar|chỉ tay|lịch/.test(direction) ? 'point'
+      : /sad|buồn/.test(direction) ? 'sad' : 'open';
+    return { start, end, setting, pose, caption: scene.caption || scene.title,
+      actorX: /on the right|bên phải/.test(direction) ? .65 : .4,
+      palette: /night|đêm|cool/.test(direction) ? 'cool' : setting === 'street' ? 'day' : 'warm' };
+  });
+  return { style: 'B10', shots };
+}
+
 async function renderStickmanStoryEngine(style: CatalogStyle, scenes: Scene[], duration: number,
   aspect: '16:9' | '9:16', sourceProject: Record<string, unknown>) {
   if (sourceProject.style !== 'B10' || !Array.isArray(sourceProject.shots)
@@ -890,8 +909,8 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
       return renderStickmanCharacterEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
     }
     if (codeId === 'B10') {
-      if (!sourceProjectJson) throw new Error('B10 requires an authored storytelling project JSON.');
-      return renderStickmanStoryEngine(style, scenes, duration, aspect, JSON.parse(sourceProjectJson) as Record<string, unknown>);
+      const story = sourceProjectJson ? JSON.parse(sourceProjectJson) : storyFromScenes(scenes);
+      return renderStickmanStoryEngine(style, scenes, duration, aspect, story);
     }
     if (codeId === 'B9') {
       if (!sourceProjectJson) throw new Error('B9 requires an authored sketch project JSON.');
