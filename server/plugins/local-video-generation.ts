@@ -1,3 +1,5 @@
+import { currentTenant } from '../bao-tenant-context.ts';
+import { getRevision, saveRevision } from './video-revisions.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { execFile } from 'node:child_process';
@@ -9,7 +11,7 @@ import { ffmpegBin, ffprobeBin } from '../media-binaries.ts';
 import { spawnMediaProcess } from '../media-process.ts';
 import { validateStyledScenes, styledSceneSvg } from './styled-video-render.ts';
 import { getStyleDirective } from '../../src/library/styleDirectives.ts';
-import { renderNativeStyledScenes } from './native-style-engine.ts';
+import { renderContentDrivenStyledScenes, renderNativeStyledScenes } from './native-style-engine.ts';
 
 /** POST /generate/video-local
  * Tạo video cục bộ trên VPS bằng FFmpeg/Remotion, không cần WanGP GPU.
@@ -29,7 +31,7 @@ async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknow
   for await (const chunk of req) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     total += buf.length;
-    if (total > 64_384) throw new Error('request body too large');
+    if (total > 512_000) throw new Error('request body too large');
     chunks.push(buf);
   }
   if (chunks.length === 0) return {};
@@ -229,13 +231,25 @@ export function localVideoGenerationPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use('/generate/video-local', async (req: IncomingMessage, res: ServerResponse) => {
         if (req.method === 'GET') {
+          const query = new URLSearchParams((req.url ?? '').split('?')[1]);
+          if (query.has('revisionId')) {
+            if (!currentTenant()) return send(res, 401, {error:'Sign in to open a revision'});
+            try {
+              const revision = await getRevision(query.get('revisionId'));
+              return revision ? send(res, 200, {revision}) : send(res, 404, {error:'Revision unavailable'});
+            } catch { return send(res, 500, {error:'Unable to read revision'}); }
+          }
           try {
             const dir = uploadDir();
-            const names = (await readdir(dir)).filter(n => /^styled-\d+-[a-z0-9]+\.mp4$/.test(n))
-              .sort((a,b) => Number(b.split('-')[1]) - Number(a.split('-')[1])).slice(0, 20);
-            const videos = await Promise.all(names.map(async name => {
+            const pattern = /^(styled|lemo-opuscar|art-motion|open-video|animation-style|motion-pack|stickman-b(?:10|[1-9])|explainer-upstream|content-(?:lemo-opuscar|art-motion|animation-styles|open-video-harness|motion-pack))-(\d+)-[a-z0-9]+\.mp4$/;
+            const entries = await readdir(dir, {withFileTypes:true});
+            const names = entries.flatMap(entry => {
+              const match = entry.isFile() && pattern.exec(entry.name);
+              return match ? [{name:entry.name, label:match[1], createdAt:Number(match[2])}] : [];
+            }).sort((a,b) => b.createdAt-a.createdAt).slice(0,20);
+            const videos = await Promise.all(names.map(async ({name,label,createdAt}) => {
               const info = await stat(join(dir, name));
-              return { path: '/media/uploads/' + name, createdAt: Number(name.split('-')[1]), sizeBytes: info.size };
+              return {path:'/media/uploads/' + name, label, createdAt, sizeBytes:info.size};
             }));
             send(res, 200, { ok: true, videos });
           } catch (error) {
@@ -248,39 +262,50 @@ export function localVideoGenerationPlugin(): Plugin {
         try {
           const body = await readJsonBody(req);
           if (Array.isArray(body.scenes)) {
-            const requestedGroup = String(body.sourceGroup ?? '99style');
-            if (body.scenes.some((scene: any) => String(scene?.sourceGroup ?? '99style') !== requestedGroup)) {
+            const requestedGroup = String(body.sourceGroup ?? 'lemo-opuscar');
+            if (body.scenes.some((scene: any) => String(scene?.sourceGroup ?? 'lemo-opuscar') !== requestedGroup)) {
               send(res, 400, { error: 'Style source group does not match the scene plan' }); return;
             }
             const styleId = String(body.styleId ?? '');
             const scenes = validateStyledScenes(body.scenes);
-            if (requestedGroup === '99style') {
-              const result = await renderStyledScenes(scenes);
-              send(res, 200, { ok: true, renderer: 'OpenChatCut', ...result }); return;
-            }
             if (!styleId) { send(res, 400, { error: 'Missing style id for native renderer.' }); return; }
             const duration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
-            if (requestedGroup === 'motion-pack') {
-              send(res, 503, { error: 'Motion Pack requires a GPU renderer; this VPS only provides CPU rendering.' });
-              return;
+            const renderMode = String(body.renderMode ?? 'content');
+            if (renderMode !== 'content' && renderMode !== 'source' && renderMode !== 'author') {
+              send(res, 400, { error: 'renderMode must be content, author or source' }); return;
             }
             try {
-              const result = await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration);
-              send(res, 200, { ok: true, ...result }); return;
+              const versioned = !!currentTenant() && requestedGroup === 'stickman-director'
+                && styleId === 'stickman-director-b10' && renderMode !== 'source';
+              const parent = body.parentRevisionId === undefined || !versioned
+                ? undefined : await getRevision(body.parentRevisionId);
+              if (body.parentRevisionId !== undefined && (!parent || parent.styleId !== styleId || parent.sourceGroup !== requestedGroup))
+                return send(res, 404, {error:'Revision unavailable'});
+              const aspect = (body.aspect ?? parent?.aspect) === '9:16' ? '9:16' : '16:9';
+              const sourceHtml = typeof body.sourceHtml === 'string' ? body.sourceHtml : undefined;
+              const sourceProjectJson = typeof body.sourceProjectJson === 'string' ? body.sourceProjectJson : parent?.sourceProjectJson;
+              if ((sourceHtml?.length ?? 0) > 400_000 || (sourceProjectJson?.length ?? 0) > 400_000) {
+                send(res, 400, { error: 'sourceHtml/sourceProjectJson too large (max 400 KB each)' }); return;
+              }
+              const renderInput = { scenes, aspect, sourceHtml, sourceProjectJson, renderMode: String(body.renderMode ?? 'content') === 'author' ? 'author' as const : 'content' as const };
+              const result = renderMode === 'source'
+                ? await renderNativeStyledScenes(styleId, requestedGroup, scenes, duration)
+                : await renderContentDrivenStyledScenes(styleId, requestedGroup, renderInput, duration);
+              const revisionId = versioned ? await saveRevision({
+                styleId, sourceGroup: requestedGroup, scenes, aspect, sourceProjectJson,
+              }, result, parent?.revisionId) : undefined;
+              send(res, 200, { ok: true, renderMode, ...result, revisionId }); return;
             } catch (nativeError) {
-              // Optional source renderers are not installed on every VPS.
-              // Preserve styleId/sourceGroup through the recipe-aware CPU SVG renderer.
-              const result = await renderStyledScenes(scenes);
+              // A successful response means the selected content or source renderer completed.
               const reason = nativeError instanceof Error ? nativeError.message : String(nativeError);
-              server.config.logger.warn(
-                '[generate:video-local] Native renderer unavailable; used CPU style fallback: ' + reason,
+              server.config.logger.error(
+                '[generate:video-local] Style renderer failed: ' + reason,
               );
-              send(res, 200, {
-                ok: true,
-                renderer: 'OpenChatCut CPU style fallback',
-                fallback: true,
-                fallbackReason: 'Optional source renderer is unavailable on this VPS.',
-                ...result,
+              send(res, 503, {
+                ok: false,
+                error: 'The selected style renderer is unavailable or failed. No fallback video was generated.',
+                styleId,
+                sourceGroup: requestedGroup,
               });
               return;
             }

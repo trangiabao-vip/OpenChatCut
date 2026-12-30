@@ -1,3 +1,4 @@
+import { refSchema, refModes } from './ref2va.ts';
 import { readFileSync } from 'node:fs';
 import { generateFalVideo } from './fal-client.ts';
 import { publishedVideoRate, type VideoPricing } from '../../src/library/wanVideoPricing.ts';
@@ -605,6 +606,7 @@ export function videoGenerationPlugin(options: VideoOptions): Plugin {
             const schemaPayload = await schemaResponse.json() as Record<string, any>;
             modelSchema = (schemaPayload.schema ?? schemaPayload) as Record<string, any>;
           }
+          modelSchema = refSchema(reqModelType, modelSchema);
           const metadata = modelSchema.metadata ?? {};
           const fps = Number(modelSchema.fps ?? metadata.fps) || 24;
           const frameStep = Number(modelSchema.frames_steps ?? metadata.frames_steps) || 1;
@@ -632,6 +634,7 @@ export function videoGenerationPlugin(options: VideoOptions): Plugin {
               prompt,
               settings: {
                 resolution: workerResolution, video_length: videoLength,
+                ...refModes(reqModelType, raw),
                 ...(Array.isArray(raw.refImagePaths) && raw.refImagePaths.length ? {
                   image_refs: await Promise.all(raw.refImagePaths.map((path) => mediaDataUrl(String(path)))),
                 } : {}),

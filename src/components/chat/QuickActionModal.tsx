@@ -1,3 +1,4 @@
+import { uploadVideoReference } from './uploadVideoReference';
 import { useState, useRef, useEffect, type ChangeEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { theme } from '../../theme';
@@ -292,18 +293,15 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
       setError(t('Bao Studio Khung hình chỉ nhận ảnh tham chiếu; hãy chọn file ảnh.'));
       return;
     }
-    const formData = new FormData();
-    formData.append('file', file);
     try {
-      const response = await fetch('/upload', { method: 'POST', body: formData });
-      const result = await response.json();
+      const result = await uploadVideoReference(file);
       if (result.path) {
         const newAsset: AssetRef = {
           id: `upload-${Date.now()}-${index}`,
           name: file.name,
           kind: 'image',
           src: result.path,
-          thumbnail: result.path,
+          thumbnail: result.thumbnail,
         };
         handleAssetSelect(index, newAsset);
       }
@@ -368,6 +366,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
         model_type: ingredientModel?.modelType ?? ingredientModelType,
         resolution: ingredientResolution,
         durationSeconds: ingredientVideoLength / (ingredientModel?.fps ?? 24),
+        settings: { video_prompt_type: hasBackgroundIngredient ? 'KI' : 'I' },
         refImagePaths: ingredientReferencePaths,
         refVideoPaths: ingredientVideoReferencePaths,
         refAudioPaths: ingredientAudioReferencePaths,
@@ -615,17 +614,14 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
     const file = e.target.files?.[0];
     const kind = pendingIngredientKind;
     if (!file || !kind) return;
-    const formData = new FormData();
-    formData.append('file', file);
     try {
-      const response = await fetch('/upload', { method: 'POST', body: formData });
-      const result = await response.json();
+      const result = await uploadVideoReference(file);
       if (result.path) {
         const labels: Record<string, string> = { background: t('Bối cảnh'), character: t('Nhân vật'), image: t('Ảnh tham chiếu'), voice: t('Giọng nói'), video: t('Video') };
         const asset: AssetRef = {
           id: `ing-${Date.now()}`, name: file.name,
           kind: kind === 'video' ? 'video' : kind === 'voice' ? 'audio' : 'image',
-          src: result.path, thumbnail: result.path,
+          src: result.path, thumbnail: result.thumbnail,
         };
         setIngredientsPersisted((prev) => [...prev, { id: asset.id, kind, label: `${labels[kind]}: ${file.name}`, asset }]);
       }
