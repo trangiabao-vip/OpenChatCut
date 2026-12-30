@@ -1,0 +1,4 @@
+Source: https://github.com/doorlessai/stickman-video-director
+Commit: 3503241e51c3eeb2566a22f6adb92796934ca7d8
+Files: skills/directing-stickman-videos/references/ (selected text files)
+License: MIT, see LICENSE.txt. Relative links in these documents refer to the upstream repository.

@@ -141,6 +141,11 @@ try {
   assert.equal(upstreamResult.ok, true);
   assert.equal(upstreamResult.renderer, 'StickmanVideoDirector/B1/CodeEngine');
   assert.equal(upstreamResult.sceneClipCount, 2);
+  const upstreamProject = await loadProject(String(upstreamResult.projectId));
+  const source = upstreamProject?.assets[0]?.props?.stickmanSource as Record<string, unknown> | undefined;
+  assert.equal(source?.projectUrl, '/media/uploads/agent-project-123e4567-e89b-12d3-a456-426614174000.zip');
+  assert.equal(source?.styleId, stickman.id);
+  assert.equal((source?.scenes as unknown[])?.length, 2);
   assert.equal(upstreamResult.sourceProjectUrl, '/media/uploads/agent-project-123e4567-e89b-12d3-a456-426614174000.zip');
   assert.deepEqual(upstreamCalls, ['/api/probe-media', '/media/uploads/agent-render-123e4567-e89b-12d3-a456-426614174000.mp4'],
     'native MP4 handoff verifies the upstream output without invoking the generic renderer');

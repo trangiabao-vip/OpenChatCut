@@ -19,6 +19,24 @@ Use the exact public repository commit recorded by the application source pack:
 - For successful MP4 output, pass its sandbox path in mediaOutputs. The server imports it into /media/uploads, checks the MP4 container, and probes duration and frame dimensions.
 - Pass one editable project archive in artifactOutputs. Include authored project code, scene data, assets, timing, audio provenance, and the pinned source commit. Never return a large video as text in outputs.
 
+## Read the selected reference first
+
+Use load_skill with name=doorless-stickman-director and file=references/<name>.
+The bundled upstream text is available without a network request. The files
+retain their original relative links, which refer to the pinned upstream
+repository. Read references/b-style-installed-workflow.md and the one matching
+the selected B style, then load any further relevant upstream files by their
+paths. For A styles, consult the upstream A route before planning.
+
+## Sandbox persistence
+
+Each run_code call starts a fresh sandbox. Save the authored project as a ZIP
+with artifactOutputs before ending a call that must be resumed. On the next
+call, pass files=[{path:'project.zip', url:the returned project URL}], extract
+it, and continue from that project. Bootstrap the pinned source again when
+needed. Keep the ZIP outside the extracted project to avoid recursive archives.
+Use outputs only for small text. Do not assume files persist between calls.
+
 ## Workflow
 
 1. Read the exact selected sourceStyleId, user brief, selected ratio, duration, language, and supplied assets. Preserve prior approvals and choices.
@@ -72,3 +90,12 @@ These are Model Engine styles, not Code Engine renderers. Follow the selected A 
 - When rendering fails, inspect the command status and source project. Do not report success from a queued command or an output filename.
 - Return the MP4 URL, duration, dimensions, selected style ID, renderer, source commit, and project ZIP URL.
 - If an upstream route needs a model, image, user approval, account login, or package absent from E2B, report that exact dependency. Continue any work that does not depend on it.
+
+## Editing an existing film
+
+Call read_project and inspect mediaPool.assets[].stickmanSource. It stores the
+native project ZIP URL, selected style, source commit and original storyboard.
+Use run_code with files=[{path:'project.zip', url:projectUrl}] to reopen it.
+Apply the requested change in the native source, regenerate only the affected
+parts where supported, and return a new MP4 and ZIP. Use the same handoff tool
+to create the revised Bao project. Keep the previous project available.

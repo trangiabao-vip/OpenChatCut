@@ -10,6 +10,11 @@ at 3503241e51c3eeb2566a22f6adb92796934ca7d8.
 
 - B1–B3 accept authored native project JSON and use the pinned Code Engine.
 - The bundled Stickman skill directs chat to the selected upstream workflow.
+- Selected upstream reference texts and their MIT license are bundled with the
+  skill. Each sandbox call starts fresh. Preserve the authored project ZIP
+  between calls and reopen it through run_code files.
+- The generated media asset stores stickmanSource with the source ZIP URL,
+  style and storyboard. read_project exposes it for follow-up chat edits.
 - The existing run_code bridge can return a probed MP4 and a validated project
   ZIP. The styled video handoff creates a separate Bao timeline referencing the
   MP4 and records the source ZIP link in the project description.

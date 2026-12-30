@@ -3,7 +3,7 @@ import type { MediaAsset } from '../../editor/mediaTypes';
 import { createProject, docFromTimeline, loadProject } from '../../persist/projectStore';
 import { buildEditorUrl } from './project-tools';
 
-type StyledProjectScene = { title: string; seconds: number };
+type StyledProjectScene = { title: string; seconds: number; caption?: string; narration?: string; visualDirection?: string; language?: string };
 
 /** Persist a rendered MP4 as an editable project with one timeline clip per planned scene. */
 export async function createStyledVideoProject(input: {
@@ -43,6 +43,20 @@ export async function createStyledVideoProject(input: {
     durationInFrames,
     width: input.width,
     height: input.height,
+    ...(input.sourceProjectUrl ? {
+      props: {
+        stickmanSource: {
+          projectUrl: input.sourceProjectUrl,
+          styleId: input.styleId,
+          sourceGroup: input.sourceGroup,
+          renderer: input.renderer,
+          sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+          scenes: input.scenes.map(({ title, seconds, caption, narration, visualDirection, language }) => ({
+            title, seconds, caption, narration, visualDirection, language,
+          })),
+        },
+      },
+    } : {}),
   };
   let startFrame = 0;
   const items: TimelineItem[] = input.scenes.map((scene, index) => {

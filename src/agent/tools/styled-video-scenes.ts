@@ -145,6 +145,11 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
     let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; error?: string };
     const upstreamVideoUrl = typeof args.renderedVideoUrl === 'string' ? args.renderedVideoUrl.trim() : '';
     const upstreamHandoff = sourceGroup === 'stickman-director' && upstreamVideoUrl.length > 0;
+    if (upstreamHandoff && (typeof args.sourceProjectUrl !== 'string'
+      || !/^\/media\/uploads\/agent-project-[a-f0-9-]+\.zip$/.test(args.sourceProjectUrl))) {
+      clearTimeout(renderTimer);
+      return { error: 'A verified upstream project ZIP URL is required to preserve editable Stickman source.' };
+    }
     if (upstreamVideoUrl && (!upstreamHandoff || !/^\/media\/uploads\/agent-render-[a-f0-9-]+\.mp4$/.test(upstreamVideoUrl))) {
       clearTimeout(renderTimer);
       return { error: 'The upstream MP4 URL must be a server-verified Stickman mediaOutputs URL.' };
