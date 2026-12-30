@@ -53,3 +53,11 @@ Chỉ chạy CPU VPS. Không gọi dịch vụ trả phí hoặc deploy khi chư
 - Đã kiểm tra video B10 ngang và dọc, kiểm tra tỷ lệ, thời lượng, chuyển động, khung trống và tín hiệu âm thanh từng cảnh. Tự điều chỉnh tốc độ đọc trong giới hạn, yêu cầu sửa lời khi quá dài. Chưa xác minh ngữ nghĩa giọng đọc hoặc mọi kiểu chồng chữ.
 - Đã tìm thấy hai lỗi trong luồng cũ. Danh sách chỉ nhận tên styled-* và thao tác tạo dự án riêng không thêm media vào dự án đang mở. Đã sửa trên nhánh PR. Playwright trên live vẫn ghi nhận Media của tôi trống.
 - Chưa triển khai production. PR #8 chưa có preview backend. Worker của shell chuyển yêu cầu tới máy chủ Edit production. Phải có đích backend preview cách ly và bản nhúng tương ứng trước khi kiểm tra trình duyệt. Không dùng preview #42 làm bằng chứng cho #8.
+
+## Deploy blocker found 2026-12-30
+
+The live openchatcut service is running from /srv/workspaces/.worktrees/edit-ref2va-submit-20261230 on branch codex/edit-ref2va-submit-20261230. PR #8 is based on codex/bao-media-auth-fix-pr4. A cherry-pick into the live branch conflicts in the native renderer, local video route, tool schemas and deleted upstream Stickman files. The cherry-pick was aborted and the live worktree was left unchanged. Do not deploy PR #8 by replacing this branch.
+
+Shell PR #44 preview resolves to commit 55fbb16 at the pinned Firebase URL. Its static and preview workflows pass. Playwright loads the document title but the body is empty under the shared authenticated profile and the console shows repeated Worker 502/network changes. It cannot serve as an acceptance result. The shell preview also points at the production Worker and therefore cannot test PR #8 backend features.
+
+Next work must build a compatibility patch from the live branch, or create a separate authenticated backend preview. Merge the B10 revision changes incrementally after preserving the live renderer and route APIs. Run the service build and its real tenant-authenticated API test before restart. Only then retest the pinned shell preview and dispatch production.
