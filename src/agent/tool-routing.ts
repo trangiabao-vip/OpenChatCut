@@ -9,7 +9,7 @@ const EDIT_VERBS = [
   'edit', 'add', 'insert', 'create', 'update', 'modify', 'adjust', 'apply', 'reorder',
   'delete', 'remove', 'trim', 'split', 'move', 'retime', 'slip',
   '编辑', '加', '添加', '新增', '插入', '创建', '修改', '调整', '设置', '应用', '排列', '排序', '重排',
-  '删除', '移除', '裁剪', '分割', '移动', '变速', '滑动',
+  '删除', '移除', '裁剪', '分割', '移动', '变速', '滑动', 'cắt', 'xén', 'ghép',
 ];
 const EDIT_TARGETS = [
   'clip', 'item', 'track', 'timeline', 'sequence', 'title', 'text',
@@ -195,9 +195,23 @@ export function hasMutationRoutingIntent(request: string): boolean {
 
 const MAX_ROUTING_GROUPS = 4;
 const SELECTED_STYLE_RENDER_TOOLS = [
-  'read_project', 'create_styled_video_scenes', 'submit_styled_video_render',
+  'read_project', 'create_styled_video_scenes', 'submit_styled_video_render', 'read_video_revision',
 ] as const;
 const SELECTED_STYLE_MARKER = '[bao_video_style_selection:';
+const FREEFORM_VIDEO_MARKER = '[bao_creative_video_mode]';
+const FREEFORM_VIDEO_RENDER_TOOLS = [
+  'read_project', 'read_timeline', 'create_motion_graphic_from_code', 'edit_item',
+  'manage_timelines', 'submit_render_job', 'track_export', 'verify_export',
+] as const;
+
+export function isFreeformVideoRenderRequest(request: string): boolean {
+  const normalized = request.toLowerCase();
+  const markerAt = normalized.indexOf(FREEFORM_VIDEO_MARKER);
+  if (markerAt < 0) return false;
+  const userRequest = normalized.slice(0, markerAt);
+  return /(?:\b(?:create|make|render|export|produce|film)\b|tạo|dựng|làm|xuất|render)/i.test(userRequest)
+    && /(?:\b(?:video|film|movie|mp4)\b|phim|video|mp4|thành phẩm)/i.test(userRequest);
+}
 
 export function isSelectedStyleRenderRequest(request: string): boolean {
   const normalized = request.toLowerCase();
@@ -220,7 +234,20 @@ export interface RoutedToolSelection {
 export function routedToolSelection(request: string, readOnly: boolean): RoutedToolSelection {
   const normalized = request.toLowerCase();
   if (!readOnly && isSelectedStyleRenderRequest(normalized)) {
-    return { names: new Set(SELECTED_STYLE_RENDER_TOOLS), matchedGroupCount: 1, overflow: false };
+    const styleMarker = normalized.slice(normalized.indexOf(SELECTED_STYLE_MARKER));
+    const stickman = /^\[bao_video_style_selection:\s*stickman-director-/.test(styleMarker);
+    const modelStyle = /^\[bao_video_style_selection:\s*stickman-director-a(?:10|[1-9])\]/.test(styleMarker);
+    return {
+      names: new Set(modelStyle
+        ? [...SELECTED_STYLE_RENDER_TOOLS, 'load_skill', 'submit_video', 'track_progress']
+        : stickman ? [...SELECTED_STYLE_RENDER_TOOLS, 'load_skill', 'run_code']
+        : SELECTED_STYLE_RENDER_TOOLS),
+      matchedGroupCount: 1,
+      overflow: false,
+    };
+  }
+  if (!readOnly && isFreeformVideoRenderRequest(normalized)) {
+    return { names: new Set(FREEFORM_VIDEO_RENDER_TOOLS), matchedGroupCount: 1, overflow: false };
   }
   const markerAt = normalized.indexOf(SELECTED_STYLE_MARKER);
   const routingRequest = markerAt < 0 ? normalized : normalized.slice(0, markerAt);

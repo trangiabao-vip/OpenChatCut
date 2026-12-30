@@ -2,25 +2,44 @@ import { drawings } from '../../library/styledSceneArtwork';
 import { VIDEO_STYLES } from '../../library/videoStyleCatalog';
 import type { AgentContext } from '../context';
 import { createStyledVideoProject } from './styled-video-project';
-import {
-  loadStyledVideoRenderTarget,
-  STYLED_VIDEO_COMPANION_ORIGIN,
-} from '../settings/styledVideoRenderTarget';
 
-type Scene = { title: string; caption: string; visualDirection: string; narration: string; soundCue?: string; language?: string; illustration: string; seconds: number };
+type Scene = { kind?: string; title: string; caption: string; visualDirection: string; narration: string; assets?: Array<{ type: string; label?: string; text?: string; role?: string }>; data?: Record<string, unknown>; soundCue?: string; language?: string; illustration: string; seconds: number };
 type StyledScene = Scene & { styleId: string; sourceGroup?: string };
 
-function selectedStyle(styleId: string) {
-  return VIDEO_STYLES.find((style) => style.id === styleId) as (typeof VIDEO_STYLES)[number] & { sourceGroup?: string; sourceDetails?: unknown } | undefined;
+type CatalogStyle = (typeof VIDEO_STYLES)[number] & { sourceGroup?: string; sourceDetails?: unknown };
+
+function styleSlug(value: string): string {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function selectedStyle(styleId: string, sourceGroup?: string): CatalogStyle | undefined {
+  const requested = styleId.trim();
+  const exact = VIDEO_STYLES.find((style) => style.id === requested) as CatalogStyle | undefined;
+  if (exact) return exact;
+  const slug = styleSlug(requested);
+  if (!slug) return undefined;
+  const candidates = VIDEO_STYLES.filter((style) => {
+    const catalog = style as CatalogStyle;
+    if (sourceGroup && String(catalog.sourceGroup ?? '') !== sourceGroup) return false;
+    const sourceSlug = catalog.sourceDetails && typeof catalog.sourceDetails === 'object'
+      ? styleSlug(String((catalog.sourceDetails as Record<string, unknown>).slug ?? ''))
+      : '';
+    return styleSlug(catalog.name) === slug
+      || sourceSlug === slug
+      || catalog.id.endsWith('-' + slug);
+  }) as CatalogStyle[];
+  return candidates.length === 1 ? candidates[0] : undefined;
 }
 
 /** Validate an LLM-authored scene plan without touching the user's timeline. */
 export async function createStyledVideoScenes(args: Record<string, unknown>, _ctx: AgentContext): Promise<unknown> {
-  const styleId = String(args.styleId ?? '');
-  const style = selectedStyle(styleId);
+  const requestedStyleId = String(args.styleId ?? '');
+  const requestedSourceGroup = args.sourceGroup == null ? undefined : String(args.sourceGroup);
+  const style = selectedStyle(requestedStyleId, requestedSourceGroup);
   if (!style) return { error: 'Choose a valid styleId from the selected style.' };
+  const styleId = style.id;
   const sourceGroup = style.sourceGroup;
-  if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? '99style')) return { error: 'The selected source group does not match this style. Recreate the scene plan from the selected style.' };
+  if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? 'lemo-opuscar')) return { error: 'The selected source group does not match this style. Recreate the scene plan from the selected style.' };
   if (!Array.isArray(args.scenes) || args.scenes.length < 1 || args.scenes.length > 12) return { error: 'Provide 1 to 12 scenes.' };
   const durationSeconds = Number(args.durationSeconds);
   if (!Number.isInteger(durationSeconds) || durationSeconds < 1 || durationSeconds > 180) return { error: 'Provide the exact requested video duration in whole seconds (1 to 180).' };
@@ -28,6 +47,7 @@ export async function createStyledVideoScenes(args: Record<string, unknown>, _ct
   for (const value of args.scenes) {
     if (!value || typeof value !== 'object') return { error: 'Invalid scene.' };
     const scene = value as Record<string, unknown>;
+    const kind = String(scene.kind ?? 'custom');
     const title = String(scene.title ?? '').trim();
     const caption = String(scene.caption ?? '').trim();
     const illustration = String(scene.illustration ?? '');
@@ -41,18 +61,39 @@ export async function createStyledVideoScenes(args: Record<string, unknown>, _ct
       || !Number.isFinite(seconds) || seconds < 1 || seconds > 15) {
       return { error: 'Each scene needs a short title, caption, valid illustration and 1 to 15 seconds.' };
     }
-scenes.push({ title, caption, visualDirection, narration, ...(soundCue ? { soundCue } : {}), language, illustration, seconds, styleId, sourceGroup });
+scenes.push({ kind, title, caption, visualDirection, narration,
+      assets: Array.isArray(scene.assets) ? scene.assets as Scene['assets'] : [],
+      data: scene.data && typeof scene.data === 'object' && !Array.isArray(scene.data) ? scene.data as Record<string, unknown> : {},
+      ...(soundCue ? { soundCue } : {}), language, illustration, seconds, styleId, sourceGroup });
   }
   const sceneDuration = scenes.reduce((sum, scene) => sum + scene.seconds, 0);
   if (sceneDuration !== durationSeconds) return { error: 'Scene durations total ' + sceneDuration + 's; the requested duration is ' + durationSeconds + 's. Adjust the scenes and retry.' };
   return {
     ok: true,
     styleId,
-    sourceGroup: sourceGroup ?? '99style',
+    sourceGroup: sourceGroup ?? 'lemo-opuscar',
     sourceStyleId: style.sourceDetails && typeof style.sourceDetails === 'object' ? String((style.sourceDetails as Record<string, unknown>).id ?? styleId) : styleId,
     scenes,
     durationSeconds,
-    next: 'Call submit_styled_video_render with this exact styleId, sourceGroup, and scenes array.',
+    ...(sourceGroup === 'stickman-director' && /^stickman-director-a(?:10|[1-9])$/.test(styleId) ? {
+      modelHandoff: {
+        styleId,
+        sourceCommit: '3503241e51c3eeb2566a22f6adb92796934ca7d8',
+        status: 'storyboard-ready',
+        aspect: args.aspect === '9:16' ? '9:16' : '16:9',
+        shots: scenes.map((scene, index) => ({
+          shot: index + 1,
+          seconds: scene.seconds,
+          scene: scene.visualDirection,
+          narration: scene.narration,
+          caption: scene.caption,
+        })),
+        next: 'Load the selected A style reference, expand each shot into a standalone prompt with its required visual anchors and reference roles, then use submit_video only with the chosen configured model and authorized production. Track each job and assemble the reviewed clips.',
+      },
+    } : {}),
+    next: sourceGroup === 'stickman-director'
+      ? 'Load the doorless-stickman-director skill and use the exact selected upstream workflow at the pinned commit. Run customer-authored code only in the E2B run_code sandbox. For B1-B10, preserve the style-native project and QA route, return MP4 through mediaOutputs and an editable project ZIP through artifactOutputs, then import the MP4 to the active project timeline. Never use a showcase video as a background or fall back to a generic SVG. Respect B4/B8 image-source requirements and user approval gates. A1-A10 are external Model Engine styles and require an explicit model choice and configured provider.'
+      : 'Call submit_styled_video_render with this exact styleId, sourceGroup, and scenes array.',
   };
 }
 
@@ -60,21 +101,26 @@ scenes.push({ title, caption, visualDirection, narration, ...(soundCue ? { sound
 /** Render the supplied scene plan locally and save the verified MP4 as a media asset. */
 export async function renderStyledVideo(args: Record<string, unknown>, ctx: AgentContext): Promise<unknown> {
   const projectId = ctx.getProjectId?.();
-  const styleId = String(args.styleId ?? '');
-  const style = selectedStyle(styleId);
+  const requestedStyleId = String(args.styleId ?? '');
+  const requestedSourceGroup = args.sourceGroup == null ? undefined : String(args.sourceGroup);
+  const style = selectedStyle(requestedStyleId, requestedSourceGroup);
   if (!style) return { error: 'The selected style is invalid. Select a style again.' };
+  const styleId = style.id;
   const sourceGroup = style.sourceGroup;
-  if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? '99style')) return { error: 'The selected source group does not match this style. Recreate the scene plan before rendering.' };
+  if (args.sourceGroup != null && String(args.sourceGroup) !== String(sourceGroup ?? 'lemo-opuscar')) return { error: 'The selected source group does not match this style. Recreate the scene plan before rendering.' };
   if (!Array.isArray(args.scenes) || args.scenes.length < 1 || args.scenes.length > 12) return { error: 'The scene plan is missing or invalid. Create the styled scenes first.' };
   const durationSeconds = Number(args.durationSeconds);
   if (!Number.isInteger(durationSeconds) || durationSeconds < 1 || durationSeconds > 180) return { error: 'The exact requested duration is missing or invalid.' };
   const scenes: StyledScene[] = args.scenes.map((value) => {
     const scene = value && typeof value === 'object' ? value as Record<string, unknown> : {};
     return {
+      kind: String(scene.kind ?? 'custom'),
       title: String(scene.title ?? '').trim(),
       caption: String(scene.caption ?? '').trim(),
       visualDirection: String(scene.visualDirection ?? '').trim(),
       narration: String(scene.narration ?? '').trim(),
+      assets: Array.isArray(scene.assets) ? scene.assets as Scene['assets'] : [],
+      data: scene.data && typeof scene.data === 'object' && !Array.isArray(scene.data) ? scene.data as Record<string, unknown> : {},
       language: String(scene.language ?? 'vi'),
       ...(String(scene.soundCue ?? '').trim() ? { soundCue: String(scene.soundCue).trim() } : {}),
       illustration: String(scene.illustration ?? ''),
@@ -91,58 +137,71 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
   if (plannedDuration !== durationSeconds) return { error: 'Scene durations total ' + plannedDuration + 's, but the requested video is ' + durationSeconds + 's.' };
   const startedAt = Date.now();
   try {
-    const renderTarget = loadStyledVideoRenderTarget();
-    const usingCompanion = renderTarget === 'customer-companion';
-    ctx.onToolProgress?.(usingCompanion
-      ? 'Rendering this style on the customer machine CPU…'
-      : 'Rendering this style on the VPS CPU…');
+    ctx.onToolProgress?.('Rendering this style on the VPS CPU…');
     // Bound the renderer request and response body so a broken local renderer
     // settles the Agent tool instead of leaving its run pending indefinitely.
-    const renderTimeoutMs = Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
+    const renderTimeoutMs = sourceGroup === 'doorless-explainer'
+      ? (() => {
+        // Explainer's WebGL fallback renders the upstream film timeline, not only
+        // the customer's trimmed duration. Measure in frames: the VPS SwiftShader
+        // benchmark is ~0.37 captured frames/sec across a full 24-second style.
+        const upstreamDurationSeconds = Math.max(24, durationSeconds);
+        const renderFps = 15;
+        const expectedFrames = upstreamDurationSeconds * renderFps;
+        const measuredFramesPerSecond = 0.37;
+        const safetyFactor = 2;
+        return Math.ceil((expectedFrames / measuredFramesPerSecond) * safetyFactor * 1000);
+      })()
+      : sourceGroup === 'stickman-director'
+        ? Math.min(55 * 60_000, Math.max(120_000, durationSeconds * 20_000))
+        : Math.min(8 * 60_000, Math.max(120_000, durationSeconds * 4_000));
     const renderController = new AbortController();
     const renderTimer = setTimeout(() => renderController.abort(
       new DOMException('Local renderer timed out', 'TimeoutError'),
     ), renderTimeoutMs);
-    let response: Response;
-    let result: { ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number; width?: number; height?: number; error?: string };
-    try {
-      const renderOrigin = usingCompanion ? STYLED_VIDEO_COMPANION_ORIGIN : '';
-      response = await fetch(renderOrigin + '/generate/video-local', {
+    let response: Response | null = null;
+    let result: { revisionId?: string; ok?: boolean; url?: string; renderer?: string; durationSeconds?: number; sizeBytes?: number | null; width?: number; height?: number; sourceProjectUrl?: string; error?: string };
+    const upstreamVideoUrl = typeof args.renderedVideoUrl === 'string' ? args.renderedVideoUrl.trim() : '';
+    const upstreamHandoff = sourceGroup === 'stickman-director' && upstreamVideoUrl.length > 0;
+    if (upstreamHandoff && (typeof args.sourceProjectUrl !== 'string'
+      || !/^\/media\/uploads\/agent-project-[a-f0-9-]+\.zip$/.test(args.sourceProjectUrl))) {
+      clearTimeout(renderTimer);
+      return { error: 'A verified upstream project ZIP URL is required to preserve editable Stickman source.' };
+    }
+    if (upstreamVideoUrl && (!upstreamHandoff || !/^\/media\/uploads\/agent-render-[a-f0-9-]+\.mp4$/.test(upstreamVideoUrl))) {
+      clearTimeout(renderTimer);
+      return { error: 'The upstream MP4 URL must be a server-verified Stickman mediaOutputs URL.' };
+    }
+    if (upstreamHandoff) {
+      const probeResponse = await fetch('/api/probe-media', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ styleId, sourceGroup: sourceGroup ?? '99style', scenes }),
+        body: JSON.stringify({ source: upstreamVideoUrl }),
+        signal: renderController.signal,
+      });
+      const probeBody = await probeResponse.json() as { probe?: unknown; error?: string };
+      if (!probeResponse.ok || !probeBody.probe) {
+        return { error: probeBody.error ?? 'Could not probe the upstream MP4.' };
+      }
+      const { parseProbe } = await import('../../../shared/media-probe');
+      const probe = parseProbe(probeBody.probe);
+      if (!probe.hasVideoTrack || !probe.durationSeconds || !probe.width || !probe.height) {
+        return { error: 'The upstream MP4 has no valid video metadata.' };
+      }
+      result = { ok: true, url: upstreamVideoUrl, renderer: String(args.renderedVideoRenderer ?? 'StickmanVideoDirector upstream Code Engine'), durationSeconds: probe.durationSeconds, sizeBytes: null, width: probe.width, height: probe.height };
+    } else try {
+      response = await fetch('/generate/video-local', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ parentRevisionId: args.parentRevisionId, styleId, sourceGroup: sourceGroup ?? 'lemo-opuscar', scenes, aspect: args.aspect ?? (args.parentRevisionId ? undefined : '16:9'), sourceHtml: typeof args.sourceHtml === 'string' ? args.sourceHtml : undefined, sourceProjectJson: typeof args.sourceProjectJson === 'string' ? args.sourceProjectJson : undefined, renderMode: typeof args.sourceProjectJson === 'string' ? 'author' : String(args.renderMode ?? 'content') }),
         signal: renderController.signal,
       });
       result = await response.json() as typeof result;
-      if (usingCompanion && response.ok && result.ok && result.url?.startsWith('/media/uploads/')) {
-        const localFile = await fetch(STYLED_VIDEO_COMPANION_ORIGIN + result.url, {
-          cache: 'no-store',
-          signal: renderController.signal,
-        });
-        if (!localFile.ok) throw new Error('Companion returned a video that could not be downloaded.');
-        const blob = await localFile.blob();
-        if (!blob.size || !blob.type.includes('video/mp4')) throw new Error('Companion returned an invalid MP4.');
-        const upload = await fetch('/upload?name=' + encodeURIComponent('styled-companion-' + Date.now() + '.mp4'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'video/mp4' },
-          body: blob,
-          signal: renderController.signal,
-        });
-        const uploaded = await upload.json().catch(() => null) as { path?: string; error?: string } | null;
-        if (!upload.ok || !uploaded?.path?.startsWith('/media/uploads/')) {
-          throw new Error(uploaded?.error ?? 'Could not transfer the Companion MP4 to Results.');
-        }
-        result = {
-          ...result,
-          url: uploaded.path,
-          sizeBytes: blob.size,
-          renderer: (result.renderer ?? 'OpenChatCut local renderer') + ' · customer Companion',
-        };
-      }
     } finally {
       clearTimeout(renderTimer);
     }
-    if (!response.ok || !result.ok || !result.url?.startsWith('/media/uploads/') || !result.durationSeconds) {
+    clearTimeout(renderTimer);
+    if ((!upstreamHandoff && !response?.ok) || !result.ok || !result.url?.startsWith('/media/uploads/') || !result.durationSeconds) {
       return { error: result.error ?? 'Local video rendering failed.' };
     }
     if (Math.abs(result.durationSeconds - durationSeconds) > 0.25) {
@@ -174,11 +233,11 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       try {
         appendCreationLog(projectId, { jobId: crypto.randomUUID(), projectId, label: styleName + '.mp4', targetPath: result.url,
           phase: 'completed', startedAt, finishedAt, elapsedMs: finishedAt-startedAt,
-          detail: (sourceGroup ?? '99style') + ' · ' + styleId + ' · 16:9 · ' + result.durationSeconds + 's', renderEngine: 'local-code',
-          engineLabel: renderer + ' · ' + (sourceGroup ?? '99style') + ' style rules', outputSize: result.sizeBytes ?? null,
+          detail: (sourceGroup ?? 'lemo-opuscar') + ' · ' + styleId + ((result.height ?? 0) > (result.width ?? 0) ? ' · 9:16 · ' : ' · 16:9 · ') + result.durationSeconds + 's', renderEngine: upstreamHandoff ? 'upstream-code' : 'local-code',
+          engineLabel: renderer + ' · ' + (sourceGroup ?? 'lemo-opuscar') + ' style rules', outputSize: result.sizeBytes ?? null,
           processedFrames: Math.round(result.durationSeconds * 30), totalFrames: Math.round(result.durationSeconds * 30),
           progressDetail: null, qaStatus: 'MP4 signature verified', error: null, costUsd: 0,
-          costNote: usingCompanion ? 'Render trên máy khách bằng Bao Studio Companion — không phát sinh phí API video' : 'Render trên VPS — không phát sinh phí API video' });
+          costNote: 'Render trên VPS — không phát sinh phí API video' });
       } catch { /* A local history write must not hide a verified server result. */ }
     }
     let project: Awaited<ReturnType<typeof createStyledVideoProject>> | null = null;
@@ -187,27 +246,42 @@ export async function renderStyledVideo(args: Record<string, unknown>, ctx: Agen
       project = await createStyledVideoProject({
         styleId,
         styleName,
-        sourceGroup: sourceGroup ?? '99style',
+        sourceGroup: sourceGroup ?? 'lemo-opuscar',
+        revisionId: result.revisionId,
         videoUrl: result.url,
         durationSeconds,
         width: Number.isInteger(result.width) && (result.width ?? 0) > 0 ? result.width! : 1280,
         height: Number.isInteger(result.height) && (result.height ?? 0) > 0 ? result.height! : 720,
         scenes,
+        ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string'
+          ? { sourceProjectUrl: args.sourceProjectUrl }
+          : result.sourceProjectUrl ? { sourceProjectUrl: result.sourceProjectUrl } : {}),
+        ...(sourceGroup === 'stickman-director' ? { renderer } : {}),
       });
     } catch (error) {
       projectError = error instanceof Error ? error.message : String(error);
     }
-    return { ok: true, status: 'completed', styleId, styleName, sourceGroup: sourceGroup ?? '99style', renderer,
-      downloadUrl: result.url, durationSeconds: result.durationSeconds,
+    let addedToMedia = false;
+    let mediaError: string | undefined;
+    if (project && projectId && ctx.getProjectId?.() === projectId && ctx.commands?.addAsset) {
+      try {
+        ctx.commands.addAsset({ ...project.asset, id: crypto.randomUUID() });
+        addedToMedia = true;
+      } catch (error) {
+        mediaError = error instanceof Error ? error.message : String(error);
+      }
+    }
+    return { ok: true, status: 'completed', addedToMedia, mediaError, styleId, styleName, sourceGroup: sourceGroup ?? 'lemo-opuscar', renderer,
+      revisionId: result.revisionId, downloadUrl: result.url, durationSeconds: result.durationSeconds,
       sizeBytes: result.sizeBytes ?? null,
       ...(project ? { projectId: project.projectId, projectName: project.projectName, editorUrl: project.editorUrl, sceneClipCount: project.clipCount } : {}),
       ...(projectError ? { projectError } : {}),
+      ...(upstreamHandoff && typeof args.sourceProjectUrl === 'string'
+        ? { sourceProjectUrl: args.sourceProjectUrl }
+        : result.sourceProjectUrl ? { sourceProjectUrl: result.sourceProjectUrl } : {}),
       note: project
-        ? 'Verified MP4 ' + (usingCompanion ? 'rendered on the customer machine and uploaded to Results' : 'saved')
-          + '. A new editable project contains ' + project.clipCount + ' timeline clips; narration and captions are baked into the MP4. The original project was left unchanged.'
-        : (usingCompanion
-          ? 'Verified MP4 rendered on the customer machine and uploaded to Results, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error')
-          : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error')) };
+        ? `Verified MP4 saved. A new editable project contains ${project.clipCount} timeline clips, one per scene; narration and captions are baked into the MP4. The original timeline was left unchanged.`
+        : 'Verified MP4 saved, but the separate editable project could not be verified: ' + (projectError ?? 'unknown project error') };
 
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
