@@ -2,18 +2,25 @@ import type { AgentToolSchema } from '../../tool-schema';
 
 export const MG_CODE_TOOL_SCHEMAS: AgentToolSchema[] = [
   {
+    name: 'read_video_revision',
+    description: 'Reopen a saved B10 revision by ID before editing. Returns editable scenes, source, timeline and video URL.',
+    input_schema: { type: 'object', properties: { revisionId: { type: 'string' } },
+      required: ['revisionId'], additionalProperties: false },
+  },
+  {
     name: 'submit_styled_video_render',
-    description: 'Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. The existing project remains unchanged; narration and captions are baked into the rendered MP4. No GPU or paid video provider is used.',
+    description: 'Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. Add the media to the current project without changing its timeline. Narration and captions are baked into the MP4. No GPU or paid video provider is used.',
     input_schema: {
       type: 'object',
       properties: {
+        parentRevisionId: { type: 'string', description: 'For B10 edits use the revisionId from read_video_revision. Send all scenes. Omit sourceProjectJson to reuse its program.' },
         styleId: { type: 'string', description: 'The exact selected style ID.' },
         renderMode: { type: 'string', enum: ['content','author','source'], description: 'content creates new customer scenes (default); source runs the pinned upstream swatch for parity diagnostics.' },
         sourceGroup: { type: 'string', description: 'The source style group returned by create_styled_video_scenes; pass it unchanged.' },
         durationSeconds: { type: 'number', minimum: 1, maximum: 180, description: 'Exact target duration. The scene durations must sum to this value.' },
         aspect: { type: 'string', enum: ['16:9','9:16'], description: 'Output aspect ratio. Explainer renders this aspect through the selected upstream style.' },
         sourceHtml: { type: 'string', maxLength: 400000, description: 'Complete customer-authored upstream Explainer HTML. The renderer still runs upstream build-film and readcheck.' },
-        sourceProjectJson: { type: 'string', maxLength: 400000, description: 'Stickman native project JSON. B4/B8 use style, nativeProject, files (relative filename to uploaded media URL), mode preview/render with actual artwork and required approvals. B6 uses style B6 with native Studio 62 tracks and shots (start, beat, set, camera, objects). B5 uses style B5, contiguous shots with start/end, caption and events [{type: figure/phone/cup/book/eyes/dog/arrow/box/label,keys:[[localSeconds,x,y,scale,rotation?,opacity?]]}]. B10 uses style B10 and contiguous shots with start/end, pose (idle/point/think/reach/open/sad/walk), fromPose (optional), setting (room/street/study), palette (warm/cool/day), facing (-1/1), actorX (0..1), caption. B1-B3 use upstream shots and layers with optional embeddedAssets. B7 uses style B7 and at least four contiguous shots with start, end, pose (idle/reach/shield/brace/map/sad/point), look (-1 or 1), palette (night/warm/day), prop (calendar/phone/book/door), accessory (cap/satchel), optional hip, propPosition and caption. For B9 use style B9 and contiguous shots with start, end, caption and paths, each with points in board coordinates. Author new shots for the user story.' },
+        sourceProjectJson: { type: 'string', maxLength: 400000, description: 'Stickman native project JSON. B4/B8 use style, nativeProject, files (relative filename to uploaded media URL), mode preview/render with actual artwork and required approvals. B6 uses style B6 with native Studio 62 tracks and shots (start, beat, set, camera, objects). B5 uses style B5, contiguous shots with start/end, caption and events [{type: figure/phone/cup/book/eyes/dog/arrow/box/label,keys:[[localSeconds,x,y,scale,rotation?,opacity?]]}]. B10 accepts style B10 with program (JS function body returning one visual override per scene with pose, no timing or captions) or contiguous shots with start/end, pose (idle/point/think/reach/open/sad/walk), fromPose (optional), setting (room/street/study), palette (warm/cool/day), facing (-1/1), actorX (0..1), caption. B1-B3 use upstream shots and layers with optional embeddedAssets. B7 uses style B7 and at least four contiguous shots with start, end, pose (idle/reach/shield/brace/map/sad/point), look (-1 or 1), palette (night/warm/day), prop (calendar/phone/book/door), accessory (cap/satchel), optional hip, propPosition and caption. For B9 use style B9 and contiguous shots with start, end, caption and paths, each with points in board coordinates. Author new shots for the user story.' },
         renderedVideoUrl: { type: 'string', description: 'Already-rendered, server-verified MP4 URL returned by run_code mediaOutputs. Stickman-only handoff: pass this to register the upstream-rendered film and create the editable Bao project/timeline without rendering a generic adapter.' },
         renderedVideoRenderer: { type: 'string', maxLength: 160, description: 'Exact upstream renderer label reported by run_code for this selected style.' },
         renderedVideoWidth: { type: 'integer', minimum: 1, maximum: 7680 },

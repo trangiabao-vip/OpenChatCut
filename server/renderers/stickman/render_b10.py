@@ -53,9 +53,9 @@ def background(s):
 
 def actor(im,p,s):
  d=ImageDraw.Draw(im)
- scale=h*.40/221
+ scale=h*S*.40/221
  facing=s.get('facing',1)
- x=w*float(s.get('actorX',.35));floor=h*.77
+ x=w*S*float(s.get('actorX',.35));floor=h*S*.77
  def point(q):return (x+q[0]*scale*facing,floor+q[1]*scale)
  hip=point(p['hip']); head=point(p['head'])
  d.ellipse((hip[0]-scale*45,floor-scale*3,hip[0]+scale*45,floor+scale*5),fill='#222b37')
@@ -82,13 +82,17 @@ try:
   i=p['shot'];s=spec['shots'][i]
   if i not in cache:cache[i]=background(s)
   im=cache[i].copy()
-  # Draw at double resolution for rounded silhouettes and downsample.
-  hi=im.resize((w*S,h*S),Image.Resampling.BICUBIC)
-  # Actor geometry is expressed in output pixels.
-  layer=Image.new('RGBA',(w,h),(0,0,0,0));actor(layer,p,s)
-  layer=layer.resize((w*S,h*S),Image.Resampling.LANCZOS)
-  hi.paste(layer,(0,0),layer)
-  im=hi.resize((w,h),Image.Resampling.LANCZOS).convert('RGB')
+  # Supersample the actual strokes, then filter only the occupied rectangle.
+  layer=Image.new('RGBA',(w*S,h*S),(0,0,0,0))
+  actor(layer,p,s)
+  bounds=layer.getbbox()
+  if not bounds: raise ValueError('Actor outside the frame')
+  x0,y0,x1,y1=bounds
+  left,top=max(0,x0//S-4),max(0,y0//S-4)
+  right,bottom=min(w,x1//S+5),min(h,y1//S+5)
+  patch=layer.crop((left*S,top*S,right*S,bottom*S))
+  patch=patch.resize((right-left,bottom-top),Image.Resampling.LANCZOS)
+  im.paste(patch,(left,top),patch)
   if s.get('caption'):
    text=s['caption']
    draw_caption(im,p['phase'],0,1,[[(text,'base')]])

@@ -2,6 +2,25 @@
 
 Updated: 2026-12-30
 
+## Active work — OpenChatCut draft PR #8
+
+Read [VIDEO_CODING_AGENT.md](../VIDEO_CODING_AGENT.md) first. Worktree
+/root/workspace/.worktrees/bao-video-coding-agent, branch codex/video-coding-agent.
+See VIDEO_CODING_AGENT.md for the current progress matrix and verified scope.
+QuickJS now runs in a bounded child. The tenant-owned revision API and chat
+tools were tested together over loopback. Both edited projects and both MP4s
+persisted. The test uses synthetic tenant contexts and a media command spy.
+Run node --import tsx on server/plugins/video-revisions.verify.ts,
+server/plugins/b10-program.verify.ts, server/plugins/b10-quality.verify.ts
+(with OPENCHATCUT_FFMPEG=/usr/bin/ffmpeg) and server/plugins/stickman-b10-scenes.verify.ts.
+Latest HTTP evidence is in /tmp/bao-revision-s035Bp on the VPS. Live screenshot
+/opt/hermes-playwright/bao8-revision-check.png shows no current media.
+
+Next provide a separate tenant-authenticated editor backend preview and matching
+shell archive. No backend preview exists on PR #8. The shell Worker proxy points
+at production. Do not point new test code at live data. Verify actual chat,
+My Media playback, reopening, voice, two versions, and the remaining matrix below.
+
 ## Current objective
 
 Make Bao Studio's Edit tab accept customer content, build a new scene with the selected video style, render an MP4, and show the result in My Media. Every completion claim must be checked on the public UI with the shared Playwright CLI runner on baobao-vps.

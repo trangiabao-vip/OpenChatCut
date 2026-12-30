@@ -1,3 +1,4 @@
+import { checkB10 } from './b10-quality.ts';
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { access, cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
@@ -108,9 +109,19 @@ async function burnSceneCaptions(input: string, scenes: Scene[], duration: numbe
 async function addSceneNarration(input: string, scenes: Scene[], duration: number, work: string, prefix: string) {
   const voices: Record<string, string> = { vi:'vi-vn-x-south', en:'en-us', zh:'zh', ja:'ja', ko:'ko', es:'es', fr:'fr', de:'de' };
   const args = ['-nostdin','-v','error','-y','-i',input];
+  const tempos: number[] = [];
   for (const [index, scene] of scenes.entries()) {
     const voice = join(work, `${prefix}-narration-${index}.wav`);
     await run('/usr/bin/espeak-ng',['-v',voices[scene.language ?? 'vi'] ?? voices.vi!,'-s','185','-a','150','-w',voice,scene.narration],work);
+    if (prefix === 'stickman-b10') {
+      const length = await new Promise<number>((ok, fail) => execFile(ffprobeBin(),
+        ['-v','error','-show_entries','format=duration','-of','csv=p=0',voice],
+        {timeout:10000},(error,out)=>error ? fail(error) : ok(Number(out))));
+      const tempo = Math.max(1, length / (scene.seconds - .04));
+      if (!Number.isFinite(tempo) || tempo > 1.6)
+        throw new Error('Shorten narration or extend B10 scene ' + (index+1));
+      tempos.push(tempo);
+    }
     args.push('-i',voice);
   }
   const hasSourceAudio = await new Promise<boolean>((resolvePromise) => execFile(ffprobeBin(),
@@ -120,7 +131,8 @@ async function addSceneNarration(input: string, scenes: Scene[], duration: numbe
   const filters: string[] = [];
   for (const [index, scene] of scenes.entries()) {
     const delay = Math.round(start * 1000);
-    filters.push(`[${index + 1}:a]adelay=${delay}|${delay},apad=whole_dur=${duration}[voice${index}]`);
+    const fit = tempos[index] ? `atempo=${tempos[index]},atrim=duration=${scene.seconds},` : '';
+    filters.push(`[${index + 1}:a]${fit}adelay=${delay}|${delay},apad=whole_dur=${duration}[voice${index}]`);
     start += scene.seconds;
   }
   const voiceInputs = scenes.map((_, index) => `[voice${index}]`).join('');
@@ -500,6 +512,11 @@ async function renderStickmanStoryEngine(style: CatalogStyle, scenes: Scene[], d
     const raw = join(work, 'story.mp4');
     await run('python3', [join(ROOT, 'server/renderers/stickman/render_b10.py'), spec, raw, ffmpegBin()], work);
     const narrated = await addSceneNarration(raw, scenes, duration, work, 'stickman-b10');
+    const info = await probe(narrated);
+    if (Math.abs(info.durationSeconds-duration) > .1 ||
+        (aspect === '9:16' ? info.height * 9 !== info.width * 16 : info.width * 9 !== info.height * 16))
+      throw new Error('B10 output duration or aspect mismatch');
+    await checkB10(narrated, scenes);
     const rendered = await publish(narrated, 'stickman-b10');
     const sourceProjectUrl = await archiveStickmanSource(work, style.id, 'B10', aspect, duration, sourceProject, scenes);
     return { ...rendered, sourceProjectUrl, sourceRenderer: 'StickmanVideoDirector/B10/SceneStorytelling',
@@ -910,6 +927,12 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
     }
     if (codeId === 'B10') {
       const story = sourceProjectJson ? JSON.parse(sourceProjectJson) : storyFromScenes(scenes);
+      if (story?.program !== undefined) {
+        if (story.style !== "B10") throw new Error("Expected a B10 program");
+        const { compileB10 } = await import("./b10-program.ts");
+        const project = await compileB10(story.program, scenes, storyFromScenes(scenes));
+        return renderStickmanStoryEngine(style, scenes, duration, aspect, project);
+      }
       return renderStickmanStoryEngine(style, scenes, duration, aspect, story);
     }
     if (codeId === 'B9') {

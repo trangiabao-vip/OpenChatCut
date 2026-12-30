@@ -17,6 +17,12 @@ export async function execMgCodeTool(
   args: Args,
   ctx: AgentContext,
 ): Promise<unknown> {
+  if (name === 'read_video_revision') {
+    const response = await fetch('/generate/video-local?revisionId=' + encodeURIComponent(String(args.revisionId ?? '')),
+      {cache:'no-store', signal: AbortSignal.timeout(15000)});
+    if (!response.ok) return { error: 'Revision unavailable', status: response.status };
+    return (await response.json()).revision;
+  }
   if (name === 'submit_styled_video_render') return (await import('./styled-video-scenes')).renderStyledVideo(args, ctx);
   if (name === 'create_styled_video_scenes') return (await import('./styled-video-scenes')).createStyledVideoScenes(args, ctx);
   if (name !== 'create_motion_graphic_from_code') return { error: `unknown tool ${name}` };

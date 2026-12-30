@@ -4433,7 +4433,7 @@
     },
     {
       "name": "read_project",
-      "description": "Read the project currently targeted by this agent session, including draft state visible to the current tool context. Default = full overview. Narrow with view:\"timeline\"|\"assets\", timelineId, track, fromFrame/toFrame, itemId, or assetId; projectId cannot retarget this call. Unknown timeline/track references return an error. itemId/assetId are filters, so unmatched prefixes return empty item/asset arrays rather than an error. Pass code:true with assetId to include MG source code. Read at session start or after out-of-band changes; between your own edits, apply mutation deltas unless a note requests a reread. Generated Stickman assets include stickmanSource with the source ZIP URL, style, renderer, and storyboard. For text, voice, or character changes, load the Stickman skill, reopen the ZIP with run_code, edit the native source, and render a new candidate. Timeline items include canonical media linkage (sourceAssetId, resolvedSourceAssetId, linkStatus), exact source window (srcInFrame, sourceStartFrame, sourceDurationInFrames, sourceEndFrameExclusive), and editable state (keyframes, transform, filters, volume, fadeInFrames, fadeOutFrames). timeline.selectedId / selectedIds / selected is the inspector selection. If the user says \"the selected clip\" or \"this clip\", use that id — do not pick an adjacent track. Video aliases are bottom-up: V1 is the bottom video track, not the top lane.",
+      "description": "Read the project currently targeted by this agent session, including draft state visible to the current tool context. Default = full overview. Narrow with view:\"timeline\"|\"assets\", timelineId, track, fromFrame/toFrame, itemId, or assetId; projectId cannot retarget this call. Unknown timeline/track references return an error. itemId/assetId are filters, so unmatched prefixes return empty item/asset arrays rather than an error. Pass code:true with assetId to include MG source code. Read at session start or after out-of-band changes; between your own edits, apply mutation deltas unless a note requests a reread. Generated Stickman assets include stickmanSource with the source ZIP URL, style, renderer, and storyboard. If revisionId exists use read_video_revision and submit the edited scenes with parentRevisionId. Otherwise for text, voice, or character changes, load the Stickman skill, reopen the ZIP with run_code, edit the native source, and render a new candidate. Timeline items include canonical media linkage (sourceAssetId, resolvedSourceAssetId, linkStatus), exact source window (srcInFrame, sourceStartFrame, sourceDurationInFrames, sourceEndFrameExclusive), and editable state (keyframes, transform, filters, volume, fadeInFrames, fadeOutFrames). timeline.selectedId / selectedIds / selected is the inspector selection. If the user says \"the selected clip\" or \"this clip\", use that id — do not pick an adjacent track. Video aliases are bottom-up: V1 is the bottom video track, not the top lane.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4482,11 +4482,31 @@
       }
     },
     {
-      "name": "submit_styled_video_render",
-      "description": "Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. The existing project remains unchanged; narration and captions are baked into the rendered MP4. No GPU or paid video provider is used.",
+      "name": "read_video_revision",
+      "description": "Reopen a saved B10 revision by ID before editing. Returns editable scenes, source, timeline and video URL.",
       "input_schema": {
         "type": "object",
         "properties": {
+          "revisionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "revisionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "submit_styled_video_render",
+      "description": "Render the supplied selected-style scene plan to a local MP4, save it in My Media and Results, and create a separate editable project with one timeline clip per scene. Add the media to the current project without changing its timeline. Narration and captions are baked into the MP4. No GPU or paid video provider is used.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parentRevisionId": {
+            "type": "string",
+            "description": "For B10 edits use the revisionId from read_video_revision. Send all scenes. Omit sourceProjectJson to reuse its program."
+          },
           "styleId": {
             "type": "string",
             "description": "The exact selected style ID."
@@ -4526,7 +4546,7 @@
           "sourceProjectJson": {
             "type": "string",
             "maxLength": 400000,
-            "description": "Stickman native project JSON. B4/B8 use style, nativeProject, files (relative filename to uploaded media URL), mode preview/render with actual artwork and required approvals. B6 uses style B6 with native Studio 62 tracks and shots (start, beat, set, camera, objects). B5 uses style B5, contiguous shots with start/end, caption and events [{type: figure/phone/cup/book/eyes/dog/arrow/box/label,keys:[[localSeconds,x,y,scale,rotation?,opacity?]]}]. B10 uses style B10 and contiguous shots with start/end, pose (idle/point/think/reach/open/sad/walk), fromPose (optional), setting (room/street/study), palette (warm/cool/day), facing (-1/1), actorX (0..1), caption. B1-B3 use upstream shots and layers with optional embeddedAssets. B7 uses style B7 and at least four contiguous shots with start, end, pose (idle/reach/shield/brace/map/sad/point), look (-1 or 1), palette (night/warm/day), prop (calendar/phone/book/door), accessory (cap/satchel), optional hip, propPosition and caption. For B9 use style B9 and contiguous shots with start, end, caption and paths, each with points in board coordinates. Author new shots for the user story."
+            "description": "Stickman native project JSON. B4/B8 use style, nativeProject, files (relative filename to uploaded media URL), mode preview/render with actual artwork and required approvals. B6 uses style B6 with native Studio 62 tracks and shots (start, beat, set, camera, objects). B5 uses style B5, contiguous shots with start/end, caption and events [{type: figure/phone/cup/book/eyes/dog/arrow/box/label,keys:[[localSeconds,x,y,scale,rotation?,opacity?]]}]. B10 accepts style B10 with program (JS function body returning one visual override per scene with pose, no timing or captions) or contiguous shots with start/end, pose (idle/point/think/reach/open/sad/walk), fromPose (optional), setting (room/street/study), palette (warm/cool/day), facing (-1/1), actorX (0..1), caption. B1-B3 use upstream shots and layers with optional embeddedAssets. B7 uses style B7 and at least four contiguous shots with start, end, pose (idle/reach/shield/brace/map/sad/point), look (-1 or 1), palette (night/warm/day), prop (calendar/phone/book/door), accessory (cap/satchel), optional hip, propPosition and caption. For B9 use style B9 and contiguous shots with start, end, caption and paths, each with points in board coordinates. Author new shots for the user story."
           },
           "renderedVideoUrl": {
             "type": "string",
@@ -6363,7 +6383,7 @@
     },
     {
       "name": "read_project",
-      "description": "Read the project currently targeted by this agent session, including draft state visible to the current tool context. Default = full overview. Narrow with view:\"timeline\"|\"assets\", timelineId, track, fromFrame/toFrame, itemId, or assetId; projectId cannot retarget this call. Unknown timeline/track references return an error. itemId/assetId are filters, so unmatched prefixes return empty item/asset arrays rather than an error. Pass code:true with assetId to include MG source code. Read at session start or after out-of-band changes; between your own edits, apply mutation deltas unless a note requests a reread. Generated Stickman assets include stickmanSource with the source ZIP URL, style, renderer, and storyboard. For text, voice, or character changes, load the Stickman skill, reopen the ZIP with run_code, edit the native source, and render a new candidate. Timeline items include canonical media linkage (sourceAssetId, resolvedSourceAssetId, linkStatus), exact source window (srcInFrame, sourceStartFrame, sourceDurationInFrames, sourceEndFrameExclusive), and editable state (keyframes, transform, filters, volume, fadeInFrames, fadeOutFrames). timeline.selectedId / selectedIds / selected is the inspector selection. If the user says \"the selected clip\" or \"this clip\", use that id — do not pick an adjacent track. Video aliases are bottom-up: V1 is the bottom video track, not the top lane.",
+      "description": "Read the project currently targeted by this agent session, including draft state visible to the current tool context. Default = full overview. Narrow with view:\"timeline\"|\"assets\", timelineId, track, fromFrame/toFrame, itemId, or assetId; projectId cannot retarget this call. Unknown timeline/track references return an error. itemId/assetId are filters, so unmatched prefixes return empty item/asset arrays rather than an error. Pass code:true with assetId to include MG source code. Read at session start or after out-of-band changes; between your own edits, apply mutation deltas unless a note requests a reread. Generated Stickman assets include stickmanSource with the source ZIP URL, style, renderer, and storyboard. If revisionId exists use read_video_revision and submit the edited scenes with parentRevisionId. Otherwise for text, voice, or character changes, load the Stickman skill, reopen the ZIP with run_code, edit the native source, and render a new candidate. Timeline items include canonical media linkage (sourceAssetId, resolvedSourceAssetId, linkStatus), exact source window (srcInFrame, sourceStartFrame, sourceDurationInFrames, sourceEndFrameExclusive), and editable state (keyframes, transform, filters, volume, fadeInFrames, fadeOutFrames). timeline.selectedId / selectedIds / selected is the inspector selection. If the user says \"the selected clip\" or \"this clip\", use that id — do not pick an adjacent track. Video aliases are bottom-up: V1 is the bottom video track, not the top lane.",
       "input_schema": {
         "type": "object",
         "properties": {
