@@ -1,3 +1,4 @@
+import { installBaoMedia } from './baoMedia.mjs';
 import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import editorCss from './index.css?inline';
@@ -11,7 +12,7 @@ const API_ORIGIN = 'https://taovideoai-api.bao-trangia012.workers.dev';
 const API_BASE = API_ORIGIN + '/api/bao-edit';
 const API_PATHS = ['/api/', '/llm', '/e2b', '/generate', '/render', '/export', '/upload', '/media', '/assemblyai', '/agent-runs', '/jobs', '/skills'];
 let cssNode: HTMLStyleElement | null = null;
-let mediaObserver: MutationObserver | null = null;
+let mediaObserver: ReturnType<typeof installBaoMedia> | null = null;
 const mounted = new Map<HTMLElement, { root: Root; restoreFetch: () => void; previousEmbeddedMode?: boolean }>();
 
 function installApiBridge(token: string): () => void {
@@ -39,32 +40,6 @@ function installApiBridge(token: string): () => void {
   return () => { window.fetch = originalFetch; };
 }
 
-function installMediaBridge(): void {
-  if (mediaObserver) return;
-  const rewrite = (element: Element) => {
-    if (!(element instanceof HTMLMediaElement) && !(element instanceof HTMLImageElement) && !(element instanceof HTMLSourceElement)) return;
-    const value = element.getAttribute('src');
-    if (!value || !value.startsWith('/media/')) return;
-    const mediaOwner = element instanceof HTMLSourceElement ? element.parentElement : element;
-    if (mediaOwner instanceof HTMLMediaElement || mediaOwner instanceof HTMLImageElement) {
-      mediaOwner.crossOrigin = 'anonymous';
-    }
-    element.setAttribute('src', API_BASE + value);
-  };
-  mediaObserver = new MutationObserver((records) => {
-    for (const record of records) {
-      if (record.type === 'attributes' && record.target instanceof Element) rewrite(record.target);
-      for (const node of record.addedNodes) {
-        if (!(node instanceof Element)) continue;
-        rewrite(node);
-        node.querySelectorAll('img,video,audio,source').forEach(rewrite);
-      }
-    }
-  });
-  mediaObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
-  document.querySelectorAll('img,video,audio,source').forEach(rewrite);
-}
-
 function installCss(): void {
   if (cssNode) return;
   const style = document.createElement('style');
@@ -77,7 +52,7 @@ function installCss(): void {
 export async function mount(container: HTMLElement, token: string): Promise<() => void> {
   if (mounted.has(container)) return () => unmount(container);
   installCss();
-  installMediaBridge();
+  mediaObserver ??= installBaoMedia(API_BASE, token);
   const embedWindow = window as Window & { __OPENCHATCUT_EMBEDDED__?: boolean };
   const previousEmbeddedMode = embedWindow.__OPENCHATCUT_EMBEDDED__;
   embedWindow.__OPENCHATCUT_EMBEDDED__ = true;

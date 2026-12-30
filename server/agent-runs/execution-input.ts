@@ -1,5 +1,4 @@
 import {
-  defaultModelForProvider,
   normalizeLlmProvider,
   resolveModelRequestPolicy,
   requireLlmProvider,

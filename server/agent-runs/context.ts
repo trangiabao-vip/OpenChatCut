@@ -12,7 +12,6 @@ import type { AgentToolSchema } from '../../src/agent/tool-schema';
 import type { AgentCacheMode } from '../../src/agent/settings/agentSettings';
 import { serverProviderOptions } from './model';
 import { persistServerCheckpoint, type ServerRun } from './store';
-import { SERVER_TOOL_RESULT_TIMEOUT_MS } from './store-types';
 export const SERVER_RUN_AI_TIMEOUT = {
   stepMs: 90_000,
   firstChunkMs: 20_000,
