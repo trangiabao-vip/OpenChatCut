@@ -910,6 +910,12 @@ async function renderContentDrivenAdapter(style: CatalogStyle, sourceGroup: stri
     }
     if (codeId === 'B10') {
       const story = sourceProjectJson ? JSON.parse(sourceProjectJson) : storyFromScenes(scenes);
+      if (story?.program !== undefined) {
+        if (story.style !== "B10") throw new Error("Expected a B10 program");
+        const { compileB10 } = await import("./b10-program.ts");
+        const project = await compileB10(story.program, scenes, storyFromScenes(scenes));
+        return renderStickmanStoryEngine(style, scenes, duration, aspect, project);
+      }
       return renderStickmanStoryEngine(style, scenes, duration, aspect, story);
     }
     if (codeId === 'B9') {

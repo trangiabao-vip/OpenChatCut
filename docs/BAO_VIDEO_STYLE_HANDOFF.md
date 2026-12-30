@@ -2,6 +2,28 @@
 
 Updated: 2026-12-30
 
+## Active work — OpenChatCut draft PR #8
+
+Read [VIDEO_CODING_AGENT.md](../VIDEO_CODING_AGENT.md) first. Worktree
+/root/workspace/.worktrees/bao-video-coding-agent, branch codex/video-coding-agent.
+The B10 pilot uses a fresh QuickJS WASM context per program inside the server
+process (8 MiB VM allocation limit, 100 ms interrupt deadline). This is a
+prototype. Move it to a separate resource-limited worker before public rollout.
+The existing renderer validates native shots. Explicit JSON still works.
+
+Run node --import tsx server/plugins/b10-program.verify.ts and
+node --import tsx server/plugins/stickman-b10-scenes.verify.ts from this tree.
+CPU checks passed for a 4s landscape Vietnamese invitation edited from 18 to
+19 using the archived program. Sampled grayscale mean differences at 1s and
+3s were 0 and 0.878. Both files had audio. Existing scene tests passed both
+aspects. The program test retains files under public/media/uploads in this
+private worktree. No production deployment. Live Edit showed empty Media của tôi.
+
+Next implement owner-scoped revision storage and retrieval by the chat tool,
+then test the author route through chat on the exact preview, reopen and play
+both versions. Check speech and verify vertical program rendering. Keep the
+prior UI fixes and renderer coverage below distinct from this pilot.
+
 ## Current objective
 
 Make Bao Studio's Edit tab accept customer content, build a new scene with the selected video style, render an MP4, and show the result in My Media. Every completion claim must be checked on the public UI with the shared Playwright CLI runner on baobao-vps.

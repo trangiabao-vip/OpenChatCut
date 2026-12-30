@@ -144,6 +144,7 @@
     "onnxruntime-web": "1.29.0",
     "pdfjs-dist": "^6.2.108",
     "qrcode": "^1.5.4",
+    "quickjs-emscripten": "0.32.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-markdown": "^10.1.0",
