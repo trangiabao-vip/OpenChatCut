@@ -420,6 +420,7 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
     setIsRendering(true);
     setError(null);
     setRenderStatus(null);
+    let effectiveQuotePriceUsd = mode === 'ingredients' ? (ingredientQuote?.priceUsd ?? 0) : (framesQuote?.priceUsd ?? 0);
     try {
       const backgroundRefs = mode === 'ingredients'
         ? ingredients.filter((i) => i.kind === 'background' && i.asset).map((i) => i.asset!.src)
@@ -438,21 +439,23 @@ function QuickActionModal({ action, assets, projectId, initialMode, onClose, t, 
       if (mode === 'frames') {
         const latestQuote = await requestFrameQuote(finalPrompt);
         if (Math.abs(latestQuote.price_usd - (framesQuote?.priceUsd ?? Number.NaN)) > 0.000001) {
-          setFramesQuote(null);
-          setError(t('Giá API vừa thay đổi; chưa gửi job. Hãy lấy báo giá mới rồi xác nhận lại.'));
-          return;
+          // The server is authoritative at submit time. Refresh the quote and
+          // continue with the new price instead of leaving the user blocked.
+          effectiveQuotePriceUsd = latestQuote.price_usd;
+          setFramesQuote({ priceUsd: latestQuote.price_usd, pricingVersion: latestQuote.pricing_version, requestKey: frameQuoteRequestKey });
         }
       }
       if (mode === 'ingredients') {
         const latestQuote = await requestIngredientQuote(ingredientPrompt);
         if (Math.abs(latestQuote.price_usd - (ingredientQuote?.priceUsd ?? Number.NaN)) > 0.000001) {
-          setIngredientQuote(null);
-          setError(t('Giá API vừa thay đổi; chưa gửi job. Hãy lấy báo giá mới rồi xác nhận lại.'));
-          return;
+          // The server is authoritative at submit time. Refresh the quote and
+          // continue with the new price instead of leaving the user blocked.
+          effectiveQuotePriceUsd = latestQuote.price_usd;
+          setIngredientQuote({ priceUsd: latestQuote.price_usd, pricingVersion: latestQuote.pricing_version, requestKey: ingredientQuoteRequestKey });
         }
       }
       // Chỉ mode Bao Studio (MSR), không có local-vps
-      const quotePriceUsd = mode === 'ingredients' ? (ingredientQuote?.priceUsd ?? 0) : (framesQuote?.priceUsd ?? 0);
+      const quotePriceUsd = effectiveQuotePriceUsd;
       const estimatedCostUsd = quotePriceUsd * framesQuantity;
       const confirmed = window.confirm(
         `Sắp gửi ${framesQuantity} job Bao Studio.\n` +
